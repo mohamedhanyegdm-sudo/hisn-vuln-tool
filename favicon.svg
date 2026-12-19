@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="حِصن">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f2b22"/>
+      <stop offset="1" stop-color="#0b1a16"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#tile)"/>
+  <rect x="0.8" y="0.8" width="62.4" height="62.4" rx="13.2" fill="none" stroke="#2ee6a8" stroke-opacity=".43" stroke-width="1.4"/>
+  <g transform="translate(32 32) scale(2.4) translate(-12 -12)" fill="none" stroke="#2ee6a8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3l7 3v5.5c0 4.3-2.9 7.6-7 9.5-4.1-1.9-7-5.2-7-9.5V6l7-3z"/>
+    <path d="M9 12l2 2 4-4.5"/>
+  </g>
+</svg>
