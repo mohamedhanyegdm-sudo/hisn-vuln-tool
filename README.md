@@ -35,20 +35,20 @@
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="docs/screenshots/01-cvss-calculator.png"><img src="docs/screenshots/01-cvss-calculator.png" width="370" alt="حاسبة CVSS"></a><br><sub><b>حاسبة CVSS</b> — الدرجة والمتجه لكل مقياس بشرحه</sub></td>
-<td width="50%" align="center"><a href="docs/screenshots/02-vulnerability-playbook.png"><img src="docs/screenshots/02-vulnerability-playbook.png" width="370" alt="دليل الثغرات"></a><br><sub><b>دليل الثغرات</b> — 25 نوع بشرح وإصلاح وكود وATT&CK</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/screenshots/01-cvss-calculator.png"><img src="docs/screenshots/01-cvss-calculator.png" width="370" alt="حاسبة CVSS"></a><br><sub><b>حاسبة CVSS</b> — الدرجة والمتجه لكل مقياس بشرحه</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/screenshots/02-vulnerability-playbook.png"><img src="docs/screenshots/02-vulnerability-playbook.png" width="370" alt="دليل الثغرات"></a><br><sub><b>دليل الثغرات</b> — 25 نوع بشرح وإصلاح وكود وATT&CK</sub></td>
 </tr>
 <tr>
-<td align="center"><a href="docs/screenshots/03-cve-lookup.png"><img src="docs/screenshots/03-cve-lookup.png" width="370" alt="بحث CVE"></a><br><sub><b>بحث CVE</b> — NVD + EPSS + KEV والحكم النهائي</sub></td>
-<td align="center"><a href="docs/screenshots/04-describe-in-your-words.png"><img src="docs/screenshots/04-describe-in-your-words.png" width="370" alt="وصف بكلامك"></a><br><sub><b>وصف بكلامك</b> — تصنيف الثغرة من وصف بالعربي</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/screenshots/03-cve-lookup.png"><img src="docs/screenshots/03-cve-lookup.png" width="370" alt="بحث CVE"></a><br><sub><b>بحث CVE</b> — NVD + EPSS + KEV والحكم النهائي</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/screenshots/04-describe-in-your-words.png"><img src="docs/screenshots/04-describe-in-your-words.png" width="370" alt="وصف بكلامك"></a><br><sub><b>وصف بكلامك</b> — تصنيف الثغرة من وصف بالعربي</sub></td>
 </tr>
 <tr>
-<td align="center"><a href="docs/screenshots/05-findings-and-report.png"><img src="docs/screenshots/05-findings-and-report.png" width="370" alt="الثغرات والتقرير"></a><br><sub><b>الثغرات والتقرير</b> — القائمة والتقرير جنب بعض</sub></td>
-<td align="center"><a href="docs/screenshots/07-attack-chain.png"><img src="docs/screenshots/07-attack-chain.png" width="370" alt="سلسلة الهجوم"></a><br><sub><b>سلسلة الهجوم</b> — ترتيب بمنطق المهاجم ودرجة للسلسلة</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/screenshots/05-findings-and-report.png"><img src="docs/screenshots/05-findings-and-report.png" width="370" alt="الثغرات والتقرير"></a><br><sub><b>الثغرات والتقرير</b> — القائمة والتقرير جنب بعض</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/screenshots/07-attack-chain.png"><img src="docs/screenshots/07-attack-chain.png" width="370" alt="سلسلة الهجوم"></a><br><sub><b>سلسلة الهجوم</b> — ترتيب بمنطق المهاجم ودرجة للسلسلة</sub></td>
 </tr>
 <tr>
-<td align="center"><a href="docs/screenshots/06-report-preview.png"><img src="docs/screenshots/06-report-preview.png" width="240" alt="معاينة التقرير"></a><br><sub><b>التقرير</b> — <a href="docs/screenshots/06b-report-full.png">التقرير كامل</a></sub></td>
-<td align="center"><a href="docs/screenshots/08-admin-token-gate.png"><img src="docs/screenshots/08-admin-token-gate.png" width="370" alt="لوحة التحكم مقفولة"></a><br><sub><b>لوحة التحكم</b> — <a href="docs/screenshots/09-admin-editor-texts.png">محرر النصوص</a> · <a href="docs/screenshots/10-admin-editor-playbook.png">محرر الثغرات</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/screenshots/06-report-preview.png"><img src="docs/screenshots/06-report-preview.png" width="240" alt="معاينة التقرير"></a><br><sub><b>التقرير</b> — <a href="docs/screenshots/06b-report-full.png">التقرير كامل</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/screenshots/08-admin-token-gate.png"><img src="docs/screenshots/08-admin-token-gate.png" width="370" alt="لوحة التحكم مقفولة"></a><br><sub><b>لوحة التحكم</b> — <a href="docs/screenshots/09-admin-editor-texts.png">محرر النصوص</a> · <a href="docs/screenshots/10-admin-editor-playbook.png">محرر الثغرات</a></sub></td>
 </tr>
 </table>
 
