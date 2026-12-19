@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<!--
+  لوحة التحكم في محتوى أداة حِصن.
+  بتعدّل content.json في مستودع GitHub مباشرة عن طريق GitHub API،
+  بمفتاح (fine-grained token) بيتحفظ في المتصفح ده بس.
+  الصفحة دي بتشتغل من غير أي سيرفر: GitHub Pages بيقدّم الملف، والـ API بيتكتب.
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة التحكم — حِصن</title>
+<style>
+:root{
+  --bg:#070b10; --bg-2:#0b1118; --panel:#0f1720; --panel-2:#131e29; --panel-3:#18242f;
+  --line:#1c2a36; --line-2:#27384a; --line-3:#33485c;
+  --text:#e9eff5; --muted:#95a5b6; --muted-2:#6d7f91;
+  --brand:#2ee6a8; --brand-2:#14b98a; --brand-ink:#04231a;
+  --blue:#4aa8ff; --violet:#9d8cff;
+  --none:#7d8b99; --low:#3fb950; --med:#e3b341; --high:#f0883e; --crit:#f85149;
+  --r:16px; --r-sm:10px; --r-xs:8px;
+  --shadow:0 18px 50px -22px rgba(0,0,0,.9);
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --maxw:1220px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{color-scheme:dark}
+body{
+  margin:0;background:
+    radial-gradient(1100px 620px at 88% -12%,rgba(46,230,168,.10),transparent 60%),
+    radial-gradient(900px 520px at 4% 0%,rgba(74,168,255,.08),transparent 55%),
+    var(--bg);
+  color:var(--text);font-family:'Cairo',system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;
+}
+.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding:0 20px}
+a{color:#8fd8ff}
+h1,h2,h3,h4{margin:0;line-height:1.35}
+p{margin:0 0 10px}
+p:last-child{margin-bottom:0}
+.mono{font-family:var(--mono);direction:ltr;unicode-bidi:embed}
+.muted{color:var(--muted)}
+.hint{color:var(--muted);font-size:.82rem}
+.note{border:1px dashed var(--line-2);background:rgba(74,168,255,.05);border-radius:var(--r-sm);padding:12px 14px;font-size:.86rem;color:#c6d4e1}
+.note strong{color:#fff}
+.note.warn{border-color:rgba(227,179,65,.4);background:rgba(227,179,65,.06);color:#f0e0b6}
+.divider{height:1px;background:var(--line);margin:16px 0;border:0}
+
+/* ===== الهيدر ===== */
+.site-header{position:sticky;top:0;z-index:40;background:rgba(7,11,16,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.head-in{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(180deg,#0f2b22,#0b1a16);border:1px solid rgba(46,230,168,.35)}
+.brand-mark svg{width:19px;height:19px}
+.brand-txt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.brand-name{font-weight:800;font-size:1.05rem}
+.brand-sub{font-size:.72rem;color:var(--muted)}
+.head-actions{margin-inline-start:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:.74rem;color:var(--muted);border:1px solid var(--line-2);border-radius:999px;padding:4px 11px;background:var(--panel)}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--brand)}
+.pill[data-dirty="1"]{border-color:rgba(227,179,65,.5);color:#f0e0b6}
+.pill[data-dirty="1"] .dot{background:var(--med)}
+
+/* ===== أزرار وحقول ===== */
+.btn{appearance:none;cursor:pointer;border:1px solid var(--line-2);background:var(--panel-3);color:var(--text);
+  padding:9px 15px;border-radius:11px;font-weight:600;font-size:.88rem;display:inline-flex;align-items:center;gap:8px;
+  transition:.16s;font-family:inherit}
+.btn:hover{border-color:var(--line-3);background:#1d2b38}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn svg{width:15px;height:15px}
+.btn-primary{background:linear-gradient(180deg,#31f0b1,#14b98a);border-color:#14b98a;color:var(--brand-ink);font-weight:800}
+.btn-primary:hover{background:linear-gradient(180deg,#3ffabc,#17c895);border-color:#17c895}
+.btn-ghost{background:transparent}
+.btn-danger{color:#ffc9c5;border-color:rgba(248,81,73,.4);background:rgba(248,81,73,.1)}
+.btn-danger:hover{background:rgba(248,81,73,.18);border-color:rgba(248,81,73,.6)}
+.btn-sm{padding:6px 11px;font-size:.8rem;border-radius:9px}
+.btn-icon{padding:7px;border-radius:9px}
+.btn-icon svg{width:15px;height:15px}
+.field{display:grid;gap:5px;min-width:0}
+.field label{font-size:.8rem;font-weight:600;color:#c7d5e2}
+.field .hint{font-size:.74rem}
+.field input,.field textarea,.field select{
+  width:100%;background:#0b1219;border:1px solid var(--line-2);border-radius:10px;padding:9px 12px;
+  font-size:.9rem;color:var(--text);font-family:inherit;line-height:1.6}
+.field textarea{resize:vertical;min-height:70px}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(46,230,168,.12)}
+.field input[dir=ltr],.field textarea[dir=ltr]{font-family:var(--mono);font-size:.84rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* ===== الأقسام ===== */
+main{padding:24px 0 60px}
+.card{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.card h2{font-size:1.02rem;font-weight:800;margin-bottom:4px}
+.card-head{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.card-head .sp{margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap}
+.stack{display:grid;gap:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 16px}
+.tab{appearance:none;cursor:pointer;border:1px solid var(--line-2);background:var(--panel);color:var(--muted);
+  padding:9px 16px;border-radius:11px;font-size:.88rem;font-weight:700;font-family:inherit;transition:.14s}
+.tab:hover{color:var(--text);border-color:var(--line-3)}
+.tab[aria-selected="true"]{color:var(--brand);border-color:rgba(46,230,168,.45);background:rgba(46,230,168,.1)}
+
+/* ===== البوابة (المفتاح) ===== */
+.gate{max-width:660px;margin:40px auto 0}
+.gate .lock{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:#0f2b22;border:1px solid rgba(46,230,168,.35);margin-bottom:14px}
+.gate .lock svg{width:24px;height:24px}
+details.steps{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--panel);padding:12px 14px;margin-top:14px}
+details.steps summary{cursor:pointer;font-weight:700;font-size:.88rem;color:#cfe0ee}
+details.steps ol{margin:10px 0 0;padding-inline-start:20px;display:grid;gap:7px;font-size:.86rem;color:#cfdbe6}
+details.steps code{font-family:var(--mono);font-size:.8rem;background:#0a121a;border:1px solid var(--line-2);border-radius:5px;padding:1px 6px;direction:ltr;display:inline-block}
+
+/* ===== دليل الثغرات: قائمة + محرر ===== */
+.split{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;align-items:start}
+.list-pane{position:sticky;top:86px;max-height:calc(100vh - 110px);display:flex;flex-direction:column;gap:10px}
+.plist{overflow:auto;display:grid;gap:6px;padding-inline-end:4px}
+.pitem{appearance:none;cursor:pointer;text-align:right;width:100%;font-family:inherit;display:grid;grid-template-columns:1fr auto;gap:8px;
+  align-items:center;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:9px 12px;transition:.14s}
+.pitem:hover{border-color:var(--line-3);background:var(--panel-2)}
+.pitem[aria-current="true"]{border-color:rgba(46,230,168,.5);background:rgba(46,230,168,.08)}
+.pitem .t{font-size:.86rem;font-weight:700;color:#e4eef7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pitem .s{font-size:.7rem;color:var(--muted-2);font-family:var(--mono)}
+.sev{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.74rem;padding:3px 9px;border-radius:999px;border:1px solid;white-space:nowrap}
+.sev .n{font-family:var(--mono)}
+.sev-none{color:var(--none);border-color:rgba(125,139,153,.45);background:rgba(125,139,153,.12)}
+.sev-low{color:var(--low);border-color:rgba(63,185,80,.45);background:rgba(63,185,80,.12)}
+.sev-medium{color:var(--med);border-color:rgba(227,179,65,.45);background:rgba(227,179,65,.12)}
+.sev-high{color:var(--high);border-color:rgba(240,136,62,.5);background:rgba(240,136,62,.13)}
+.sev-critical{color:var(--crit);border-color:rgba(248,81,73,.5);background:rgba(248,81,73,.14)}
+.subhead{font-size:.78rem;font-weight:800;color:var(--brand);letter-spacing:.02em;margin:6px 0 2px;text-transform:none}
+
+/* صفوف القوائم (ATT&CK / الامتثال) */
+.rows{display:grid;gap:8px}
+.rrow{display:grid;gap:8px;align-items:center;border:1px solid var(--line);background:#0c141c;border-radius:10px;padding:8px 10px}
+.rrow .btn-icon{justify-self:end}
+.empty-rows{font-size:.82rem;color:var(--muted-2);border:1px dashed var(--line-2);border-radius:9px;padding:10px 12px}
+
+/* الحالة والتنبيهات */
+.status{border-radius:12px;padding:13px 15px;font-size:.88rem;display:flex;gap:11px;align-items:flex-start;border:1px solid;margin-bottom:14px}
+.status svg{width:18px;height:18px;flex:0 0 18px;margin-top:3px}
+.status-info{background:rgba(74,168,255,.07);border-color:rgba(74,168,255,.3);color:#cfe4fb}
+.status-warn{background:rgba(227,179,65,.07);border-color:rgba(227,179,65,.3);color:#f4e2b4}
+.status-err{background:rgba(248,81,73,.07);border-color:rgba(248,81,73,.32);color:#ffd4d1}
+.status-ok{background:rgba(63,185,80,.07);border-color:rgba(63,185,80,.3);color:#d3f5d7}
+.status .st-body{min-width:0}
+.status .st-body b{display:block;margin-bottom:2px;color:#fff}
+.status .st-actions{margin-top:9px;display:flex;gap:8px;flex-wrap:wrap}
+.spin{width:15px;height:15px;border:2px solid rgba(255,255,255,.25);border-top-color:var(--brand);border-radius:50%;animation:sp .7s linear infinite;flex:0 0 15px;margin-top:3px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;background:#0d1a16;color:#d8ffee;
+  border:1px solid rgba(46,230,168,.5);padding:10px 18px;border-radius:999px;font-size:.86rem;z-index:80;box-shadow:var(--shadow);
+  opacity:0;transform:translateY(12px);pointer-events:none;transition:.2s}
+.toast.show{opacity:1;transform:none}
+
+/* المودال */
+.modal{position:fixed;inset:0;z-index:90;background:rgba(4,8,12,.72);display:grid;place-items:center;padding:20px}
+.modal[hidden]{display:none}
+.modal .box{background:var(--panel-2);border:1px solid var(--line-3);border-radius:var(--r);padding:22px;max-width:520px;width:100%;box-shadow:var(--shadow)}
+.modal h3{font-size:1rem;margin-bottom:8px}
+
+.site-foot{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--muted-2);font-size:.76rem}
+.site-foot .wrap{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+
+.rrow input{width:100%;background:#0b1219;border:1px solid var(--line-2);border-radius:8px;padding:7px 10px;
+  font-size:.84rem;color:var(--text);font-family:inherit;min-width:0}
+.rrow input[dir=ltr]{font-family:var(--mono);font-size:.8rem}
+.rrow input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(46,230,168,.12)}
+
+@media (max-width:900px){
+  .split{grid-template-columns:1fr}
+  .list-pane{position:static;max-height:none}
+  .plist{max-height:300px}
+  .grid2,.grid3,.grid4{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap head-in">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l7 3v5.5c0 4.3-2.9 7.6-7 9.5-4.1-1.9-7-5.2-7-9.5V6l7-3z"/><path d="M9 12l2 2 4-4.5"/>
+        </svg>
+      </span>
+      <span class="brand-txt">
+        <span class="brand-name">لوحة تحكم حِصن</span>
+        <span class="brand-sub">تعديل محتوى الأداة المنشورة</span>
+      </span>
+    </div>
+    <div class="head-actions">
+      <span class="pill" id="repo-pill" title="المستودع اللي بيتعدل"><span class="dot"></span><span class="mono">hisn-vuln-tool</span></span>
+      <span class="pill" id="dirty-pill" data-dirty="0" title="حالة الحفظ"><span class="dot"></span><span id="dirty-text">محفوظ</span></span>
+      <button class="btn btn-sm" id="btn-reload" hidden>تحديث من GitHub</button>
+      <button class="btn btn-sm btn-primary" id="btn-save" hidden>نشر التعديلات</button>
+      <button class="btn btn-sm btn-ghost" id="btn-lock" hidden>قفل</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <!-- ================= البوابة ================= -->
+    <section id="gate" class="gate" hidden>
+      <div class="card">
+        <div class="lock" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/>
+          </svg>
+        </div>
+        <h1 style="font-size:1.2rem">افتح اللوحة بمفتاحك</h1>
+        <p class="hint" style="margin-top:6px">
+          اللوحة دي بتعدّل <span class="mono">content.json</span> في مستودع الأداة على GitHub.
+          المفتاح بيتحفظ في المتصفح ده بس (localStorage)، ومش بيتبعت لأي مكان غير <span class="mono">api.github.com</span>.
+          أي حد يفتح الصفحة من غير مفتاح مش هيقدر يعمل أي حاجة.
+        </p>
+
+        <div class="field" style="margin-top:16px">
+          <label for="token">المفتاح — GitHub fine-grained token</label>
+          <input id="token" type="password" dir="ltr" autocomplete="off" spellcheck="false" placeholder="github_pat_...">
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn btn-primary" id="btn-unlock">افتح اللوحة</button>
+          <button class="btn btn-ghost" id="btn-forget" hidden>امسح المفتاح المحفوظ</button>
+        </div>
+        <div id="gate-msg" style="margin-top:12px"></div>
+
+        <details class="steps">
+          <summary>إزاي تعمل المفتاح (مرة واحدة، ٦ خطوات)</summary>
+          <ol>
+            <li>افتح <a href="https://github.com/settings/tokens?type=beta" target="_blank" rel="noopener">github.com/settings/tokens</a> وانت مسجّل دخول بحسابك.</li>
+            <li>لو الصفحة فتحت على Personal access tokens (classic) اضغط <b>Fine-grained tokens</b> من القائمة الشمال.</li>
+            <li>اضغط <b>Generate new token</b>، واكتب اسم زي <code>hisn-admin</code>، وحدد مدة (90 يوم مثلًا).</li>
+            <li>تحت <b>Repository access</b> اختار <b>Only select repositories</b> ← <code>hisn-vuln-tool</code>.</li>
+            <li>تحت <b>Repository permissions</b> دوّر على <b>Contents</b> وخلّيها <b>Read and write</b>.</li>
+            <li>اضغط <b>Generate token</b>، انسخ المفتاح اللي بيظهر (بيظهر مرة واحدة بس) والصقه في الخانة اللي فوق.</li>
+          </ol>
+          <p class="hint" style="margin-top:10px">
+            المفتاح ده بيدي كتابة على المستودع ده لوحده، مش على باقي حسابك.
+            لإلغائه: نفس الصفحة ← اضغط على المفتاح ← <b>Delete</b>.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ================= اللوحة ================= -->
+    <section id="app" hidden>
+      <div id="flash"></div>
+
+      <nav class="tabs" role="tablist" aria-label="أقسام التعديل">
+        <button class="tab" role="tab" data-view="app" aria-selected="true">الاسم والنصوص</button>
+        <button class="tab" role="tab" data-view="playbook" aria-selected="false">دليل الثغرات</button>
+      </nav>
+
+      <!-- الأسماء والنصوص -->
+      <section id="view-app" class="stack">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>بيانات الأداة</h2>
+              <p class="hint">الاسم والوصف اللي بيظهروا في الصفحة وفي عنوان التبويب، وبيانات التقرير.</p>
+            </div>
+          </div>
+          <div class="grid2" id="app-fields"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>نصوص الواجهة</h2>
+              <p class="hint">شروح EPSS وKEV وATT&amp;CK والامتثال اللي بتظهر جوه الأداة.</p>
+            </div>
+          </div>
+          <div class="stack" id="ui-fields"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>نصوص إضافية</h2>
+              <p class="hint">أمثلة خانة «اوصف اللي شوفته»، وأسماء تصنيفات دليل الثغرات.</p>
+            </div>
+          </div>
+          <div class="stack" id="extra-fields"></div>
+        </div>
+      </section>
+
+      <!-- دليل الثغرات -->
+      <section id="view-playbook" hidden>
+        <div class="split">
+          <div class="list-pane">
+            <div class="card" style="padding:14px">
+              <div class="card-head" style="margin-bottom:10px">
+                <div>
+                  <h2 style="font-size:.92rem">دليل الثغرات</h2>
+                  <p class="hint" id="entry-count">—</p>
+                </div>
+                <div class="sp"><button class="btn btn-sm" id="btn-add-entry">+ ثغرة جديدة</button></div>
+              </div>
+              <div class="plist" id="plist"></div>
+            </div>
+          </div>
+          <div id="entry-editor"></div>
+        </div>
+      </section>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>لوحة التحكم بتكتب في <span class="mono">mohamedhanyegdm-sudo/hisn-vuln-tool</span> ← <span class="mono">content.json</span></span>
+    <span><a href="./index.html">الأداة</a> · <a href="https://github.com/mohamedhanyegdm-sudo/hisn-vuln-tool" target="_blank" rel="noopener">المستودع</a></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* ============================================================================
+   لوحة التحكم — كل الحاجات هنا من غير أي مكتبة خارجية.
+   بتقرأ وتكتب content.json في المستودع عن طريق GitHub Contents API،
+   والمفتاح بيتحفظ في localStorage على الجهاز ده بس.
+   ============================================================================ */
+(function () {
+  "use strict";
+
+  var OWNER = "mohamedhanyegdm-sudo";
+  var REPO = "hisn-vuln-tool";
+  var BRANCH = "main";
+  var FILE = "content.json";
+  var API = "https://api.github.com";
+  var LIVE = "https://mohamedhanyegdm-sudo.github.io/hisn-vuln-tool/";
+  var TKEY = "hisn.admin.token";
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+
+  var state = { token: "", content: null, sha: "", dirty: false, sel: 0, view: "app", busy: false };
+
+  /* ---------- حساب CVSS (نفس معادلة الأداة) ---------- */
+  var W = {
+    AV: { N: 0.85, A: 0.62, L: 0.55, P: 0.2 },
+    AC: { L: 0.77, H: 0.44 },
+    PR: { U: { N: 0.85, L: 0.62, H: 0.27 }, C: { N: 0.85, L: 0.68, H: 0.5 } },
+    UI: { N: 0.85, R: 0.62 },
+    CIA: { H: 0.56, L: 0.22, N: 0 }
+  };
+  function roundup(x) {
+    var i = Math.round(x * 100000);
+    return i % 10000 === 0 ? i / 100000 : (Math.floor(i / 10000) + 1) / 10;
+  }
+  function cvss(s) {
+    if (!s || !W.AV[s.AV] || !W.AC[s.AC] || !W.PR[s.S] || !W.PR[s.S][s.PR] || !W.UI[s.UI]) return 0;
+    var iss = 1 - (1 - W.CIA[s.C]) * (1 - W.CIA[s.I]) * (1 - W.CIA[s.A]);
+    var impact = s.S === "U" ? 6.42 * iss : 7.52 * (iss - 0.029) - 3.25 * Math.pow(iss - 0.02, 15);
+    var exploit = 8.22 * W.AV[s.AV] * W.AC[s.AC] * W.PR[s.S][s.PR] * W.UI[s.UI];
+    if (impact <= 0) return 0;
+    return s.S === "U" ? roundup(Math.min(impact + exploit, 10)) : roundup(Math.min(1.08 * (impact + exploit), 10));
+  }
+  var BANDS = [
+    { min: 0, max: 0, cls: "none", ar: "لا شيء" },
+    { min: 0.1, max: 3.9, cls: "low", ar: "منخفضة" },
+    { min: 4, max: 6.9, cls: "medium", ar: "متوسطة" },
+    { min: 7, max: 8.9, cls: "high", ar: "عالية" },
+    { min: 9, max: 10, cls: "critical", ar: "حرجة" }
+  ];
+  function bandOf(score) {
+    for (var i = 0; i < BANDS.length; i++) if (score >= BANDS[i].min && score <= BANDS[i].max) return BANDS[i];
+    return BANDS[0];
+  }
+  function sevBadge(vec) {
+    var s = cvss(vec), b = bandOf(s);
+    return '<span class="sev sev-' + b.cls + '"><span class="n">' + s.toFixed(1) + "</span> " + esc(b.ar) + "</span>";
+  }
+
+  var VEC_DEFS = [
+    ["AV", "متجه الهجوم", [["N", "شبكة"], ["A", "شبكة مجاورة"], ["L", "محلي"], ["P", "جهاز فعلي"]]],
+    ["AC", "تعقيد الهجوم", [["L", "منخفض"], ["H", "مرتفع"]]],
+    ["PR", "الصلاحيات المطلوبة", [["N", "بدون"], ["L", "منخفضة"], ["H", "مرتفعة"]]],
+    ["UI", "تفاعل المستخدم", [["N", "مش مطلوب"], ["R", "مطلوب"]]],
+    ["S", "النطاق", [["U", "ثابت"], ["C", "متغير"]]],
+    ["C", "السرية", [["H", "كامل"], ["L", "جزئي"], ["N", "مفيش"]]],
+    ["I", "السلامة", [["H", "كامل"], ["L", "جزئي"], ["N", "مفيش"]]],
+    ["A", "التوفر", [["H", "كامل"], ["L", "جزئي"], ["N", "مفيش"]]]
+  ];
+  var STAGE_OPTS = [
+    ["", "بدون مرحلة"],
+    ["1", "1 — استطلاع وكشف"],
+    ["2", "2 — دخول أولي"],
+    ["3", "3 — تنفيذ وتحكم"],
+    ["4", "4 — توسيع الوصول"],
+    ["5", "5 — سحب البيانات"]
+  ];
+
+  /* ---------- أدوات ---------- */
+  function toast(msg) {
+    var t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.classList.remove("show"); }, 2600);
+  }
+  function flash(kind, title, bodyHtml, actions) {
+    var icons = {
+      ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
+      err: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.5"/></svg>',
+      warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 16v.5"/></svg>',
+      info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/></svg>'
+    };
+    $("#flash").innerHTML =
+      '<div class="status status-' + kind + '">' + icons[kind] + '<div class="st-body"><b>' + esc(title) + "</b>" +
+      (bodyHtml || "") + (actions || "") + "</div></div>";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function clearFlash() { $("#flash").innerHTML = ""; }
+
+  function setDirty(on) {
+    state.dirty = !!on;
+    var p = $("#dirty-pill");
+    p.dataset.dirty = state.dirty ? "1" : "0";
+    $("#dirty-text").textContent = state.dirty ? "فيه تعديلات مش منشورة" : "محفوظ";
+  }
+  function touch() { if (!state.dirty) setDirty(true); }
+
+  function b64enc(str) {
+    var bytes = new TextEncoder().encode(str), bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function b64dec(b64) {
+    var bin = atob(String(b64).replace(/\s/g, ""));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  async function api(path, opts) {
+    opts = opts || {};
+    var headers = {
+      Authorization: "Bearer " + state.token,
+      Accept: "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28"
+    };
+    if (opts.body) headers["Content-Type"] = "application/json";
+    var res = await fetch(API + path, { method: opts.method || "GET", headers: headers, body: opts.body, cache: "no-store" });
+    var text = await res.text();
+    var data = null;
+    try { data = text ? JSON.parse(text) : null; } catch (e) { data = { message: text }; }
+    return { ok: res.ok, status: res.status, data: data };
+  }
+  function errMsg(r) {
+    if (r.data && r.data.message) return r.data.message;
+    return "HTTP " + r.status;
+  }
+
+  /* ---------- المفتاح ---------- */
+  function showGate(msg) {
+    $("#gate").hidden = false;
+    $("#app").hidden = true;
+    $("#btn-save").hidden = true;
+    $("#btn-reload").hidden = true;
+    $("#btn-lock").hidden = true;
+    $("#dirty-pill").hidden = true;
+    var saved = "";
+    try { saved = localStorage.getItem(TKEY) || ""; } catch (e) {}
+    $("#btn-forget").hidden = !saved;
+    if (saved) $("#token").placeholder = "فيه مفتاح محفوظ — اضغط افتح، أو الصق مفتاح جديد";
+    if (msg) $("#gate-msg").innerHTML = '<div class="status status-err">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.5"/></svg>' +
+      '<div class="st-body"><b>مش قادرين نفتح</b>' + esc(msg) + "</div></div>";
+  }
+  function showApp() {
+    $("#gate").hidden = true;
+    $("#app").hidden = false;
+    $("#btn-save").hidden = false;
+    $("#btn-reload").hidden = false;
+    $("#btn-lock").hidden = false;
+    $("#dirty-pill").hidden = false;
+  }
+
+  async function unlock(token) {
+    state.token = token;
+    var btn = $("#btn-unlock");
+    btn.disabled = true;
+    btn.textContent = "بيتحقق…";
+    $("#gate-msg").innerHTML = "";
+    try {
+      var who = await api("/user");
+      if (who.status === 401) { showGate("المفتاح غلط أو انتهت صلاحيته. اعمل مفتاح جديد من الخطوات اللي تحت."); return; }
+      if (!who.ok) { showGate("GitHub رد بخطأ: " + errMsg(who)); return; }
+      var repo = await api("/repos/" + OWNER + "/" + REPO);
+      if (repo.status === 404) {
+        showGate("المفتاح مش معاه صلاحية على المستودع " + REPO + ". تأكد إنك اخترت المستودع ده في Repository access.");
+        return;
+      }
+      if (!repo.ok) { showGate("مش قادر أوصل للمستودع: " + errMsg(repo)); return; }
+      var perms = repo.data && repo.data.permissions;
+      if (perms && !perms.push) {
+        showGate("المفتاح شغال بس من غير صلاحية كتابة. ارجع للتوكن وخلّي Contents = Read and write.");
+        return;
+      }
+      try { localStorage.setItem(TKEY, token); } catch (e) {}
+      $("#token").value = "";
+      await load(true);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "افتح اللوحة";
+    }
+  }
+
+  /* ---------- قراءة المحتوى من GitHub ---------- */
+  async function load(first) {
+    clearFlash();
+    flash("info", "بيقرأ المحتوى من GitHub…", "");
+    var r = await api("/repos/" + OWNER + "/" + REPO + "/contents/" + FILE + "?ref=" + BRANCH);
+    if (!r.ok) {
+      if (r.status === 404) flash("err", "مفيش " + FILE + " في المستودع", "<p class=\"hint\">اتأكد إن الملف موجود على فرع " + esc(BRANCH) + ".</p>");
+      else flash("err", "القراءة فشلت", "<p class=\"hint\">" + esc(errMsg(r)) + "</p>");
+      showApp();
+      return;
+    }
+    var text;
+    try { text = b64dec(r.data.content); } catch (e) { flash("err", "الملف مش مقروء", "<p class=\"hint\">" + esc(String(e)) + "</p>"); showApp(); return; }
+    var parsed;
+    try { parsed = JSON.parse(text); } catch (e) {
+      flash("err", "content.json فيه غلط في الصيغة", "<p class=\"hint\">" + esc(String(e)) + "</p>");
+      showApp();
+      return;
+    }
+    state.content = normalize(parsed);
+    state.sha = r.data.sha;
+    state.sel = Math.min(state.sel, Math.max(0, state.content.playbook.length - 1));
+    setDirty(false);
+    showApp();
+    clearFlash();
+    renderAll();
+    if (first) toast("اللوحة اتفتحت");
+  }
+
+  /* بيملأ أي حقل ناقص عشان المحرر ما يقعش */
+  function normalize(c) {
+    c = c && typeof c === "object" ? c : {};
+    c.app = c.app && typeof c.app === "object" ? c.app : {};
+    var appDefaults = {
+      title: "", name: "", tagline: "", assessor: "", assessorLine: "", contact: "",
+      reportKind: "", reportKindEn: "", footerNote: "", reportFooter: ""
+    };
+    Object.keys(appDefaults).forEach(function (k) { if (typeof c.app[k] !== "string") c.app[k] = appDefaults[k]; });
+    c.ui = c.ui && typeof c.ui === "object" ? c.ui : {};
+    ["epss", "kev", "attack", "compliance"].forEach(function (g) {
+      if (!c.ui[g] || typeof c.ui[g] !== "object") c.ui[g] = {};
+    });
+    c.cats = c.cats && typeof c.cats === "object" ? c.cats : { web: "تطبيقات الويب" };
+    if (!Object.keys(c.cats).length) c.cats = { web: "تطبيقات الويب" };
+    c.samples = Array.isArray(c.samples) ? c.samples.filter(function (x) { return typeof x === "string"; }) : [];
+    c.playbook = Array.isArray(c.playbook) ? c.playbook : [];
+    c.playbook = c.playbook.map(function (p, i) {
+      p = p && typeof p === "object" ? p : {};
+      var d = { AV: "N", AC: "L", PR: "N", UI: "N", S: "U", C: "H", I: "H", A: "H" };
+      var v = p.vector && typeof p.vector === "object" ? p.vector : {};
+      Object.keys(d).forEach(function (k) { if (!v[k]) v[k] = d[k]; });
+      return {
+        id: String(p.id || "vuln-" + (i + 1)),
+        ar: String(p.ar || ""),
+        en: String(p.en || ""),
+        cat: c.cats[p.cat] ? p.cat : Object.keys(c.cats)[0],
+        cwe: String(p.cwe || ""),
+        stage: [1, 2, 3, 4, 5].indexOf(Number(p.stage)) >= 0 ? Number(p.stage) : null,
+        vector: v,
+        what: String(p.what || ""),
+        why: String(p.why || ""),
+        find: String(p.find || ""),
+        whyScore: String(p.whyScore || ""),
+        fix: Array.isArray(p.fix) ? p.fix.map(String) : [],
+        code: {
+          lang: String((p.code && p.code.lang) || ""),
+          label: String((p.code && p.code.label) || ""),
+          body: String((p.code && p.code.body) || ""),
+          rtl: !!(p.code && p.code.rtl)
+        },
+        attack: Array.isArray(p.attack) ? p.attack.filter(function (a) { return a && a.id; }).map(function (a) {
+          return { id: String(a.id), name: String(a.name || ""), ar: String(a.ar || "") };
+        }) : [],
+        compliance: {
+          iso: Array.isArray(p.compliance && p.compliance.iso) ? p.compliance.iso.map(function (x) { return { c: String(x.c || ""), t: String(x.t || "") }; }) : [],
+          pci: Array.isArray(p.compliance && p.compliance.pci) ? p.compliance.pci.map(function (x) { return { c: String(x.c || ""), t: String(x.t || "") }; }) : [],
+          pdpl: Array.isArray(p.compliance && p.compliance.pdpl) ? p.compliance.pdpl.map(function (x) { return { c: String(x.c || ""), t: String(x.t || "") }; }) : []
+        },
+        plain: p.plain && typeof p.plain === "object" ? {
+          what: String(p.plain.what || ""), impact: String(p.plain.impact || ""), fix: String(p.plain.fix || "")
+        } : null
+      };
+    });
+    return c;
+  }
+
+  /* ---------- عناصر الحقول ---------- */
+  function fieldEl(o) {
+    var wrap = document.createElement("div");
+    wrap.className = "field";
+    if (o.label) {
+      var lab = document.createElement("label");
+      lab.textContent = o.label;
+      wrap.appendChild(lab);
+    }
+    var inp;
+    if (o.type === "textarea") {
+      inp = document.createElement("textarea");
+      inp.rows = o.rows || 3;
+    } else if (o.type === "select") {
+      inp = document.createElement("select");
+      (o.options || []).forEach(function (pair) {
+        var opt = document.createElement("option");
+        opt.value = pair[0];
+        opt.textContent = pair[1];
+        inp.appendChild(opt);
+      });
+    } else {
+      inp = document.createElement("input");
+      inp.type = o.type || "text";
+    }
+    inp.value = o.value == null ? "" : String(o.value);
+    if (o.dir) inp.dir = o.dir;
+    if (o.ph) inp.placeholder = o.ph;
+    if (o.spell === false) inp.spellcheck = false;
+    var ev = o.type === "select" ? "change" : "input";
+    inp.addEventListener(ev, function () { o.onInput(inp.value); });
+    wrap.appendChild(inp);
+    if (o.hint) {
+      var h = document.createElement("span");
+      h.className = "hint";
+      h.textContent = o.hint;
+      wrap.appendChild(h);
+    }
+    return { wrap: wrap, inp: inp };
+  }
+
+  /* ---------- قسم: الاسم والنصوص ---------- */
+  var APP_FIELDS = [
+    ["title", "عنوان التبويب في المتصفح", "النص اللي بيظهر في تبويب المتصفح.", null],
+    ["name", "اسم الأداة", "بيظهر في الهيدر وفي رأس التقرير.", null],
+    ["tagline", "الوصف تحت الاسم", "سطر قصير تحت الاسم في الهيدر.", null],
+    ["assessor", "جهة التقييم", "بيتحط افتراضيًا في التقرير.", null],
+    ["assessorLine", "السطر تحت الاسم في التقرير", null, null],
+    ["contact", "بيانات تواصل في التقرير", "اتركها فاضية لو مش عايزها.", null],
+    ["reportKind", "عنوان التقرير", null, null],
+    ["reportKindEn", "عنوان التقرير بالإنجليزي", null, "ltr"],
+    ["footerNote", "نص الفوتر", "السطر اللي في آخر الأداة.", null],
+    ["reportFooter", "آخر سطر في التقرير", null, null]
+  ];
+  var UI_GROUPS = [
+    ["epss", "EPSS — احتمال الاستغلال", [
+      ["title", "العنوان"], ["what", "إيه هو"], ["diff", "الفرق عن CVSS"],
+      ["low", "لما الاحتمال منخفض"], ["high", "لما الاحتمال مرتفع"]
+    ]],
+    ["kev", "CISA KEV — مستغلة فعليًا", [
+      ["title", "العنوان"], ["what", "إيه هو"], ["due", "الموعد النهائي"], ["notIn", "لما مش موجودة في الكتالوج"]
+    ]],
+    ["attack", "MITRE ATT&CK", [["title", "العنوان"], ["what", "إيه هو"]]],
+    ["compliance", "الامتثال", [["title", "العنوان"], ["what", "إيه هو"], ["none", "لما مفيش بند"]]]
+  ];
+
+  function renderApp() {
+    var host = $("#app-fields");
+    host.innerHTML = "";
+    APP_FIELDS.forEach(function (f) {
+      var key = f[0];
+      host.appendChild(fieldEl({
+        label: f[1], hint: f[2], dir: f[3],
+        value: state.content.app[key] || "",
+        onInput: function (v) { state.content.app[key] = v; touch(); }
+      }).wrap);
+    });
+
+    var ui = $("#ui-fields");
+    ui.innerHTML = "";
+    UI_GROUPS.forEach(function (g) {
+      var gk = g[0];
+      var card = document.createElement("div");
+      var h = document.createElement("div");
+      h.className = "subhead";
+      h.textContent = g[1];
+      card.appendChild(h);
+      var grid = document.createElement("div");
+      grid.className = "grid2";
+      g[2].forEach(function (f) {
+        var k = f[0];
+        grid.appendChild(fieldEl({
+          label: f[1],
+          type: (k === "what" || k === "diff") ? "textarea" : "text",
+          value: state.content.ui[gk][k] || "",
+          onInput: function (v) { state.content.ui[gk][k] = v; touch(); }
+        }).wrap);
+      });
+      card.appendChild(grid);
+      ui.appendChild(card);
+    });
+
+    var extra = $("#extra-fields");
+    extra.innerHTML = "";
+    extra.appendChild(fieldEl({
+      label: "أمثلة خانة «اوصف اللي شوفته» — كل مثال في سطر",
+      type: "textarea", rows: 6,
+      value: state.content.samples.join("\n"),
+      onInput: function (v) {
+        state.content.samples = v.split("\n").map(function (x) { return x.trim(); }).filter(Boolean);
+        touch();
+      }
+    }).wrap);
+
+    var catsWrap = document.createElement("div");
+    catsWrap.className = "grid3";
+    Object.keys(state.content.cats).forEach(function (k) {
+      catsWrap.appendChild(fieldEl({
+        label: "تصنيف: " + k,
+        value: state.content.cats[k],
+        onInput: function (v) { state.content.cats[k] = v; touch(); renderList(); }
+      }).wrap);
+    });
+    extra.appendChild(catsWrap);
+  }
+
+  /* ---------- قسم: دليل الثغرات ---------- */
+  function renderList() {
+    var host = $("#plist");
+    host.innerHTML = "";
+    state.content.playbook.forEach(function (p, i) {
+      var b = document.createElement("button");
+      b.className = "pitem";
+      b.type = "button";
+      b.setAttribute("aria-current", i === state.sel ? "true" : "false");
+      b.innerHTML = '<span class="t">' + esc(p.ar || p.id) + "</span>" + sevBadge(p.vector);
+      b.addEventListener("click", function () {
+        state.sel = i;
+        renderList();
+        renderEditor();
+        $("#entry-editor").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      host.appendChild(b);
+    });
+    $("#entry-count").textContent = state.content.playbook.length + " ثغرة في الدليل";
+  }
+
+  function rowEditor(host, list, defs, blank, label) {
+    var wrap = document.createElement("div");
+    wrap.className = "rows";
+    function draw() {
+      wrap.innerHTML = "";
+      if (!list.length) {
+        var e = document.createElement("div");
+        e.className = "empty-rows";
+        e.textContent = "مفيش صفوف — اضغط + لإضافة صف.";
+        wrap.appendChild(e);
+      }
+      list.forEach(function (row, i) {
+        var r = document.createElement("div");
+        r.className = "rrow";
+        r.style.gridTemplateColumns = defs.map(function (d) { return d.w || "1fr"; }).join(" ") + " auto";
+        defs.forEach(function (d) {
+          var inp = document.createElement("input");
+          inp.value = row[d.k] == null ? "" : row[d.k];
+          inp.placeholder = d.ph || "";
+          if (d.ltr) inp.dir = "ltr";
+          inp.addEventListener("input", function () { row[d.k] = inp.value; touch(); });
+          r.appendChild(inp);
+        });
+        var del = document.createElement("button");
+        del.type = "button";
+        del.className = "btn btn-icon btn-danger";
+        del.title = "حذف الصف";
+        del.innerHTML = "&times;";
+        del.addEventListener("click", function () {
+          list.splice(i, 1);
+          touch();
+          draw();
+        });
+        r.appendChild(del);
+        wrap.appendChild(r);
+      });
+      var add = document.createElement("button");
+      add.type = "button";
+      add.className = "btn btn-sm";
+      add.textContent = "+ " + (label || "صف");
+      add.addEventListener("click", function () {
+        list.push(blank());
+        touch();
+        draw();
+      });
+      wrap.appendChild(add);
+    }
+    draw();
+    host.appendChild(wrap);
+  }
+
+  function renderEditor() {
+    var host = $("#entry-editor");
+    var p = state.content.playbook[state.sel];
+    host.innerHTML = "";
+    if (!p) {
+      host.innerHTML = '<div class="card"><p class="hint">مفيش ثغرات. اضغط «+ ثغرة جديدة».</p></div>';
+      return;
+    }
+
+    var card = document.createElement("div");
+    card.className = "card";
+
+    /* رأس البطاقة */
+    var head = document.createElement("div");
+    head.className = "card-head";
+    head.innerHTML = '<div><h2>' + esc(p.ar || p.id) + '</h2><p class="hint">المعرّف: <span class="mono">' + esc(p.id) + "</span></p></div>" +
+      '<div class="sp"><span id="vec-badge">' + sevBadge(p.vector) + "</span>" +
+      '<button class="btn btn-sm btn-danger" id="btn-del-entry" type="button">حذف الثغرة</button></div>';
+    card.appendChild(head);
+
+    var body = document.createElement("div");
+    body.className = "stack";
+    card.appendChild(body);
+
+    /* الأساسيات */
+    var g1 = document.createElement("div");
+    g1.className = "grid3";
+    g1.appendChild(fieldEl({
+      label: "المعرّف (id)", dir: "ltr", spell: false, value: p.id,
+      hint: "حروف إنجليزية صغيرة وأرقام وشرطات. تغييره بيفصل الثغرة عن ربط CWE في بحث CVE.",
+      onInput: function (v) { p.id = v.trim(); touch(); }
+    }).wrap);
+    g1.appendChild(fieldEl({
+      label: "الاسم بالعربي", value: p.ar,
+      onInput: function (v) { p.ar = v; touch(); renderList(); }
+    }).wrap);
+    g1.appendChild(fieldEl({
+      label: "الاسم بالإنجليزي", dir: "ltr", value: p.en,
+      onInput: function (v) { p.en = v; touch(); }
+    }).wrap);
+    body.appendChild(g1);
+
+    var g2 = document.createElement("div");
+    g2.className = "grid3";
+    g2.appendChild(fieldEl({
+      label: "التصنيف", type: "select",
+      options: Object.keys(state.content.cats).map(function (k) { return [k, state.content.cats[k] + " (" + k + ")"]; }),
+      value: p.cat,
+      onInput: function (v) { p.cat = v; touch(); }
+    }).wrap);
+    g2.appendChild(fieldEl({
+      label: "CWE", dir: "ltr", value: p.cwe, ph: "CWE-89",
+      onInput: function (v) { p.cwe = v; touch(); }
+    }).wrap);
+    g2.appendChild(fieldEl({
+      label: "مرحلة سلسلة الهجوم", type: "select", options: STAGE_OPTS,
+      value: p.stage == null ? "" : String(p.stage),
+      onInput: function (v) { p.stage = v ? Number(v) : null; touch(); }
+    }).wrap);
+    body.appendChild(g2);
+
+    /* الدرجة المتوقعة */
+    var vh = document.createElement("div");
+    vh.className = "subhead";
+    vh.textContent = "الدرجة المتوقعة (CVSS v3.1)";
+    body.appendChild(vh);
+    var vg = document.createElement("div");
+    vg.className = "grid4";
+    VEC_DEFS.forEach(function (d) {
+      var key = d[0];
+      vg.appendChild(fieldEl({
+        label: d[1] + " (" + key + ")",
+        type: "select",
+        options: d[2],
+        value: p.vector[key] || d[2][0][0],
+        onInput: function (v) {
+          p.vector[key] = v;
+          touch();
+          var badge = $("#vec-badge");
+          if (badge) badge.innerHTML = sevBadge(p.vector);
+          renderList();
+        }
+      }).wrap);
+    });
+    body.appendChild(vg);
+
+    /* الشروح */
+    var t1 = document.createElement("div");
+    t1.className = "grid2";
+    [["what", "إيه هي؟ (سطر واحد)", 2], ["why", "ليه مهمة؟", 3], ["find", "إزاي تتكشف؟", 4], ["whyScore", "ليه الدرجة دي؟", 3]]
+      .forEach(function (f) {
+        t1.appendChild(fieldEl({
+          label: f[1], type: "textarea", rows: f[2], value: p[f[0]],
+          onInput: function (v) { p[f[0]] = v; touch(); }
+        }).wrap);
+      });
+    body.appendChild(t1);
+
+    /* خطوات الإصلاح */
+    var fh = document.createElement("div");
+    fh.className = "subhead";
+    fh.textContent = "خطوات الإصلاح بالترتيب (كل خطوة في سطر)";
+    body.appendChild(fh);
+    body.appendChild(fieldEl({
+      type: "textarea", rows: Math.max(4, p.fix.length + 1),
+      value: p.fix.join("\n"),
+      onInput: function (v) {
+        p.fix = v.split("\n").map(function (x) { return x.trim(); }).filter(Boolean);
+        touch();
+      }
+    }).wrap);
+
+    /* مثال الكود */
+    var ch = document.createElement("div");
+    ch.className = "subhead";
+    ch.textContent = "مثال الكود";
+    body.appendChild(ch);
+    var cg = document.createElement("div");
+    cg.className = "grid3";
+    cg.appendChild(fieldEl({
+      label: "اللغة", dir: "ltr", value: p.code.lang, ph: "python",
+      onInput: function (v) { p.code.lang = v; touch(); }
+    }).wrap);
+    cg.appendChild(fieldEl({
+      label: "العنوان", value: p.code.label, ph: "Python — قبل وبعد",
+      onInput: function (v) { p.code.label = v; touch(); }
+    }).wrap);
+    cg.appendChild(fieldEl({
+      label: "الكود نفسه", type: "textarea", rows: 9, dir: "ltr", spell: false, value: p.code.body,
+      onInput: function (v) { p.code.body = v; touch(); }
+    }).wrap);
+    body.appendChild(cg);
+    var rtlWrap = document.createElement("label");
+    rtlWrap.className = "hint";
+    rtlWrap.style.cssText = "display:flex;gap:8px;align-items:center;cursor:pointer";
+    var rtlBox = document.createElement("input");
+    rtlBox.type = "checkbox";
+    rtlBox.checked = !!p.code.rtl;
+    rtlBox.style.cssText = "width:16px;height:16px;accent-color:#2ee6a8";
+    rtlBox.addEventListener("change", function () { p.code.rtl = rtlBox.checked; touch(); });
+    rtlWrap.appendChild(rtlBox);
+    rtlWrap.appendChild(document.createTextNode("الكود عربي (يتعرض من اليمين للشمال)"));
+    body.appendChild(rtlWrap);
+
+    /* ATT&CK */
+    var ah = document.createElement("div");
+    ah.className = "subhead";
+    ah.textContent = "تقنيات MITRE ATT&CK";
+    body.appendChild(ah);
+    var ahHost = document.createElement("div");
+    body.appendChild(ahHost);
+    rowEditor(ahHost, p.attack, [
+      { k: "id", ph: "T1190", w: "110px", ltr: true },
+      { k: "name", ph: "Exploit Public-Facing Application", w: "1.2fr", ltr: true },
+      { k: "ar", ph: "شرح قصير بالعربي", w: "1.6fr" }
+    ], function () { return { id: "", name: "", ar: "" }; }, "تقنية");
+
+    /* الامتثال */
+    var mh = document.createElement("div");
+    mh.className = "subhead";
+    mh.textContent = "الامتثال (ISO 27001 / PCI DSS / PDPL) — لو مش متأكد من الكود سيبه فاضي";
+    body.appendChild(mh);
+    [["iso", "ISO 27001:2022"], ["pci", "PCI DSS v4.0"], ["pdpl", "قانون حماية البيانات 151/2020"]].forEach(function (grp) {
+      var t = document.createElement("div");
+      t.className = "hint";
+      t.textContent = grp[1];
+      body.appendChild(t);
+      var h = document.createElement("div");
+      body.appendChild(h);
+      rowEditor(h, p.compliance[grp[0]], [
+        { k: "c", ph: "A.8.28", w: "140px", ltr: true },
+        { k: "t", ph: "اسم البند", w: "2fr" }
+      ], function () { return { c: "", t: "" }; }, "بند");
+    });
+
+    /* الشرح المبسط */
+    var ph = document.createElement("div");
+    ph.className = "subhead";
+    ph.textContent = "الشرح المبسط لغير المتخصصين";
+    body.appendChild(ph);
+    var pw = document.createElement("label");
+    pw.className = "hint";
+    pw.style.cssText = "display:flex;gap:8px;align-items:center;cursor:pointer";
+    var pbox = document.createElement("input");
+    pbox.type = "checkbox";
+    pbox.checked = !!p.plain;
+    pbox.style.cssText = "width:16px;height:16px;accent-color:#2ee6a8";
+    pw.appendChild(pbox);
+    pw.appendChild(document.createTextNode("فيه شرح مبسط للثغرة دي"));
+    body.appendChild(pw);
+    var plainHost = document.createElement("div");
+    plainHost.className = "stack";
+    body.appendChild(plainHost);
+    function drawPlain() {
+      plainHost.innerHTML = "";
+      if (!p.plain) return;
+      plainHost.appendChild(fieldEl({
+        label: "إيه اللي بيحصل؟", type: "textarea", rows: 3, value: p.plain.what,
+        onInput: function (v) { p.plain.what = v; touch(); }
+      }).wrap);
+      plainHost.appendChild(fieldEl({
+        label: "التأثير على الشركة", type: "textarea", rows: 3, value: p.plain.impact,
+        onInput: function (v) { p.plain.impact = v; touch(); }
+      }).wrap);
+      plainHost.appendChild(fieldEl({
+        label: "الإصلاح بكلام بسيط", type: "textarea", rows: 3, value: p.plain.fix,
+        onInput: function (v) { p.plain.fix = v; touch(); }
+      }).wrap);
+    }
+    pbox.addEventListener("change", function () {
+      p.plain = pbox.checked ? { what: "", impact: "", fix: "" } : null;
+      touch();
+      drawPlain();
+    });
+    drawPlain();
+
+    host.appendChild(card);
+
+    $("#btn-del-entry").addEventListener("click", function () {
+      if (!confirm('تحذف ثغرة «' + (p.ar || p.id) + '» من الدليل؟ مش هتتنشر غير لما تضغط نشر التعديلات.')) return;
+      state.content.playbook.splice(state.sel, 1);
+      state.sel = Math.max(0, state.sel - 1);
+      touch();
+      renderList();
+      renderEditor();
+    });
+  }
+
+  function renderAll() {
+    renderApp();
+    renderList();
+    renderEditor();
+    switchView(state.view);
+  }
+
+  function switchView(v) {
+    state.view = v;
+    $$(".tab").forEach(function (t) { t.setAttribute("aria-selected", String(t.dataset.view === v)); });
+    $("#view-app").hidden = v !== "app";
+    $("#view-playbook").hidden = v !== "playbook";
+  }
+
+  /* ---------- النشر ---------- */
+  function validate(c) {
+    var errs = [];
+    if (!Array.isArray(c.playbook) || !c.playbook.length) errs.push("لازم ثغرة واحدة على الأقل في الدليل.");
+    var ids = {};
+    (c.playbook || []).forEach(function (p, i) {
+      var n = "الثغرة #" + (i + 1) + " (" + (p.ar || p.id || "بدون اسم") + "): ";
+      if (!p.id || !/^[a-z0-9][a-z0-9-]*$/.test(p.id)) errs.push(n + "المعرّف لازم حروف إنجليزية صغيرة وأرقام وشرطات، زي sql-injection.");
+      else if (ids[p.id]) errs.push(n + 'المعرّف "' + p.id + '" مستخدم في ثغرة تانية.');
+      else ids[p.id] = 1;
+      if (!p.ar || !p.ar.trim()) errs.push(n + "الاسم العربي فاضي.");
+      var v = p.vector || {};
+      var okVec = ["AV", "AC", "PR", "UI", "S", "C", "I", "A"].every(function (k) { return v[k]; });
+      if (!okVec) errs.push(n + "الدرجة المتوقعة ناقصة.");
+    });
+    return errs;
+  }
+
+  async function save() {
+    if (state.busy || !state.content) return;
+    var errs = validate(state.content);
+    if (errs.length) {
+      flash("err", "مش هينفع ننشر لسه", "<ul style=\"margin:8px 0 0;padding-inline-start:18px\">" +
+        errs.slice(0, 8).map(function (e) { return "<li>" + esc(e) + "</li>"; }).join("") + "</ul>");
+      return;
+    }
+    var btn = $("#btn-save");
+    state.busy = true;
+    btn.disabled = true;
+    btn.textContent = "بينشر…";
+    try {
+      var json = JSON.stringify(state.content, null, 2) + "\n";
+      var stamp = new Date().toLocaleString("ar-EG", { timeZone: "Africa/Cairo" });
+      var r = await api("/repos/" + OWNER + "/" + REPO + "/contents/" + FILE, {
+        method: "PUT",
+        body: JSON.stringify({
+          message: "تحديث محتوى الأداة من لوحة التحكم — " + stamp,
+          content: b64enc(json),
+          sha: state.sha,
+          branch: BRANCH
+        })
+      });
+      if (r.ok) {
+        state.sha = (r.data && r.data.content && r.data.content.sha) || state.sha;
+        setDirty(false);
+        var sha = (r.data && r.data.commit && r.data.commit.sha) || state.sha;
+        var short = String(sha).slice(0, 7);
+        var commitUrl = "https://github.com/" + OWNER + "/" + REPO + "/commit/" + sha;
+        flash("ok", "اتنشر — التعديل راح على GitHub",
+          '<p class="hint">الكوميت: <span class="mono">' + esc(short) + "</span> على فرع <span class=\"mono\">" + esc(BRANCH) + "</span>. " +
+          "GitHub Pages بيبني الصفحة من جديد، وده بياخد من دقيقة لدقيقتين. بعدها افتح الأداة واعمل تحديث (Ctrl+F5) لو لسه شايف القديم.</p>",
+          '<div class="st-actions">' +
+          '<a class="btn btn-sm btn-primary" href="' + esc(LIVE) + '" target="_blank" rel="noopener">افتح الأداة</a>' +
+          '<a class="btn btn-sm" href="' + esc(commitUrl) + '" target="_blank" rel="noopener">شوف الكوميت</a>' +
+          "</div>");
+        toast("اتنشر ✓");
+      } else if (r.status === 401) {
+        flash("err", "المفتاح مرفوض", "<p class=\"hint\">المفتاح غلط أو انتهت صلاحيته. اضغط «قفل» وافتح بمفتاح جديد.</p>");
+      } else if (r.status === 403 || r.status === 404) {
+        flash("err", "مفيش صلاحية كتابة", "<p class=\"hint\">" + esc(errMsg(r)) + " — تأكد إن Contents = Read and write للمستودع ده.</p>");
+      } else if (r.status === 409 || r.status === 422) {
+        flash("warn", "الملف اتغير على GitHub بعد ما فتحت الصفحة",
+          "<p class=\"hint\">عشان ما نضيّعش تعديلات حد تاني، اعمل «تحديث من GitHub» وشوف اللي اتغير، وبعدها اعمل تعديلك تاني. " +
+          "التعديلات اللي في الشاشة دلوقتي مش هتضيع غير لو عملت تحديث.</p>",
+          '<div class="st-actions"><button class="btn btn-sm" id="btn-force-reload">تحديث من GitHub</button></div>');
+        var fr = $("#btn-force-reload");
+        if (fr) fr.addEventListener("click", function () { doReload(); });
+      } else {
+        flash("err", "النشر فشل", "<p class=\"hint\">" + esc(errMsg(r)) + "</p>");
+      }
+    } catch (e) {
+      flash("err", "مش قادر أوصل GitHub", "<p class=\"hint\">اتأكد من الإنترنت وحاول تاني. (" + esc(String(e)) + ")</p>");
+    } finally {
+      state.busy = false;
+      btn.disabled = false;
+      btn.textContent = "نشر التعديلات";
+    }
+  }
+
+  async function doReload() {
+    if (state.dirty && !confirm("فيه تعديلات مش منشورة في الشاشة. تحمّل نسخة GitHub وتضيعهم؟")) return;
+    await load(false);
+    toast("اتحمّل آخر نسخة من GitHub");
+  }
+
+  /* ---------- التشغيل ---------- */
+  function wire() {
+    $("#btn-unlock").addEventListener("click", function () {
+      var v = $("#token").value.trim();
+      if (!v) {
+        var saved = "";
+        try { saved = localStorage.getItem(TKEY) || ""; } catch (e) {}
+        if (!saved) { showGate("الصق المفتاح الأول."); return; }
+        v = saved;
+      }
+      unlock(v);
+    });
+    $("#token").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") $("#btn-unlock").click();
+    });
+    $("#btn-forget").addEventListener("click", function () {
+      try { localStorage.removeItem(TKEY); } catch (e) {}
+      showGate(null);
+      toast("المفتاح اتمسح من المتصفح");
+    });
+    $("#btn-lock").addEventListener("click", function () {
+      if (state.dirty && !confirm("فيه تعديلات مش منشورة. تقفل وتضيعهم؟")) return;
+      state.token = "";
+      state.content = null;
+      state.sha = "";
+      setDirty(false);
+      try { localStorage.removeItem(TKEY); } catch (e) {}
+      showGate(null);
+      toast("اتقفلت");
+    });
+    $("#btn-save").addEventListener("click", save);
+    $("#btn-reload").addEventListener("click", doReload);
+    $("#btn-add-entry").addEventListener("click", function () {
+      var n = 1, ids = {};
+      state.content.playbook.forEach(function (p) { ids[p.id] = 1; });
+      while (ids["vuln-" + n]) n++;
+      state.content.playbook.push(normalize({ playbook: [{ id: "vuln-" + n, ar: "ثغرة جديدة", cat: Object.keys(state.content.cats)[0], stage: 2 }] }).playbook[0]);
+      state.sel = state.content.playbook.length - 1;
+      touch();
+      renderList();
+      renderEditor();
+      switchView("playbook");
+      $("#entry-editor").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    $$(".tab").forEach(function (t) {
+      t.addEventListener("click", function () { switchView(t.dataset.view); });
+    });
+    window.addEventListener("beforeunload", function (e) {
+      if (!state.dirty) return;
+      e.preventDefault();
+      e.returnValue = "";
+    });
+  }
+
+  async function boot() {
+    wire();
+    var saved = "";
+    try { saved = localStorage.getItem(TKEY) || ""; } catch (e) {}
+    if (!saved) { showGate(null); return; }
+    $("#gate").hidden = false;
+    $("#gate-msg").innerHTML = '<div class="status status-info"><span class="spin"></span><div class="st-body"><b>بيفتح بالمفتاح المحفوظ…</b></div></div>';
+    await unlock(saved);
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>

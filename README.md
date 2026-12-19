@@ -30,6 +30,12 @@ Saved data (findings, report settings, the attack chain, lookup caches) stays in
 - Compliance mappings (ISO 27001:2022 Annex A, PCI DSS v4.0, Egyptian Data Protection Law 151/2020) are pointers to the nearest control, not a legal opinion.
 - The tool does not replace manual code review.
 
+## Editing the content
+
+The editable content — the tool name, the interface text and all 25 playbook entries — lives in `content.json`. `index.html` loads it on start and falls back to the values embedded in the file when it is missing or there is no connection, so the tool still works offline and from `file://`.
+
+Edit it from `admin.html`: it commits `content.json` through the GitHub API with a fine-grained token that stays in your own browser. Setup, token steps and how to revoke it: [SETUP-ADMIN.md](SETUP-ADMIN.md).
+
 ## Licence
 
 MIT. See [LICENSE](LICENSE).

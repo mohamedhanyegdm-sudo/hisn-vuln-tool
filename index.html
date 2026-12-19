@@ -3,6 +3,10 @@
 ╔══════════════════════════════════════════════════════════════════════════════╗
 ║  حِصن — أداة تقييم الثغرات. ملف واحد، يفتح بالدبل كليك، ويعمل بدون إنترنت.   ║
 ╠══════════════════════════════════════════════════════════════════════════════╣
+║  المحتوى القابل للتعديل (الاسم، النصوص، دليل الثغرات) بقى في content.json.   ║
+║  تعدّله من admin.html من غير ما تلمس الكود. القيم اللي تحت فضلت مضمّنة في      ║
+║  الملف عشان الأداة تفضل شغالة لو content.json ناقص أو مفيش إنترنت.            ║
+╠══════════════════════════════════════════════════════════════════════════════╣
 ║  كيف تعدل — ابحث بـ Ctrl+F عن الكلمة اللي بين « » وهتلاقي المكان على طول:   ║
 ║                                                                              ║
 ║  1) اسم الأداة والوصف واسمك في التقرير   → ابحث عن:  HISN_CONFIG              ║
@@ -990,6 +994,7 @@ main{padding-block:26px 70px}
   <div class="wrap">
     <span>حِصن — أداة تقييم ثغرات عربية. تعمل بالكامل من غير إنترنت؛ البحث والتحقق من EPSS/KEV بيحتاجوا اتصال.</span>
     <span class="mono" style="font-size:.72rem">CVSS v3.1 · FIRST · NVD · EPSS · CISA KEV · ATT&amp;CK</span>
+    <a class="foot-admin" href="admin.html" title="تعديل محتوى الأداة">لوحة التحكم</a>
   </div>
 </footer>
 
@@ -2859,7 +2864,7 @@ function setupTabs() {
 
 /* ===== دليل الثغرات =====
    بيعرض كل ثغرة في PLAYBOOK: الشرح، الاكتشاف، الإصلاح، ATT&CK، الامتثال. */
-const PB_FILTERS = [["all", "الكل"], ...Object.entries(CATS)];
+let PB_FILTERS = [["all", "الكل"], ...Object.entries(CATS)];
 let pbCat = "all";
 let pbQuery = "";
 
@@ -3272,8 +3277,155 @@ function updateNet() {
   $("#net-text").textContent = on ? "متصل — بحث CVE متاح" : "بدون إنترنت — باقي الأداة شغال";
 }
 
+/* ============================================================================
+   طبقة المحتوى — content.json
+   ============================================================================
+   المحتوى القابل للتعديل (الاسم، نصوص الواجهة، دليل الثغرات) بيتقرأ من
+   content.json اللي جنب الملف ده:
+     - لو موجود (النسخة اللي على الإنترنت) بياخد مكان القيم المضمّنة.
+     - لو مش موجود، أو مفيش إنترنت، أو الملف مفتوح بالدبل كليك (file://)،
+       الأداة بتكمل بالقيم المضمّنة جوه الملف زي الأول — مفيش حاجة بتقف.
+   التعديل من admin.html، مش من هنا.
+   ============================================================================ */
+const CONTENT_URL = "content.json";
+
+function loadContent() {
+  return new Promise((resolve) => {
+    let done = false;
+    const finish = (c) => {
+      if (done) return;
+      done = true;
+      if (c) {
+        try { applyContent(c); } catch (e) { console.warn("content.json: التعديلات اتخطت", e); }
+      }
+      resolve();
+    };
+    /* من غير fetch أو من file:// بنكمل على القيم المضمّنة على طول */
+    if (typeof fetch !== "function" || location.protocol === "file:") { finish(null); return; }
+    const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    const timer = setTimeout(() => { if (ctrl) { try { ctrl.abort(); } catch (e) {} } finish(null); }, 3000);
+    const opts = { cache: "no-store" };
+    if (ctrl) opts.signal = ctrl.signal;
+    fetch(CONTENT_URL + "?v=" + Date.now(), opts)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((c) => { clearTimeout(timer); finish(c); })
+      .catch(() => { clearTimeout(timer); finish(null); });
+  });
+}
+
+/* بياخد الشكل اللي جاي من content.json ويصلّحه قبل ما يتحط في الأداة،
+   عشان أي حقل ناقص أو غلط ما يكسرش الصفحة */
+function normEntry(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  const id = String(raw.id || "").trim();
+  if (!id) return null;
+  const str = (v, d) => (typeof v === "string" ? v : d);
+  const vec = parseVector(vectorOf(Object.assign({}, DEFAULT_VECTOR, raw.vector || {}))) || { ...DEFAULT_VECTOR };
+  const code = raw.code && typeof raw.code === "object" ? raw.code : {};
+  const comp = raw.compliance && typeof raw.compliance === "object" ? raw.compliance : {};
+  const list = (v) => (Array.isArray(v) ? v : []);
+  return {
+    id,
+    ar: str(raw.ar, id),
+    en: str(raw.en, ""),
+    cat: CATS[raw.cat] ? raw.cat : "web",
+    cwe: str(raw.cwe, ""),
+    stage: [1, 2, 3, 4, 5].includes(raw.stage) ? raw.stage : null,
+    vector: vec,
+    what: str(raw.what, ""),
+    why: str(raw.why, ""),
+    find: str(raw.find, ""),
+    whyScore: str(raw.whyScore, ""),
+    fix: list(raw.fix).filter((x) => typeof x === "string" && x.trim()),
+    code: {
+      lang: str(code.lang, ""),
+      label: str(code.label, ""),
+      body: str(code.body, ""),
+      rtl: code.rtl === true
+    },
+    attack: list(raw.attack).filter((a) => a && typeof a === "object" && a.id),
+    compliance: { iso: list(comp.iso), pci: list(comp.pci), pdpl: list(comp.pdpl) },
+    plain: raw.plain && typeof raw.plain === "object" ? raw.plain : null
+  };
+}
+
+function applyContent(c) {
+  if (!c || typeof c !== "object") return;
+
+  /* 1) اسم الأداة والوصف وبيانات التقرير */
+  const app = c.app || {};
+  const txt = (v) => typeof v === "string";
+  if (txt(app.name) && app.name.trim()) HISN_CONFIG.appName = app.name.trim();
+  if (txt(app.tagline) && app.tagline.trim()) HISN_CONFIG.appTagline = app.tagline.trim();
+  if (txt(app.assessor)) HISN_CONFIG.assessor = app.assessor;
+  if (txt(app.assessorLine)) HISN_CONFIG.assessorLine = app.assessorLine;
+  if (txt(app.contact)) HISN_CONFIG.contact = app.contact;
+  if (txt(app.reportKind) && app.reportKind.trim()) HISN_CONFIG.reportKind = app.reportKind;
+  if (txt(app.reportKindEn) && app.reportKindEn.trim()) HISN_CONFIG.reportKindEn = app.reportKindEn;
+  if (txt(app.footerNote) && app.footerNote.trim()) HISN_CONFIG.footerNote = app.footerNote;
+  if (txt(app.reportFooter) && app.reportFooter.trim()) HISN_CONFIG.reportFooter = app.reportFooter;
+
+  /* الاسم في الهيدر وفي عنوان التبويب */
+  const nameEl = $(".brand-name");
+  if (nameEl) nameEl.textContent = HISN_CONFIG.appName;
+  const subEl = $(".brand-sub");
+  if (subEl) subEl.textContent = HISN_CONFIG.appTagline;
+  if (txt(app.title) && app.title.trim()) document.title = app.title.trim();
+  const footEl = $(".site-foot .wrap span");
+  if (footEl) footEl.textContent = HISN_CONFIG.footerNote;
+
+  /* 2) نصوص الواجهة */
+  if (c.ui && typeof c.ui === "object") {
+    Object.keys(c.ui).forEach((g) => {
+      if (c.ui[g] && typeof c.ui[g] === "object") UI_TEXTS[g] = Object.assign({}, UI_TEXTS[g] || {}, c.ui[g]);
+    });
+  }
+
+  /* 3) تصنيفات الدليل (فلتر البحث) */
+  if (c.cats && typeof c.cats === "object" && Object.keys(c.cats).length) {
+    Object.keys(CATS).forEach((k) => delete CATS[k]);
+    Object.keys(c.cats).forEach((k) => { CATS[k] = String(c.cats[k]); });
+    PB_FILTERS = [["all", "الكل"], ...Object.entries(CATS)];
+  }
+
+  /* 4) أمثلة خانة «اوصف اللي شوفته» */
+  if (Array.isArray(c.samples) && c.samples.length) {
+    const list = c.samples.filter((x) => typeof x === "string" && x.trim());
+    if (list.length) { CLASSIFY_SAMPLES.length = 0; CLASSIFY_SAMPLES.push(...list); }
+  }
+
+  /* 5) دليل الثغرات + الخرايط المرتبطة بيه */
+  if (Array.isArray(c.playbook) && c.playbook.length) {
+    const seen = {};
+    const list = [];
+    c.playbook.forEach((raw) => {
+      const p = normEntry(raw);
+      if (!p || seen[p.id]) return;
+      seen[p.id] = 1;
+      list.push(p);
+    });
+    if (list.length) {
+      PLAYBOOK.length = 0;
+      PLAYBOOK.push(...list);
+      Object.keys(ATTACK_MAP).forEach((k) => delete ATTACK_MAP[k]);
+      Object.keys(COMPLIANCE_MAP).forEach((k) => delete COMPLIANCE_MAP[k]);
+      Object.keys(PLAIN_MAP).forEach((k) => delete PLAIN_MAP[k]);
+      list.forEach((p) => {
+        if (p.attack.length) ATTACK_MAP[p.id] = p.attack;
+        COMPLIANCE_MAP[p.id] = p.compliance;
+        if (p.plain) PLAIN_MAP[p.id] = p.plain;
+        if (p.stage) STAGE_MAP[p.id] = p.stage;
+      });
+    }
+  }
+}
+
 /* ===== تشغيل الأداة ===== */
 document.addEventListener("DOMContentLoaded", () => {
+  loadContent().then(bootApp);
+});
+
+function bootApp() {
   try {
     const saved = JSON.parse(localStorage.getItem("hisn.calc") || "null");
     if (saved) {
@@ -3303,7 +3455,7 @@ document.addEventListener("DOMContentLoaded", () => {
   $("#to-report").addEventListener("click", () => {
     if (window.HISN_FINDINGS) window.HISN_FINDINGS.fromCalc(state.sel);
   });
-});
+}
 
 /* ============================================================================
    المخاطر: EPSS وKEV والخلاصة الموحدة
