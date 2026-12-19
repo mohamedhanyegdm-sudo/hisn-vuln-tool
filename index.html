@@ -4279,8 +4279,9 @@ const HISN_VISION = (function () {
   const KEY_LS = "hisn.gemkey";        /* المفتاح — على جهاز المستخدم بس */
   const MODEL_LS = "hisn.gemmodel";    /* الموديل اللي اتحدد آخر مرة */
   const BASE = "https://generativelanguage.googleapis.com/v1beta";
-  /* لو قائمة الموديلات مش متاحة، بندرّب على الأسماء دي بالترتيب */
-  const FALLBACK = ["gemini-3.8-flash", "gemini-3.5-flash", "gemini-3.1-flash-lite", "gemini-2.5-flash"];
+  /* ترتيب التجربة لو قائمة الموديلات مش متاحة أو الموديل المحفوظ وقع:
+     Flash-Lite الأول (حصة يومية أكبر في الخطة المجانية وأسرع)، وبعده Flash. */
+  const FALLBACK = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-flash-lite-latest", "gemini-flash-latest", "gemini-2.5-flash"];
   const MAX_SIDE = 1600;               /* أقصى ضلع للصورة بعد التصغير */
   const JPEG_Q = 0.85;
   const MAX_OUT = 1200;                /* أقصى توكنز في الرد */
@@ -4455,11 +4456,20 @@ const HISN_VISION = (function () {
         { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_ONLY_HIGH" }
       ]
     };
-    const res = await fetch(BASE + "/models/" + encodeURIComponent(model) + ":generateContent", {
-      method: "POST",
-      headers: { "x-goog-api-key": key, "Content-Type": "application/json" },
-      body: JSON.stringify(body)
-    });
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 45000);
+    let res;
+    try {
+      res = await fetch(BASE + "/models/" + encodeURIComponent(model) + ":generateContent", {
+        method: "POST",
+        headers: { "x-goog-api-key": key, "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+        signal: ctl.signal
+      });
+    } catch (e) {
+      if (e && e.name === "AbortError") { const err = new Error("timeout"); err.status = 0; throw err; }
+      throw e;
+    } finally { clearTimeout(timer); }
     let j = null, raw = "";
     try { raw = await res.text(); j = JSON.parse(raw); } catch (e) {}
     if (!res.ok) throw httpErr(res, j);
@@ -4474,21 +4484,25 @@ const HISN_VISION = (function () {
     return parseJson(txt);
   }
 
-  /* بيجرّب الموديل المحفوظ، وبعدين قائمة الموديلات المتاحة، وبعدين الأسماء الاحتياطية */
-  async function analyzeWithFallback(key) {
-    const tried = [];
+  /* ترتيب المحاولات: الموديل المحفوظ، وبعده Flash-Lite، وبعده Flash، وبعده أي موديل
+     ظاهر في قائمة المفتاح. بنكمّل للموديل اللي بعده لو: مش موجود (404)،
+     جوجل مضغوط (429/5xx)، الرد فاضي، أو الطلب اتأخر. المفتاح الغلط بس هو اللي بيوقفنا. */
+  function buildOrder(ids) {
     const order = [];
-    const cached = getModel();
-    if (cached) order.push(cached);
-    try {
-      const ids = (await listModels(key)).sort((a, b) => rankModel(b) - rankModel(a));
-      ids.slice(0, 3).forEach((id) => { if (order.indexOf(id) < 0) order.push(id); });
-    } catch (e) {
-      if (e.status === 400 || e.status === 403) throw e;   /* المفتاح نفسه غلط */
-    }
-    FALLBACK.forEach((id) => { if (order.indexOf(id) < 0) order.push(id); });
+    const has = (id) => !ids || !ids.length || ids.indexOf(id) >= 0;
+    const push = (id) => { if (id && has(id) && order.indexOf(id) < 0) order.push(id); };
+    push(getModel());
+    FALLBACK.forEach(push);
+    (ids || []).filter((id) => /flash/i.test(id)).forEach(push);
+    return order.slice(0, 5);
+  }
+
+  async function analyzeWithFallback(key) {
+    let ids = null;
+    try { ids = await listModels(key); } catch (e) { if (e.status === 400 || e.status === 403) throw e; }
+    const order = buildOrder(ids);
     let lastErr = null;
-    for (let i = 0; i < order.length && i < 6; i++) {
+    for (let i = 0; i < order.length; i++) {
       const model = order[i];
       try {
         const data = await generate(key, model, picked.dataUrl);
@@ -4496,10 +4510,8 @@ const HISN_VISION = (function () {
         return { model: model, data: data };
       } catch (e) {
         lastErr = e;
-        tried.push(model);
-        if (e.status === 404) { if (model === cached) setModel(""); continue; }
-        if (e.status === 0) continue;      /* رد فاضي — جرّب موديل تاني */
-        throw e;
+        if (e.status === 400 || e.status === 403) throw e;    /* المفتاح غلط — مفيش فايدة من موديل تاني */
+        if (e.status === 404 && model === getModel()) setModel("");
       }
     }
     throw lastErr || new Error("no-model");
@@ -4515,7 +4527,8 @@ const HISN_VISION = (function () {
     else if (st === 400 || st === 403) { title = "المفتاح مش مقبول"; body = "المفتاح غلط أو مش مسموح له بالموديل ده. افتح aistudio.google.com/apikey واعمل مفتاح جديد والصقه هنا."; }
     else if (st === 429) { title = "خلصت طلبات النهاردة المجانية"; body = "الخطة المجانية ليها حد يومي، وبيتجدد 12 بالليل بتوقيت المحيط الهادي. استخدم «وصف بكلامك» دلوقتي، أو جرّب بكرة."; }
     else if (st === 404) { title = "الموديل مش متاح"; body = "جوجل غيّرت الموديلات المتاحة. جرّب تاني بعد شوية — الأداة بتختار الموديل تلقائيًا."; }
-    else if (st === 500 || st === 503 || st === 502) { title = "جوجل مش متاح دلوقتي"; body = "جرّب تاني بعد دقيقة."; }
+    else if (st === 500 || st === 503 || st === 502) { title = "جوجل مش متاح دلوقتي"; body = "الموديلات كلها ردت إنها مضغوطة دلوقتي. جرّب تاني بعد دقيقة، أو استخدم «وصف بكلامك»."; }
+    else if (e && e.message === "timeout") { title = "التحليل اتأخر"; body = "الطلب قعد وقت طويل من غير رد. جرّب تاني — لو حصل كذا مرة، جرّب صورة أصغر أو استخدم «وصف بكلامك»."; }
     else if (e && e.name === "TypeError") { title = "الطلب ماقدرش يوصل"; body = "يا إما مفيش إنترنت، يا إما الصفحة مفتوحة من الملف مباشرة (file://) والمتصفح بيمنع الطلب. افتح النسخة الأونلاين وجرّب."; }
     else { title = "حصل خطأ في التحليل"; body = (e && e.message ? String(e.message) : "جرّب تاني."); }
     return '<div class="status status-err"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 9v4m0 3.5v.5"/><circle cx="12" cy="12" r="9"/></svg>' +
