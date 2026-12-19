@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1840" height="1250" viewBox="0 0 1840 1250" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif">
+<defs><marker id="m64748b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="m6d28d9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/></marker></defs>
+<rect width="1840" height="1250" fill="#f7f9fb"/>
+<rect x="0" y="0" width="1840" height="104" fill="#ffffff"/>
+<rect x="0" y="104" width="1840" height="2" fill="#0f766e"/>
+<text x="1784" y="52" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="29" font-weight="700" fill="#0f172a" direction="rtl">المحتوى والتقرير — من الـ٢٥ نوع للتقرير اللي بيتسلّم</text>
+<text x="1784" y="84" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="14.5" fill="#64748b" direction="rtl">content.json هو اللي بيتعدّل، والتقرير بيتبني من قائمة الثغرات — مفيش قاعدة بيانات ومفيش سيرفر</text>
+<rect x="56" y="40" width="70.187" height="28" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="91.0935" y="59" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="13" fill="#64748b" text-anchor="middle">03 / 05</text>
+<text x="1784" y="146" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="17" font-weight="700" fill="#0f766e" direction="rtl">١ · المحتوى — content.json</text>
+<text x="1784" y="168" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#64748b" direction="rtl">ملف واحد في المستودع، بيتقرأ عند كل فتح</text>
+<rect x="1220" y="180" width="564" height="232" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
+<rect x="1778" y="192" width="6" height="208" rx="3" fill="#0f766e"/>
+<text x="1762" y="208" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="15.5" font-weight="700" fill="#0f172a" direction="rtl">النوع الواحد = ١٦ حقل</text>
+<rect x="1639.5" y="224" width="122.5" height="30" rx="7" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1700.75" y="244" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="11.5" fill="#0f766e" text-anchor="middle">id</text>
+<rect x="1507" y="224" width="122.5" height="30" rx="7" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1568.25" y="244" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="11.5" fill="#0f766e" text-anchor="middle">ar</text>
+<rect x="1374.5" y="224" width="122.5" height="30" rx="7" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1435.75" y="244" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="11.5" fill="#0f766e" text-anchor="middle">en</text>
+<rect x="1242" y="224" width="122.5" height="30" rx="7" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1303.25" y="244" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="11.5" fill="#0f766e" text-anchor="middle">cat</text>
+<rect x="1639.5" y="264" width="122.5" height="30" rx="7" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1700.75" y="284" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="11.5" fill="#0f766e" text-anchor="middle">cwe</text>
+<rect x="1507" y="264" width="122.5" height="30" rx="7" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1568.25" y="284" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="11.5" fill="#0f766e" text-anchor="middle">stage</text>
+<rect x="1374.5" y="264" width="122.5" height="30" rx="7" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1435.75" y="284" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="11.5" fill="#0f766e" text-anchor="middle">vector</text>
+<rect x="1242" y="264" width="122.5" height="30" rx="7" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1303.25" y="284" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="11.5" fill="#0f766e" text-anchor="middle">what</text>
+<rect x="1639.5" y="304" width="122.5" height="30" rx="7" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1700.75" y="324" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="11.5" fill="#0f766e" text-anchor="middle">why</text>
+<rect x="1507" y="304" width="122.5" height="30" rx="7" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1568.25" y="324" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="11.5" fill="#0f766e" text-anchor="middle">find</text>
+<rect x="1374.5" y="304" width="122.5" height="30" rx="7" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1435.75" y="324" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="11.5" fill="#0f766e" text-anchor="middle">whyScore</text>
+<rect x="1242" y="304" width="122.5" height="30" rx="7" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1303.25" y="324" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="11.5" fill="#0f766e" text-anchor="middle">fix[]</text>
+<rect x="1639.5" y="344" width="122.5" height="30" rx="7" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1700.75" y="364" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="11.5" fill="#0f766e" text-anchor="middle">code</text>
+<rect x="1507" y="344" width="122.5" height="30" rx="7" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1568.25" y="364" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="11.5" fill="#0f766e" text-anchor="middle">attack[]</text>
+<rect x="1374.5" y="344" width="122.5" height="30" rx="7" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1435.75" y="364" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="11.5" fill="#0f766e" text-anchor="middle">compliance</text>
+<rect x="1242" y="344" width="122.5" height="30" rx="7" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1303.25" y="364" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="11.5" fill="#0f766e" text-anchor="middle">plain[]</text>
+<rect x="1220" y="432" width="564" height="214" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
+<rect x="1778" y="444" width="6" height="190" rx="3" fill="#0f766e"/>
+<text x="1764" y="457" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="16.5" font-weight="700" fill="#0f172a" direction="rtl">إيه اللي جوه كل نوع</text>
+<circle cx="1770" cy="473.4" r="2.4" fill="#0f766e" opacity="0.85"/>
+<text x="1756" y="478" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">what و why — يعني إيه، وليه هو خطر</text>
+<circle cx="1770" cy="494.4" r="2.4" fill="#0f766e" opacity="0.85"/>
+<text x="1756" y="499" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">find — إزاي تكتشفه خطوة بخطوة</text>
+<circle cx="1770" cy="515.4" r="2.4" fill="#0f766e" opacity="0.85"/>
+<text x="1756" y="520" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">fix[] — إصلاح مرتب بالأولوية</text>
+<circle cx="1770" cy="536.4" r="2.4" fill="#0f766e" opacity="0.85"/>
+<text x="1756" y="541" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">code — مثال كود للثغرة وللإصلاح</text>
+<circle cx="1770" cy="557.4" r="2.4" fill="#0f766e" opacity="0.85"/>
+<text x="1756" y="562" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">attack[] — تقنيات MITRE ATT&amp;CK</text>
+<circle cx="1770" cy="578.4" r="2.4" fill="#0f766e" opacity="0.85"/>
+<text x="1756" y="583" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">compliance — ISO 27001 · PCI DSS · قانون 151/2020</text>
+<rect x="1220" y="666" width="564" height="152" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
+<rect x="1778" y="678" width="6" height="128" rx="3" fill="#64748b"/>
+<text x="1764" y="691" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="16.5" font-weight="700" fill="#0f172a" direction="rtl">اللي مش بيتعدّل من اللوحة</text>
+<circle cx="1770" cy="707.4" r="2.4" fill="#64748b" opacity="0.85"/>
+<text x="1756" y="712" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">منطق الحساب: CVSS والحكم والترتيب</text>
+<circle cx="1770" cy="728.4" r="2.4" fill="#64748b" opacity="0.85"/>
+<text x="1756" y="733" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">بنية الصفحة و index.html نفسه</text>
+<circle cx="1770" cy="749.4" r="2.4" fill="#64748b" opacity="0.85"/>
+<text x="1756" y="754" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">كتالوج KEV المضمّن ومفاتيح التخزين</text>
+<text x="1180" y="146" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="17" font-weight="700" fill="#1d4ed8" direction="rtl">٢ · الدليل فين بيستخدم</text>
+<text x="1180" y="168" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#64748b" direction="rtl">نفس الـ٢٥ نوع في كل المسارات</text>
+<rect x="640" y="180" width="540" height="140" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
+<rect x="1174" y="192" width="6" height="116" rx="3" fill="#1d4ed8"/>
+<text x="1160" y="205" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="16.5" font-weight="700" fill="#0f172a" direction="rtl">حاسبة CVSS</text>
+<circle cx="1166" cy="221.4" r="2.4" fill="#1d4ed8" opacity="0.85"/>
+<text x="1152" y="226" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">تختار النوع → المتجه بيتحط جاهز</text>
+<circle cx="1166" cy="242.4" r="2.4" fill="#1d4ed8" opacity="0.85"/>
+<text x="1152" y="247" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">وتعدّل المقاييس لو محتاج</text>
+<path d="M 1220,250 L 1180,250" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m64748b)"/>
+<rect x="640" y="340" width="540" height="140" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
+<rect x="1174" y="352" width="6" height="116" rx="3" fill="#1d4ed8"/>
+<text x="1160" y="365" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="16.5" font-weight="700" fill="#0f172a" direction="rtl">قائمة الثغرات</text>
+<circle cx="1166" cy="381.4" r="2.4" fill="#1d4ed8" opacity="0.85"/>
+<text x="1152" y="386" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">زرار واحد يضيف الثغرة بدرجتها</text>
+<circle cx="1166" cy="402.4" r="2.4" fill="#1d4ed8" opacity="0.85"/>
+<text x="1152" y="407" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">الوصف وخطوات الإصلاح بيتعبّوا لوحدهم</text>
+<path d="M 1220,410 L 1180,410" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m64748b)"/>
+<rect x="640" y="500" width="540" height="140" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
+<rect x="1174" y="512" width="6" height="116" rx="3" fill="#1d4ed8"/>
+<text x="1160" y="525" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="16.5" font-weight="700" fill="#0f172a" direction="rtl">تحليل الصورة</text>
+<circle cx="1166" cy="541.4" r="2.4" fill="#1d4ed8" opacity="0.85"/>
+<text x="1152" y="546" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">Gemini بيرجّع id من الـ٢٥</text>
+<circle cx="1166" cy="562.4" r="2.4" fill="#1d4ed8" opacity="0.85"/>
+<text x="1152" y="567" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">الأداة بتجيب المتجه والشرح من الدليل</text>
+<path d="M 1220,570 L 1180,570" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m64748b)"/>
+<rect x="640" y="660" width="540" height="140" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
+<rect x="1174" y="672" width="6" height="116" rx="3" fill="#1d4ed8"/>
+<text x="1160" y="685" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="16.5" font-weight="700" fill="#0f172a" direction="rtl">تصنيف الوصف</text>
+<circle cx="1166" cy="701.4" r="2.4" fill="#1d4ed8" opacity="0.85"/>
+<text x="1152" y="706" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">نفس الـ٢٥ نوع، بس بقواعد كلمات</text>
+<circle cx="1166" cy="722.4" r="2.4" fill="#1d4ed8" opacity="0.85"/>
+<text x="1152" y="727" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">لو النوع مش في الدليل: بيقول كده صريح</text>
+<path d="M 1220,730 L 1180,730" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m64748b)"/>
+<text x="600" y="146" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="17" font-weight="700" fill="#b45309" direction="rtl">٣ · التقرير — HISN_REPORT</text>
+<text x="600" y="168" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#64748b" direction="rtl">بيتبني في الصفحة نفسها، جاهز للطباعة</text>
+<rect x="96" y="180" width="504" height="660" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
+<rect x="594" y="192" width="6" height="636" rx="3" fill="#b45309"/>
+<circle cx="566" cy="220" r="13" fill="#b45309" opacity="0.12"/>
+<text x="566" y="224.5" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#b45309" text-anchor="middle" direction="rtl">١</text>
+<text x="544" y="218" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="14" font-weight="700" fill="#0f172a" direction="rtl">رأس التقرير</text>
+<text x="544" y="240" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#64748b" direction="rtl">جهة التقييم، المرجع، التاريخ</text>
+<circle cx="566" cy="296" r="13" fill="#b45309" opacity="0.12"/>
+<text x="566" y="300.5" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#b45309" text-anchor="middle" direction="rtl">٢</text>
+<text x="544" y="294" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="14" font-weight="700" fill="#0f172a" direction="rtl">بيانات التقرير</text>
+<text x="544" y="316" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#64748b" direction="rtl">العميل، النطاق، المنهجية</text>
+<circle cx="566" cy="372" r="13" fill="#b45309" opacity="0.12"/>
+<text x="566" y="376.5" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#b45309" text-anchor="middle" direction="rtl">٣</text>
+<text x="544" y="370" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="14" font-weight="700" fill="#0f172a" direction="rtl">ملخص تنفيذي</text>
+<text x="544" y="392" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#64748b" direction="rtl">عدد كل درجة، أعلى درجة، أهم ٣ أولويات</text>
+<circle cx="566" cy="448" r="13" fill="#b45309" opacity="0.12"/>
+<text x="566" y="452.5" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#b45309" text-anchor="middle" direction="rtl">٤</text>
+<text x="544" y="446" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="14" font-weight="700" fill="#0f172a" direction="rtl">توزيع الخطورة</text>
+<text x="544" y="468" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#64748b" direction="rtl">رسم بياني بالأعمدة</text>
+<circle cx="566" cy="524" r="13" fill="#b45309" opacity="0.12"/>
+<text x="566" y="528.5" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#b45309" text-anchor="middle" direction="rtl">٥</text>
+<text x="544" y="522" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="14" font-weight="700" fill="#0f172a" direction="rtl">جدول الثغرات</text>
+<text x="544" y="544" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#64748b" direction="rtl">كل ثغرة ودرجتها ومتجهها</text>
+<circle cx="566" cy="600" r="13" fill="#b45309" opacity="0.12"/>
+<text x="566" y="604.5" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#b45309" text-anchor="middle" direction="rtl">٦</text>
+<text x="544" y="598" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="14" font-weight="700" fill="#0f172a" direction="rtl">تفاصيل كل ثغرة</text>
+<text x="544" y="620" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#64748b" direction="rtl">وصف، تأثير، إصلاح، ATT&amp;CK، مراجع</text>
+<circle cx="566" cy="676" r="13" fill="#b45309" opacity="0.12"/>
+<text x="566" y="680.5" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#b45309" text-anchor="middle" direction="rtl">٧</text>
+<text x="544" y="674" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="14" font-weight="700" fill="#0f172a" direction="rtl">خطة الإصلاح</text>
+<text x="544" y="696" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#64748b" direction="rtl">مرتبة بالأولوية والمهلة</text>
+<circle cx="566" cy="752" r="13" fill="#b45309" opacity="0.12"/>
+<text x="566" y="756.5" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#b45309" text-anchor="middle" direction="rtl">٨</text>
+<text x="544" y="750" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="14" font-weight="700" fill="#0f172a" direction="rtl">اختياري</text>
+<text x="544" y="772" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#64748b" direction="rtl">نسخة لغير المتخصصين + سلسلة الهجوم</text>
+<text x="578" y="812" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#64748b" direction="rtl">الطباعة من المتصفح (Ctrl+P) بأنماط طباعة مخصّصة</text>
+<text x="1784" y="892" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="17" font-weight="700" fill="#6d28d9" direction="rtl">٤ · إزاي المحتوى بيتغيّر — admin.html</text>
+<text x="1784" y="914" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#64748b" direction="rtl">اللوحة بتكتب في المستودع عن طريق GitHub API، والتوكن في متصفح المشرف بس.</text>
+<rect x="1524" y="934" width="260" height="126" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
+<rect x="1779" y="946" width="5" height="102" rx="2.5" fill="#6d28d9"/>
+<circle cx="1548" cy="958" r="11" fill="#6d28d9" opacity="0.12"/>
+<text x="1548" y="962" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="11" font-weight="700" fill="#6d28d9" text-anchor="middle">1</text>
+<text x="1768" y="964" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13.5" font-weight="700" fill="#0f172a" direction="rtl">توكن GitHub</text>
+<text x="1768" y="992" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#334155" direction="rtl">fine-grained، صلاحية Contents: RW</text>
+<text x="1768" y="1014" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#334155" direction="rtl">بيتخزن في المتصفح بس</text>
+<path d="M 1524,997 L 1500,997" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m64748b)"/>
+<rect x="1238" y="934" width="260" height="126" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
+<rect x="1493" y="946" width="5" height="102" rx="2.5" fill="#6d28d9"/>
+<circle cx="1262" cy="958" r="11" fill="#6d28d9" opacity="0.12"/>
+<text x="1262" y="962" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="11" font-weight="700" fill="#6d28d9" text-anchor="middle">2</text>
+<text x="1482" y="964" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13.5" font-weight="700" fill="#0f172a" direction="rtl">GET content.json</text>
+<text x="1482" y="992" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#334155" direction="rtl">بيرجع المحتوى base64</text>
+<text x="1482" y="1014" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#334155" direction="rtl">ومعه sha الملف الحالي</text>
+<path d="M 1238,997 L 1214,997" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m64748b)"/>
+<rect x="952" y="934" width="260" height="126" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
+<rect x="1207" y="946" width="5" height="102" rx="2.5" fill="#6d28d9"/>
+<circle cx="976" cy="958" r="11" fill="#6d28d9" opacity="0.12"/>
+<text x="976" y="962" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="11" font-weight="700" fill="#6d28d9" text-anchor="middle">3</text>
+<text x="1196" y="964" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13.5" font-weight="700" fill="#0f172a" direction="rtl">validate()</text>
+<text x="1196" y="992" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#334155" direction="rtl">معرّف مكرر أو فاضي؟</text>
+<text x="1196" y="1014" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#334155" direction="rtl">متجه ناقص؟ → مش هينشر</text>
+<path d="M 952,997 L 928,997" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m64748b)"/>
+<rect x="666" y="934" width="260" height="126" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
+<rect x="921" y="946" width="5" height="102" rx="2.5" fill="#6d28d9"/>
+<circle cx="690" cy="958" r="11" fill="#6d28d9" opacity="0.12"/>
+<text x="690" y="962" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="11" font-weight="700" fill="#6d28d9" text-anchor="middle">4</text>
+<text x="910" y="964" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13.5" font-weight="700" fill="#0f172a" direction="rtl">PUT + sha</text>
+<text x="910" y="992" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#334155" direction="rtl">الـsha القديم يمنع الكتابة فوق</text>
+<text x="910" y="1014" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#334155" direction="rtl">تعديل حد تاني (409)</text>
+<path d="M 666,997 L 642,997" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m64748b)"/>
+<rect x="380" y="934" width="260" height="126" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
+<rect x="635" y="946" width="5" height="102" rx="2.5" fill="#6d28d9"/>
+<circle cx="404" cy="958" r="11" fill="#6d28d9" opacity="0.12"/>
+<text x="404" y="962" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="11" font-weight="700" fill="#6d28d9" text-anchor="middle">5</text>
+<text x="624" y="964" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13.5" font-weight="700" fill="#0f172a" direction="rtl">كوميت + نشر</text>
+<text x="624" y="992" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#334155" direction="rtl">GitHub بيعمل كوميت على main</text>
+<text x="624" y="1014" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#334155" direction="rtl">Pages بيبني تاني في دقيقة أو دقيقتين</text>
+<path d="M 380,997 L 356,997" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m64748b)"/>
+<rect x="94" y="934" width="260" height="126" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
+<rect x="349" y="946" width="5" height="102" rx="2.5" fill="#6d28d9"/>
+<circle cx="118" cy="958" r="11" fill="#6d28d9" opacity="0.12"/>
+<text x="118" y="962" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="11" font-weight="700" fill="#6d28d9" text-anchor="middle">6</text>
+<text x="338" y="964" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13.5" font-weight="700" fill="#0f172a" direction="rtl">loadContent()</text>
+<text x="338" y="992" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#334155" direction="rtl">أول فتح بعد كده بيقرأ</text>
+<text x="338" y="1014" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#334155" direction="rtl">النسخة الجديدة</text>
+<path d="M 1750,1120 L 1784,1120" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m64748b)"/>
+<text x="1744" y="1124" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#64748b" direction="rtl">بيانات جوه الصفحة</text>
+<path d="M 1566.43,1120 L 1600.43,1120" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#m6d28d9)"/>
+<text x="1560.43" y="1124" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#64748b" direction="rtl">طلب بيخرج من الجهاز</text>
+<text x="56" y="1224" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="11.5" fill="#94a3b8">hisn-vuln-tool · docs/diagrams/03-content-and-report · MIT</text>
+</svg>

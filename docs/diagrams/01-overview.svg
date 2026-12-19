@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1840" height="1420" viewBox="0 0 1840 1420" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif">
+<defs><marker id="m6d28d9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/></marker><marker id="m64748b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="m15803d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker></defs>
+<rect width="1840" height="1420" fill="#f7f9fb"/>
+<rect x="0" y="0" width="1840" height="104" fill="#ffffff"/>
+<rect x="0" y="104" width="1840" height="2" fill="#0f766e"/>
+<text x="1784" y="52" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="29" font-weight="700" fill="#0f172a" direction="rtl">الصورة الكاملة — من فتح الصفحة لحد التقرير</text>
+<text x="1784" y="84" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="14.5" fill="#64748b" direction="rtl">حِصن · صفحة واحدة index.html على GitHub Pages · كل الحساب بيحصل في المتصفح، مفيش سيرفر</text>
+<rect x="56" y="40" width="70.187" height="28" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="91.0935" y="59" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="13" fill="#64748b" text-anchor="middle">01 / 05</text>
+<text x="1784" y="142" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="17" font-weight="700" fill="#6d28d9" direction="rtl">٤ · اللي بيخرج من جهازك — أربع خدمات، وكلها اختيارية</text>
+<text x="1784" y="164" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#64748b" direction="rtl">الخط المتقطع = طلب بيخرج وردّ بيرجع. مفيش سيرفر للأداة، ولا تحليلات، ولا تتبّع.</text>
+<rect x="1352" y="182" width="392" height="132" rx="12" fill="#ffffff" stroke="#6d28d9" stroke-width="1.4" stroke-dasharray="6 5"/>
+<rect x="1738" y="194" width="6" height="108" rx="3" fill="#6d28d9"/>
+<text x="1724" y="209" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="16" font-weight="700" fill="#0f172a" text-anchor="end">Gemini API</text>
+<text x="1724" y="230" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="10.5" fill="#6d28d9" text-anchor="end">generativelanguage.googleapis.com</text>
+<text x="1724" y="253" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#334155" direction="rtl">بيتبعت: الصورة بعد ما تتصغّر</text>
+<text x="1724" y="274" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#334155" direction="rtl">بيرجع: نوع الثغرة + الدليل + الإصلاح</text>
+<text x="1724" y="295" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#334155" direction="rtl">من: تحليل الصورة</text>
+<rect x="936" y="182" width="392" height="132" rx="12" fill="#ffffff" stroke="#6d28d9" stroke-width="1.4" stroke-dasharray="6 5"/>
+<rect x="1322" y="194" width="6" height="108" rx="3" fill="#6d28d9"/>
+<text x="1308" y="209" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="16" font-weight="700" fill="#0f172a" text-anchor="end">NVD API</text>
+<text x="1308" y="230" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="10.5" fill="#6d28d9" text-anchor="end">services.nvd.nist.gov/rest/json/cves/2.0</text>
+<text x="1308" y="253" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#334155" direction="rtl">بيتبعت: رقم الـCVE بس</text>
+<text x="1308" y="274" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#334155" direction="rtl">بيرجع: الدرجة والمتجه والوصف</text>
+<text x="1308" y="295" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#334155" direction="rtl">من: بحث CVE</text>
+<rect x="520" y="182" width="392" height="132" rx="12" fill="#ffffff" stroke="#6d28d9" stroke-width="1.4" stroke-dasharray="6 5"/>
+<rect x="906" y="194" width="6" height="108" rx="3" fill="#6d28d9"/>
+<text x="892" y="209" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="16" font-weight="700" fill="#0f172a" text-anchor="end">FIRST EPSS</text>
+<text x="892" y="230" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="10.5" fill="#6d28d9" text-anchor="end">api.first.org/data/v1/epss</text>
+<text x="892" y="253" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#334155" direction="rtl">بيتبعت: رقم الـCVE</text>
+<text x="892" y="274" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#334155" direction="rtl">بيرجع: احتمال الاستغلال في 30 يوم</text>
+<text x="892" y="295" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#334155" direction="rtl">من: بحث CVE</text>
+<rect x="104" y="182" width="392" height="132" rx="12" fill="#ffffff" stroke="#6d28d9" stroke-width="1.4" stroke-dasharray="6 5"/>
+<rect x="490" y="194" width="6" height="108" rx="3" fill="#6d28d9"/>
+<text x="476" y="209" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="16" font-weight="700" fill="#0f172a" text-anchor="end">CISA KEV</text>
+<text x="476" y="230" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="10.5" fill="#6d28d9" text-anchor="end">raw.githubusercontent.com/cisagov/kev-data</text>
+<text x="476" y="253" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#334155" direction="rtl">بيتبعت: مفيش — طلب للكتالوج</text>
+<text x="476" y="274" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#334155" direction="rtl">بيرجع: الكتالوج كامل كل 12 ساعة</text>
+<text x="476" y="295" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#334155" direction="rtl">من: تحديث الكتالوج</text>
+<rect x="60" y="360" width="1720" height="984" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+<text x="1744" y="392" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="15" font-weight="700" fill="#0f172a" direction="rtl">المتصفح — جهاز الزائر</text>
+<text x="1744" y="412" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#64748b" direction="rtl">index.html من GitHub Pages · مفيش سيرفر ومفيش build ومفيش مكتبات خارجية</text>
+<path d="M 1548,360 L 1548,316" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#m6d28d9)"/>
+<path d="M 1132,360 L 1132,316" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#m6d28d9)"/>
+<path d="M 716,360 L 716,316" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#m6d28d9)"/>
+<path d="M 300,360 L 300,316" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#m6d28d9)"/>
+<text x="1744" y="448" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="17" font-weight="700" fill="#0f766e" direction="rtl">١ · اللي بتدخله</text>
+<text x="1380" y="448" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="17" font-weight="700" fill="#1d4ed8" direction="rtl">٢ · اللي بيحصل جوه الصفحة</text>
+<text x="740" y="448" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="17" font-weight="700" fill="#b45309" direction="rtl">٣ · اللي بيطلعلك</text>
+<rect x="1424" y="466" width="320" height="99" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
+<rect x="1738" y="478" width="6" height="75" rx="3" fill="#0f766e"/>
+<text x="1724" y="491" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="16.5" font-weight="700" fill="#0f172a" direction="rtl">سكرين شوت</text>
+<circle cx="1730" cy="507.4" r="2.4" fill="#0f766e" opacity="0.85"/>
+<text x="1716" y="512" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">من المتصفح أو Burp أو التيرمنال</text>
+<circle cx="1730" cy="528.4" r="2.4" fill="#0f766e" opacity="0.85"/>
+<text x="1716" y="533" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">ارفع · اسحب · Ctrl+V</text>
+<text x="1724" y="551" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#b45309" direction="rtl">محتاج إنترنت</text>
+<circle cx="1642.63" cy="547" r="3.2" fill="#b45309"/>
+<rect x="1424" y="611.25" width="320" height="99" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
+<rect x="1738" y="623.25" width="6" height="75" rx="3" fill="#0f766e"/>
+<text x="1724" y="636.25" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="16.5" font-weight="700" fill="#0f172a" direction="rtl">رقم CVE</text>
+<circle cx="1730" cy="652.65" r="2.4" fill="#0f766e" opacity="0.85"/>
+<text x="1716" y="657.25" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">CVE-2021-44228</text>
+<circle cx="1730" cy="673.65" r="2.4" fill="#0f766e" opacity="0.85"/>
+<text x="1716" y="678.25" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">20 CVE مشهورة مضمّنة أوفلاين</text>
+<text x="1724" y="696.25" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#b45309" direction="rtl">محتاج إنترنت</text>
+<circle cx="1642.63" cy="692.25" r="3.2" fill="#b45309"/>
+<rect x="1424" y="756.5" width="320" height="99" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
+<rect x="1738" y="768.5" width="6" height="75" rx="3" fill="#0f766e"/>
+<text x="1724" y="781.5" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="16.5" font-weight="700" fill="#0f172a" direction="rtl">وصف بكلامك</text>
+<circle cx="1730" cy="797.9" r="2.4" fill="#0f766e" opacity="0.85"/>
+<text x="1716" y="802.5" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">جملة بالعربي عن اللي شوفته</text>
+<circle cx="1730" cy="818.9" r="2.4" fill="#0f766e" opacity="0.85"/>
+<text x="1716" y="823.5" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">25 مثال جاهز للتجربة</text>
+<text x="1724" y="841.5" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#15803d" direction="rtl">أوفلاين</text>
+<circle cx="1671.06" cy="837.5" r="3.2" fill="#15803d"/>
+<rect x="1424" y="901.75" width="320" height="99" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
+<rect x="1738" y="913.75" width="6" height="75" rx="3" fill="#0f766e"/>
+<text x="1724" y="926.75" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="16.5" font-weight="700" fill="#0f172a" direction="rtl">متجه CVSS</text>
+<circle cx="1730" cy="943.15" r="2.4" fill="#0f766e" opacity="0.85"/>
+<text x="1716" y="947.75" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">تختار 8 مقاييس</text>
+<circle cx="1730" cy="964.15" r="2.4" fill="#0f766e" opacity="0.85"/>
+<text x="1716" y="968.75" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">أو تبدأ من نوع في الدليل</text>
+<text x="1724" y="986.75" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#15803d" direction="rtl">أوفلاين</text>
+<circle cx="1671.06" cy="982.75" r="3.2" fill="#15803d"/>
+<rect x="1424" y="1047" width="320" height="99" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
+<rect x="1738" y="1059" width="6" height="75" rx="3" fill="#0f766e"/>
+<text x="1724" y="1072" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="16.5" font-weight="700" fill="#0f172a" direction="rtl">نوع من الدليل</text>
+<circle cx="1730" cy="1088.4" r="2.4" fill="#0f766e" opacity="0.85"/>
+<text x="1716" y="1093" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">25 نوع بمتجه جاهز</text>
+<circle cx="1730" cy="1109.4" r="2.4" fill="#0f766e" opacity="0.85"/>
+<text x="1716" y="1114" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">شرح · كشف · إصلاح · كود</text>
+<text x="1724" y="1132" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#15803d" direction="rtl">أوفلاين</text>
+<circle cx="1671.06" cy="1128" r="3.2" fill="#15803d"/>
+<rect x="796" y="466" width="584" height="120" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
+<rect x="1374" y="478" width="6" height="96" rx="3" fill="#1d4ed8"/>
+<text x="1360" y="491" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="16.5" font-weight="700" fill="#0f172a" direction="rtl">تحليل الصورة — HISN_VISION</text>
+<circle cx="1366" cy="507.4" r="2.4" fill="#1d4ed8" opacity="0.85"/>
+<text x="1352" y="512" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">Gemini بيقرا الصورة ويرجّع JSON</text>
+<circle cx="1366" cy="528.4" r="2.4" fill="#1d4ed8" opacity="0.85"/>
+<text x="1352" y="533" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">بيختار موديل متاح للمفتاح تلقائيًا</text>
+<circle cx="1366" cy="549.4" r="2.4" fill="#1d4ed8" opacity="0.85"/>
+<text x="1352" y="554" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">نوع من الـ25 · الدليل · أول إصلاح</text>
+<text x="1360" y="572" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#b45309" direction="rtl">محتاج إنترنت</text>
+<circle cx="1278.63" cy="568" r="3.2" fill="#b45309"/>
+<rect x="796" y="606" width="584" height="120" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
+<rect x="1374" y="618" width="6" height="96" rx="3" fill="#1d4ed8"/>
+<text x="1360" y="631" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="16.5" font-weight="700" fill="#0f172a" direction="rtl">بيانات CVE والحكم — HISN_RISK · ⁦verdict()⁩</text>
+<circle cx="1366" cy="647.4" r="2.4" fill="#1d4ed8" opacity="0.85"/>
+<text x="1352" y="652" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">NVD: الدرجة الرسمية · EPSS: احتمال الاستغلال</text>
+<circle cx="1366" cy="668.4" r="2.4" fill="#1d4ed8" opacity="0.85"/>
+<text x="1352" y="673" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">CISA KEV: مستغل فعليًا (الكتالوج مضمّن)</text>
+<circle cx="1366" cy="689.4" r="2.4" fill="#1d4ed8" opacity="0.85"/>
+<text x="1352" y="694" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">الدرجة + الاحتمال + الاستغلال = حكم ومهلة</text>
+<text x="1360" y="712" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#b45309" direction="rtl">محتاج إنترنت</text>
+<circle cx="1278.63" cy="708" r="3.2" fill="#b45309"/>
+<rect x="796" y="746" width="584" height="120" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
+<rect x="1374" y="758" width="6" height="96" rx="3" fill="#1d4ed8"/>
+<text x="1360" y="771" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="16.5" font-weight="700" fill="#0f172a" direction="rtl">تصنيف الوصف — HISN_CLASSIFY</text>
+<circle cx="1366" cy="787.4" r="2.4" fill="#1d4ed8" opacity="0.85"/>
+<text x="1352" y="792" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">25 مجموعة قواعد: عبارة قوية (3) وكلمة عامة (1)</text>
+<circle cx="1366" cy="808.4" r="2.4" fill="#1d4ed8" opacity="0.85"/>
+<text x="1352" y="813" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">متجه مقترح + سبب لكل مقياس</text>
+<circle cx="1366" cy="829.4" r="2.4" fill="#1d4ed8" opacity="0.85"/>
+<text x="1352" y="834" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">لو الحالتين متقاربتين: بيقول «مش متأكد»</text>
+<text x="1360" y="852" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#15803d" direction="rtl">أوفلاين</text>
+<circle cx="1307.06" cy="848" r="3.2" fill="#15803d"/>
+<rect x="796" y="886" width="584" height="120" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
+<rect x="1374" y="898" width="6" height="96" rx="3" fill="#1d4ed8"/>
+<text x="1360" y="911" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="16.5" font-weight="700" fill="#0f172a" direction="rtl">محرك CVSS — ⁦cvss()⁩</text>
+<circle cx="1366" cy="927.4" r="2.4" fill="#1d4ed8" opacity="0.85"/>
+<text x="1352" y="932" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">معادلة FIRST الرسمية على 8 مقاييس</text>
+<circle cx="1366" cy="948.4" r="2.4" fill="#1d4ed8" opacity="0.85"/>
+<text x="1352" y="953" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">درجة من 10 + متجه جاهز للنسخ</text>
+<circle cx="1366" cy="969.4" r="2.4" fill="#1d4ed8" opacity="0.85"/>
+<text x="1352" y="974" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">التقريب لأعلى خانة عشرية زي NVD</text>
+<text x="1360" y="992" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#15803d" direction="rtl">أوفلاين</text>
+<circle cx="1307.06" cy="988" r="3.2" fill="#15803d"/>
+<rect x="796" y="1026" width="584" height="120" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
+<rect x="1374" y="1038" width="6" height="96" rx="3" fill="#1d4ed8"/>
+<text x="1360" y="1051" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="16.5" font-weight="700" fill="#0f172a" direction="rtl">دليل الثغرات — PLAYBOOK</text>
+<circle cx="1366" cy="1067.4" r="2.4" fill="#1d4ed8" opacity="0.85"/>
+<text x="1352" y="1072" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">25 ثغرة: شرح · كشف · إصلاح مرتب · كود</text>
+<circle cx="1366" cy="1088.4" r="2.4" fill="#1d4ed8" opacity="0.85"/>
+<text x="1352" y="1093" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">ATT&amp;CK + امتثال + شرح لغير المتخصصين</text>
+<circle cx="1366" cy="1109.4" r="2.4" fill="#1d4ed8" opacity="0.85"/>
+<text x="1352" y="1114" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">المحتوى في content.json أو المضمّن</text>
+<text x="1360" y="1132" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#15803d" direction="rtl">أوفلاين</text>
+<circle cx="1307.06" cy="1128" r="3.2" fill="#15803d"/>
+<rect x="96" y="466" width="644" height="119" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
+<rect x="734" y="478" width="6" height="95" rx="3" fill="#b45309"/>
+<text x="720" y="491" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="16.5" font-weight="700" fill="#0f172a" direction="rtl">النتيجة على الشاشة</text>
+<text x="720" y="512" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#64748b" direction="rtl">من أي مسار من الخمسة</text>
+<circle cx="726" cy="528.4" r="2.4" fill="#b45309" opacity="0.85"/>
+<text x="712" y="533" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">نوع الثغرة + الدرجة + المتجه</text>
+<circle cx="726" cy="549.4" r="2.4" fill="#b45309" opacity="0.85"/>
+<text x="712" y="554" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">اللي شافه في الصورة + الدليل + ليه</text>
+<circle cx="726" cy="570.4" r="2.4" fill="#b45309" opacity="0.85"/>
+<text x="712" y="575" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">أول خطوة إصلاح</text>
+<rect x="96" y="653" width="644" height="119" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
+<rect x="734" y="665" width="6" height="95" rx="3" fill="#b45309"/>
+<text x="720" y="678" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="16.5" font-weight="700" fill="#0f172a" direction="rtl">قائمة الثغرات — HISN_FINDINGS</text>
+<text x="720" y="699" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#64748b" direction="rtl">بتتجمّع من كل المسارات</text>
+<circle cx="726" cy="715.4" r="2.4" fill="#b45309" opacity="0.85"/>
+<text x="712" y="720" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">كل ثغرة بدرجتها ومتجهها ومراجعها</text>
+<circle cx="726" cy="736.4" r="2.4" fill="#b45309" opacity="0.85"/>
+<text x="712" y="741" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">من أي مسار: حاسبة · دليل · CVE · صورة · كلام</text>
+<circle cx="726" cy="757.4" r="2.4" fill="#b45309" opacity="0.85"/>
+<text x="712" y="762" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">بتتحفظ في المتصفح وبتفضل بعد ما تقفل</text>
+<rect x="96" y="840" width="644" height="119" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
+<rect x="734" y="852" width="6" height="95" rx="3" fill="#b45309"/>
+<text x="720" y="865" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="16.5" font-weight="700" fill="#0f172a" direction="rtl">التقرير — HISN_REPORT</text>
+<text x="720" y="886" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#64748b" direction="rtl">بيتبني من القائمة</text>
+<circle cx="726" cy="902.4" r="2.4" fill="#b45309" opacity="0.85"/>
+<text x="712" y="907" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">ملخص تنفيذي + توزيع الخطورة + جدول</text>
+<circle cx="726" cy="923.4" r="2.4" fill="#b45309" opacity="0.85"/>
+<text x="712" y="928" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">تفاصيل كل ثغرة + خطة إصلاح مرتبة</text>
+<circle cx="726" cy="944.4" r="2.4" fill="#b45309" opacity="0.85"/>
+<text x="712" y="949" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">طباعة Ctrl+P أو نسخ كنص</text>
+<rect x="96" y="1027" width="644" height="119" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
+<rect x="734" y="1039" width="6" height="95" rx="3" fill="#b45309"/>
+<text x="720" y="1052" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="16.5" font-weight="700" fill="#0f172a" direction="rtl">سلسلة الهجوم — HISN_CHAIN</text>
+<text x="720" y="1073" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#64748b" direction="rtl">اختياري، وبيظهر جوّه التقرير</text>
+<circle cx="726" cy="1089.4" r="2.4" fill="#b45309" opacity="0.85"/>
+<text x="712" y="1094" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">بتختار ثغرتين أو أكتر من القائمة</text>
+<circle cx="726" cy="1110.4" r="2.4" fill="#b45309" opacity="0.85"/>
+<text x="712" y="1115" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">autoOrder بيرتّبهم بمراحل المهاجم</text>
+<circle cx="726" cy="1131.4" r="2.4" fill="#b45309" opacity="0.85"/>
+<text x="712" y="1136" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">chainScore بيدي درجة للسلسلة كلها</text>
+<path d="M 1424,520.75 L 1380,520.75" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m64748b)"/>
+<path d="M 1424,663.375 L 1380,663.375" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m64748b)"/>
+<path d="M 1424,806 L 1380,806" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m64748b)"/>
+<path d="M 1424,948.625 L 1380,948.625" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m64748b)"/>
+<path d="M 1424,1091.25 L 1380,1091.25" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m64748b)"/>
+<path d="M 796,526 L 768,526" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 796,666 L 768,666" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 796,806 L 768,806" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 796,946 L 768,946" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 796,1086 L 768,1086" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 768,526 L 768,1086" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 768,525.5 L 740,525.5" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m64748b)"/>
+<path d="M 400,585 L 400,653" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m64748b)"/>
+<rect x="335.805" y="600.5" width="128.39" height="22.5" rx="4" fill="#f7f9fb"/>
+<text x="400" y="614" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="middle" direction="rtl">أضف الثغرة للتقرير</text>
+<path d="M 400,772 L 400,840" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m64748b)"/>
+<rect x="313.531" y="787.5" width="172.937" height="22.5" rx="4" fill="#f7f9fb"/>
+<text x="400" y="801" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="middle" direction="rtl">التقرير بيتبني من القائمة</text>
+<path d="M 400,1027 L 400,959" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#m64748b)"/>
+<rect x="316.943" y="974.5" width="166.114" height="22.5" rx="4" fill="#f7f9fb"/>
+<text x="400" y="988" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="middle" direction="rtl">قسم اختياري جوّه التقرير</text>
+<rect x="96" y="1180" width="1648" height="140" rx="14" fill="#f8fafc" stroke="#15803d" stroke-width="1.4" stroke-dasharray="6 5"/>
+<text x="1744" y="1210" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="15" font-weight="700" fill="#15803d" direction="rtl">اللي بيتخزن على جهاز الزائر — localStorage</text>
+<text x="1744" y="1230" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#64748b" direction="rtl">بيتحفظ في المتصفح ده بس، وبيترجع تاني أول ما تفتح الصفحة. مفيش حساب ومفيش سيرفر.</text>
+<rect x="1438" y="1246" width="306" height="26" rx="13" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.1"/>
+<text x="1591" y="1263.5" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="11.5" fill="#166534" text-anchor="middle">hisn.calc  ·  الحاسبة</text>
+<rect x="1112" y="1246" width="306" height="26" rx="13" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.1"/>
+<text x="1265" y="1263.5" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="11.5" fill="#166534" text-anchor="middle">hisn.v2.findings  ·  الثغرات</text>
+<rect x="786" y="1246" width="306" height="26" rx="13" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.1"/>
+<text x="939" y="1263.5" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="11.5" fill="#166534" text-anchor="middle">hisn.v2.chain  ·  السلسلة</text>
+<rect x="460" y="1246" width="306" height="26" rx="13" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.1"/>
+<text x="613" y="1263.5" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="11.5" fill="#166534" text-anchor="middle">hisn.v2.rep  ·  التقرير</text>
+<rect x="134" y="1246" width="306" height="26" rx="13" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.1"/>
+<text x="287" y="1263.5" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="11.5" fill="#166534" text-anchor="middle">hisn.epss.&lt;CVE&gt;  ·  آخر EPSS</text>
+<rect x="1438" y="1282" width="306" height="26" rx="13" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.1"/>
+<text x="1591" y="1299.5" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="11.5" fill="#166534" text-anchor="middle">hisn.kev  ·  كتالوج KEV</text>
+<rect x="1112" y="1282" width="306" height="26" rx="13" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.1"/>
+<text x="1265" y="1299.5" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="11.5" fill="#166534" text-anchor="middle">hisn.gemkey  ·  مفتاح Gemini</text>
+<rect x="786" y="1282" width="306" height="26" rx="13" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.1"/>
+<text x="939" y="1299.5" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="11.5" fill="#166534" text-anchor="middle">hisn.gemmodel  ·  الموديل</text>
+<rect x="460" y="1282" width="306" height="26" rx="13" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.1"/>
+<text x="613" y="1299.5" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="11.5" fill="#166534" text-anchor="middle">hisn.nvdkey  ·  مفتاح NVD</text>
+<rect x="134" y="1282" width="306" height="26" rx="13" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.1"/>
+<text x="287" y="1299.5" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="11.5" fill="#166534" text-anchor="middle">hisn.admin.token  ·  اللوحة</text>
+<path d="M 400,1180 L 400,1148" fill="none" stroke="#15803d" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#m15803d)" marker-start="url(#m15803d)"/>
+<path d="M 1200,1180 L 1200,1148" fill="none" stroke="#15803d" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#m15803d)" marker-start="url(#m15803d)"/>
+<path d="M 1750,1380 L 1784,1380" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m64748b)"/>
+<text x="1744" y="1384" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#64748b" direction="rtl">بيانات جوه الصفحة</text>
+<path d="M 1566.43,1380 L 1600.43,1380" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#m6d28d9)"/>
+<text x="1560.43" y="1384" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#64748b" direction="rtl">طلب بيخرج من الجهاز</text>
+<path d="M 1372.44,1380 L 1406.44,1380" fill="none" stroke="#15803d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#m15803d)"/>
+<text x="1366.44" y="1384" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#64748b" direction="rtl">بيتحفظ في المتصفح</text>
+<rect x="1208.87" y="1372" width="14" height="14" rx="3" fill="#15803d"/>
+<text x="1202.87" y="1384" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#64748b" direction="rtl">شغال أوفلاين</text>
+<rect x="1076.21" y="1372" width="14" height="14" rx="3" fill="#b45309"/>
+<text x="1070.21" y="1384" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#64748b" direction="rtl">محتاج إنترنت</text>
+<text x="56" y="1394" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="11.5" fill="#94a3b8">hisn-vuln-tool · docs/diagrams/01-overview · MIT</text>
+</svg>

@@ -1,8 +1,8 @@
 # حِصن — أداة تقييم الثغرات وشرح الإصلاح
 
 أداة عربية في ملف واحد: بتقيّم خطورة الثغرة بدرجة **CVSS v3.1**، وبتشرح نوعها وإزاي تصلحها،
-وبتجمع كذا ثغرة في **تقرير واحد** جاهز للتسليم. الواجهة كلها بالعربي والمصطلحات التقنية بالإنجليزي،
-وبتشتغل بالكامل من غير إنترنت.
+وبتقرا سكرين شوت أو وصف بالعربي وتقولك نوع الثغرة، وبتجمع كذا ثغرة في **تقرير واحد** جاهز للتسليم.
+الواجهة كلها بالعربي والمصطلحات التقنية بالإنجليزي، وبتشتغل بالكامل من غير إنترنت.
 
 **[افتح الأداة](https://mohamedhanyegdm-sudo.github.io/hisn-vuln-tool/)** ·
 **[لوحة التحكم](https://mohamedhanyegdm-sudo.github.io/hisn-vuln-tool/admin.html)** ·
@@ -20,12 +20,27 @@
 | **دليل الثغرات** | 25 نوع ثغرة: يعني إيه، إزاي تكتشفها، إزاي تصلحها بالترتيب، مثال كود، ATT&CK، وامتثال |
 | **بحث CVE** | رقم CVE واحد → درجة من NVD + احتمال EPSS + هل هو في CISA KEV + الحكم النهائي |
 | **وصف بكلامك** | تكتب اللي شوفته بالعربي، والأداة تقترح نوع الثغرة والمتجه مع سبب لكل مقياس |
+| **تحليل صورة** | ترفع سكرين شوت للثغرة، والأداة تقراها وتقول نوعها والدليل اللي شافته وأول خطوة إصلاح |
 | **الثغرات والتقرير** | تجمع الثغرات في قائمة، والتقرير يتولّد لوحده: ملخص تنفيذي، توزيع الخطورة، تفاصيل، خطة إصلاح |
 | **سلسلة الهجوم** | تربط الثغرات ببعضها بمنطق المهاجم، وتحسب خطورة السلسلة كلها |
 
 الفكرة الأساسية: **الدرجة لوحدها مش قرار.** CVSS بيقيس الضرر لو حصل استغلال، EPSS بيقيس احتمال
 إنه يحصل، وCISA KEV بيقول إنه حصل فعلًا. الأداة بتجمع التلاتة في حكم واحد: ابدأ بيها النهاردة،
 خلال 48 ساعة، خلال أسبوع، ولا في دورة الصيانة.
+
+---
+
+## تحليل الصورة — مفتاحك انت، في متصفحك انت
+
+قراءة السكرين شوت بتستخدم **Gemini API** بمفتاح مجاني بتجيبه بنفسك من
+[aistudio.google.com/apikey](https://aistudio.google.com/apikey). المفتاح بيتحفظ في متصفحك
+(`localStorage`) وبيتبعت لجوجل وقت التحليل بس.
+
+**مفيش مفتاح مكتوب في الموقع ولا في المستودع.** كل زائر بيستخدم مفتاحه، ولو مش عايز مفتاح
+خالص، «وصف بكلامك» شغال بقواعد محلية بدون أي مفتاح ولا إنترنت.
+
+الصورة بتتصغّر في المتصفح قبل ما تتبعت (أقصى ضلع 1600px)، والأداة بتختار الموديل المتاح
+للمفتاح لوحدها، فلو جوجل غيّرت أسماء الموديلات الميزة بتكمل شغالة.
 
 ---
 
@@ -40,7 +55,7 @@
 </tr>
 <tr>
 <td width="50%" align="center" valign="top"><a href="docs/screenshots/03-cve-lookup.png"><img src="docs/screenshots/03-cve-lookup.png" width="370" alt="بحث CVE"></a><br><sub><b>بحث CVE</b> — NVD + EPSS + KEV والحكم النهائي</sub></td>
-<td width="50%" align="center" valign="top"><a href="docs/screenshots/04-describe-in-your-words.png"><img src="docs/screenshots/04-describe-in-your-words.png" width="370" alt="وصف بكلامك"></a><br><sub><b>وصف بكلامك</b> — تصنيف الثغرة من وصف بالعربي</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/screenshots/04-describe-in-your-words.png"><img src="docs/screenshots/04-describe-in-your-words.png" width="370" alt="تحليل صورة أو وصف بكلامك"></a><br><sub><b>صورة أو كلام</b> — سكرين شوت بالذكاء الاصطناعي، أو وصف بقواعد محلية</sub></td>
 </tr>
 <tr>
 <td width="50%" align="center" valign="top"><a href="docs/screenshots/05-findings-and-report.png"><img src="docs/screenshots/05-findings-and-report.png" width="370" alt="الثغرات والتقرير"></a><br><sub><b>الثغرات والتقرير</b> — القائمة والتقرير جنب بعض</sub></td>
@@ -54,38 +69,52 @@
 
 ---
 
-## المخططات والوثائق
+## المخططات — الموقع كله في خمس صور
 
-| الملف | إيه فيه |
-| --- | --- |
-| [مخطط تدفق البيانات](docs/overview-flow.svg) | من فتح الصفحة → طبقة المحتوى → الحساب وEPSS/KEV → الحكم → السلسلة → التقرير |
-| [مخطط لوحة التحكم](docs/admin-flow.svg) | من فتح اللوحة → قراءة `content.json` → التعديل → النشر → إعادة بناء الموقع |
-| [شرح البنية](docs/ARCHITECTURE.md) | كل وحدة إزاي بتشتغل، ماذا يحدث عند التحميل، أوفلاين/أونلاين، أين تعيش البيانات، وسلوك الأداة لو `content.json` غاب |
-| [إعداد لوحة التحكم](SETUP-ADMIN.md) | عمل التوكن، نشره، وإلغاؤه، والأخطاء الشائعة |
+خمس مخططات بتغطي النظام من أوله لآخره. كل واحد بيتفتح في المتصفح كـ SVG (بيكبر من غير ما يتشوّه)،
+ومعه نسخة `.drawio` تتفتح في [diagrams.net](https://app.diagrams.net) وتتعدّل براحتك
+(File › Open From › Device).
 
-المخططان ملفات SVG — بتفتح في المتصفح وبتكبر بدون ما تتشوّه.
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><a href="docs/diagrams/01-overview.svg"><img src="docs/diagrams/01-overview.png" width="440" alt="الصورة الكاملة"></a><br><sub><b>١ · الصورة الكاملة</b> — من فتح الصفحة للتقرير: المدخلات، الوحدات، المخرجات، التخزين، الخدمات الخارجية، والأوفلاين<br><a href="docs/diagrams/01-overview.svg">SVG</a> · <a href="docs/diagrams/01-overview.drawio">drawio</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/diagrams/02-cvss-engine.svg"><img src="docs/diagrams/02-cvss-engine.png" width="440" alt="محرك CVSS"></a><br><sub><b>٢ · محرك CVSS</b> — الـ8 مقاييس بأوزانها، معادلة FIRST خطوة بخطوة، الدرجة والمتجه، وسلم الأولويات<br><a href="docs/diagrams/02-cvss-engine.svg">SVG</a> · <a href="docs/diagrams/02-cvss-engine.drawio">drawio</a></sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="docs/diagrams/03-content-and-report.svg"><img src="docs/diagrams/03-content-and-report.png" width="440" alt="المحتوى والتقرير"></a><br><sub><b>٣ · المحتوى والتقرير</b> — حقول الـ25 نوع، مين بيستخدم الدليل، أقسام التقرير، ودورة تعديل المحتوى من اللوحة<br><a href="docs/diagrams/03-content-and-report.svg">SVG</a> · <a href="docs/diagrams/03-content-and-report.drawio">drawio</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/diagrams/04-screenshot-analysis.svg"><img src="docs/diagrams/04-screenshot-analysis.png" width="440" alt="تحليل الصورة"></a><br><sub><b>٤ · تحليل الصورة</b> — الرفع والتصغير، المفتاح، اختيار الموديل، الطلب والرد، وكل مسارات الفشل<br><a href="docs/diagrams/04-screenshot-analysis.svg">SVG</a> · <a href="docs/diagrams/04-screenshot-analysis.drawio">drawio</a></sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="docs/diagrams/05-offline-online.svg"><img src="docs/diagrams/05-offline-online.png" width="440" alt="أوفلاين وأونلاين"></a><br><sub><b>٥ · أوفلاين وأونلاين</b> — إيه اللي بيشتغل من غير إنترنت، وإيه اللي بيحتاج اتصال، وبديل كل خدمة<br><a href="docs/diagrams/05-offline-online.svg">SVG</a> · <a href="docs/diagrams/05-offline-online.drawio">drawio</a></sub></td>
+<td width="50%" align="center" valign="top"><sub><b>ملفات تانية</b><br><a href="docs/ARCHITECTURE.md">شرح البنية</a> — كل وحدة إزاي بتشتغل، ماذا يحدث عند التحميل، أوفلاين/أونلاين، أين تعيش البيانات<br><a href="SETUP-ADMIN.md">إعداد لوحة التحكم</a> — عمل التوكن، نشره، وإلغاؤه، والأخطاء الشائعة</sub></td>
+</tr>
+</table>
 
 ---
 
 ## أوفلاين وأونلاين
 
 الأداة بتشتغل كاملة بدون إنترنت: الحاسبة، الدليل، التصنيف، التقرير، السلسلة، وفحص CISA KEV
-(الكتالوج مضمّن — 1,861 ثغرة). اللي بيحتاج اتصال ثلاث حاجات اختيارية فقط:
-بحث أي CVE في NVD، جلب EPSS، وتحديث كتالوج KEV. لو فشلت واحدة منهم، رسالة واضحة والأداة تكمل.
+(الكتالوج مضمّن — 1,861 ثغرة). اللي بيحتاج اتصال أربع حاجات اختيارية فقط:
+تحليل الصورة، بحث أي CVE في NVD، جلب EPSS، وتحديث كتالوج KEV.
+لو فشلت واحدة منهم، رسالة واضحة والأداة تكمل.
 
 كل حاجة بتتحفظ على جهازك في `localStorage` المتصفح. مفيش حساب، مفيش سيرفر بيستقبل بياناتك،
-ومفيش تتبّع.
+ومفيش تتبّع. اللي بيخرج من جهازك هو أربع طلبات بس: الصورة لجوجل، ورقم الـCVE لـNVD وEPSS،
+وطلب كتالوج KEV — والتفاصيل في [مخطط ٥](docs/diagrams/05-offline-online.svg).
 
 ---
 
 ## الحدود — بصراحة
 
 - **CVSS v3.1 بس.** لو CVE متقيّم في NVD بـv2 فقط، الأداة بتقول كده ومش بتخمّن.
+- **قراءة الصورة بالذكاء الاصطناعي ممكن تغلط.** كل نتيجة معاها تنبيه تراجعها بنفسك،
+  ولو الصورة مش واضحة الأداة بتقول كده بدل ما تخترع ثغرة.
 - **المصنّف قائم على قواعد، مش ذكاء اصطناعي.** بيفهم صياغات شائعة، ولو الوصف غامض بيقول
   إنه مش متأكد ويعرض أقرب احتمالين بدل ما يخترع إجابة.
 - **ربط الامتثال إشارة لأقرب ضابط** (ISO 27001، PCI DSS، قانون 151/2020)، مش رأي قانوني.
 - **الأداة مش بديل لمراجعة الكود يدويًا** ولا لفحص آلي حقيقي.
-- **مفيش تكامل مع أدوات الفحص** (Burp، Nessus، إلخ) — الإدخال يدوي أو من رقم CVE.
+- **مفيش تكامل مع أدوات الفحص** (Burp، Nessus، إلخ) — الإدخال يدوي أو من رقم CVE أو من صورة.
 
 ---
 
@@ -98,6 +127,9 @@
 python3 -m http.server 8000
 # ثم افتح http://localhost:8000
 ```
+
+ملاحظة: تحليل الصورة محتاج الصفحة تفتح من `http` أو من الموقع الأونلاين — المتصفح بيمنع
+الطلبات دي من ملف مفتوح مباشرة (`file://`). باقي الأداة شغال عادي في الحالتين.
 
 التعديل على المحتوى (الاسم، النصوص، الـ25 ثغرة) بيتم من `admin.html` — التفاصيل في
 [SETUP-ADMIN.md](SETUP-ADMIN.md).
@@ -115,16 +147,21 @@ MIT — شوف [LICENSE](LICENSE).
 **HISN** (حِصن) is a single-file Arabic web tool for vulnerability assessment. It scores a
 vulnerability on the **CVSS v3.1** base metrics, explains 25 vulnerability classes with detection
 and remediation steps, looks up a CVE on NVD and enriches it with **EPSS** and **CISA KEV** into one
-prioritised verdict, classifies a vulnerability from a plain-language description, and assembles
-multiple findings into a printable report with an executive summary and a remediation plan.
+prioritised verdict, classifies a vulnerability from a plain-language description, reads a screenshot
+of a finding with Gemini vision, and assembles multiple findings into a printable report with an
+executive summary and a remediation plan.
 
-It runs entirely offline (the KEV catalogue is embedded); only the NVD lookup, the EPSS fetch and
-the KEV refresh need a connection. Data stays in the browser's local storage. No accounts, no server,
-no tracking, no build step — one HTML file with the Arabic font embedded.
+It runs entirely offline (the KEV catalogue is embedded); only the screenshot read, the NVD lookup,
+the EPSS fetch and the KEV refresh need a connection. Data stays in the browser's local storage. No
+accounts, no server, no tracking, no build step — one HTML file with the Arabic font embedded.
+
+The screenshot reader uses a **bring-your-own free Gemini key**: the visitor pastes it once, it lives
+in their browser's `localStorage`, and it is sent to Google only when they run an analysis. No key is
+ever committed to this repository or embedded in the page.
 
 Content (app name, UI strings, all 25 playbook entries) lives in `content.json` and is edited through
 `admin.html`, which commits it to the repo with a fine-grained GitHub token that never leaves the
 browser. How it works, module by module: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) ·
-data-flow diagrams: [overview](docs/overview-flow.svg) and [admin](docs/admin-flow.svg).
+five diagrams covering the whole system: [docs/diagrams](docs/diagrams) (SVG + editable draw.io).
 
 Licensed under the MIT licence.

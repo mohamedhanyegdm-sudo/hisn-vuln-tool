@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1840" height="1090" viewBox="0 0 1840 1090" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif">
+<defs></defs>
+<rect width="1840" height="1090" fill="#f7f9fb"/>
+<rect x="0" y="0" width="1840" height="104" fill="#ffffff"/>
+<rect x="0" y="104" width="1840" height="2" fill="#0f766e"/>
+<text x="1784" y="52" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="29" font-weight="700" fill="#0f172a" direction="rtl">أوفلاين وأونلاين — إيه اللي بيشتغل من غير إنترنت</text>
+<text x="1784" y="84" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="14.5" fill="#64748b" direction="rtl">الأداة بتفتح وتشتغل من غير شبكة. أربع خدمات بس محتاجة اتصال، وكل واحدة ليها بديل.</text>
+<rect x="56" y="40" width="70.187" height="28" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="91.0935" y="59" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="13" fill="#64748b" text-anchor="middle">05 / 05</text>
+<rect x="96" y="176" width="1688" height="48" rx="10" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="1764" y="206" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" font-weight="700" fill="#0f172a" direction="rtl">الوظيفة</text>
+<text x="974" y="206" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle" direction="rtl">بدون إنترنت</text>
+<text x="594" y="206" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle" direction="rtl">مع إنترنت</text>
+<text x="250" y="206" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle" direction="rtl">لو الاتصال قطع أو الخدمة فشلت</text>
+<rect x="96" y="224" width="1688" height="52" fill="#ffffff"/>
+<rect x="96" y="275" width="1688" height="1" fill="#eef2f6"/>
+<text x="1764" y="255" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13.5" fill="#0f172a" direction="rtl">حاسبة CVSS — الدرجة والمتجه</text>
+<rect x="944.444" y="239" width="59.1114" height="22" rx="11" fill="#ffffff" stroke="#15803d" stroke-width="1.1"/>
+<circle cx="955.444" cy="250" r="3.4" fill="#15803d"/>
+<text x="962.444" y="254" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#15803d" text-anchor="end" direction="rtl">شغال</text>
+<rect x="564.444" y="239" width="59.1114" height="22" rx="11" fill="#ffffff" stroke="#15803d" stroke-width="1.1"/>
+<circle cx="575.444" cy="250" r="3.4" fill="#15803d"/>
+<text x="582.444" y="254" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#15803d" text-anchor="end" direction="rtl">شغال</text>
+<text x="384" y="255" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12" fill="#334155" direction="rtl">مفيش اتصال أصلاً — الحساب كله محلي</text>
+<rect x="96" y="327" width="1688" height="1" fill="#eef2f6"/>
+<text x="1764" y="307" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13.5" fill="#0f172a" direction="rtl">دليل الثغرات — 25 نوع</text>
+<rect x="944.444" y="291" width="59.1114" height="22" rx="11" fill="#ffffff" stroke="#15803d" stroke-width="1.1"/>
+<circle cx="955.444" cy="302" r="3.4" fill="#15803d"/>
+<text x="962.444" y="306" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#15803d" text-anchor="end" direction="rtl">شغال</text>
+<rect x="564.444" y="291" width="59.1114" height="22" rx="11" fill="#ffffff" stroke="#15803d" stroke-width="1.1"/>
+<circle cx="575.444" cy="302" r="3.4" fill="#15803d"/>
+<text x="582.444" y="306" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#15803d" text-anchor="end" direction="rtl">شغال</text>
+<text x="384" y="307" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12" fill="#334155" direction="rtl">مفيش اتصال — المحتوى من content.json أو المضمّن</text>
+<rect x="96" y="328" width="1688" height="52" fill="#ffffff"/>
+<rect x="96" y="379" width="1688" height="1" fill="#eef2f6"/>
+<text x="1764" y="359" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13.5" fill="#0f172a" direction="rtl">تصنيف الوصف — قواعد كلمات</text>
+<rect x="944.444" y="343" width="59.1114" height="22" rx="11" fill="#ffffff" stroke="#15803d" stroke-width="1.1"/>
+<circle cx="955.444" cy="354" r="3.4" fill="#15803d"/>
+<text x="962.444" y="358" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#15803d" text-anchor="end" direction="rtl">شغال</text>
+<rect x="564.444" y="343" width="59.1114" height="22" rx="11" fill="#ffffff" stroke="#15803d" stroke-width="1.1"/>
+<circle cx="575.444" cy="354" r="3.4" fill="#15803d"/>
+<text x="582.444" y="358" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#15803d" text-anchor="end" direction="rtl">شغال</text>
+<text x="384" y="359" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12" fill="#334155" direction="rtl">مفيش اتصال — القواعد جوه الملف</text>
+<rect x="96" y="431" width="1688" height="1" fill="#eef2f6"/>
+<text x="1764" y="411" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13.5" fill="#0f172a" direction="rtl">تحليل الصورة — Gemini</text>
+<rect x="923.952" y="395" width="100.095" height="22" rx="11" fill="#ffffff" stroke="#b91c1c" stroke-width="1.1"/>
+<circle cx="934.952" cy="406" r="3.4" fill="#b91c1c"/>
+<text x="941.952" y="410" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#b91c1c" text-anchor="end" direction="rtl">محتاج اتصال</text>
+<rect x="564.444" y="395" width="59.1114" height="22" rx="11" fill="#ffffff" stroke="#15803d" stroke-width="1.1"/>
+<circle cx="575.444" cy="406" r="3.4" fill="#15803d"/>
+<text x="582.444" y="410" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#15803d" text-anchor="end" direction="rtl">شغال</text>
+<text x="384" y="411" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12" fill="#334155" direction="rtl">رسالة واضحة + البديل: «وصف بكلامك»</text>
+<rect x="96" y="432" width="1688" height="52" fill="#ffffff"/>
+<rect x="96" y="483" width="1688" height="1" fill="#eef2f6"/>
+<text x="1764" y="463" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13.5" fill="#0f172a" direction="rtl">بحث CVE — NVD</text>
+<rect x="944.444" y="447" width="59.1114" height="22" rx="11" fill="#ffffff" stroke="#b45309" stroke-width="1.1"/>
+<circle cx="955.444" cy="458" r="3.4" fill="#b45309"/>
+<text x="962.444" y="462" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#b45309" text-anchor="end" direction="rtl">جزئي</text>
+<rect x="564.444" y="447" width="59.1114" height="22" rx="11" fill="#ffffff" stroke="#15803d" stroke-width="1.1"/>
+<circle cx="575.444" cy="458" r="3.4" fill="#15803d"/>
+<text x="582.444" y="462" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#15803d" text-anchor="end" direction="rtl">شغال</text>
+<text x="384" y="463" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12" fill="#334155" direction="rtl">20 CVE مشهورة مضمّنة + رسالة وزر إعادة محاولة</text>
+<rect x="96" y="535" width="1688" height="1" fill="#eef2f6"/>
+<text x="1764" y="515" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13.5" fill="#0f172a" direction="rtl">EPSS — احتمال الاستغلال</text>
+<rect x="944.444" y="499" width="59.1114" height="22" rx="11" fill="#ffffff" stroke="#b45309" stroke-width="1.1"/>
+<circle cx="955.444" cy="510" r="3.4" fill="#b45309"/>
+<text x="962.444" y="514" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#b45309" text-anchor="end" direction="rtl">جزئي</text>
+<rect x="564.444" y="499" width="59.1114" height="22" rx="11" fill="#ffffff" stroke="#15803d" stroke-width="1.1"/>
+<circle cx="575.444" cy="510" r="3.4" fill="#15803d"/>
+<text x="582.444" y="514" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#15803d" text-anchor="end" direction="rtl">شغال</text>
+<text x="384" y="515" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12" fill="#334155" direction="rtl">آخر قيمة محفوظة في hisn.epss.&lt;CVE&gt;</text>
+<rect x="96" y="536" width="1688" height="52" fill="#ffffff"/>
+<rect x="96" y="587" width="1688" height="1" fill="#eef2f6"/>
+<text x="1764" y="567" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13.5" fill="#0f172a" direction="rtl">CISA KEV — المستغل فعليًا</text>
+<rect x="944.444" y="551" width="59.1114" height="22" rx="11" fill="#ffffff" stroke="#15803d" stroke-width="1.1"/>
+<circle cx="955.444" cy="562" r="3.4" fill="#15803d"/>
+<text x="962.444" y="566" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#15803d" text-anchor="end" direction="rtl">شغال</text>
+<rect x="564.444" y="551" width="59.1114" height="22" rx="11" fill="#ffffff" stroke="#15803d" stroke-width="1.1"/>
+<circle cx="575.444" cy="562" r="3.4" fill="#15803d"/>
+<text x="582.444" y="566" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#15803d" text-anchor="end" direction="rtl">شغال</text>
+<text x="384" y="567" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12" fill="#334155" direction="rtl">الكتالوج المضمّن 1,861 ثغرة يفضل شغال</text>
+<rect x="96" y="639" width="1688" height="1" fill="#eef2f6"/>
+<text x="1764" y="619" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13.5" fill="#0f172a" direction="rtl">قائمة الثغرات — التخزين</text>
+<rect x="944.444" y="603" width="59.1114" height="22" rx="11" fill="#ffffff" stroke="#15803d" stroke-width="1.1"/>
+<circle cx="955.444" cy="614" r="3.4" fill="#15803d"/>
+<text x="962.444" y="618" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#15803d" text-anchor="end" direction="rtl">شغال</text>
+<rect x="564.444" y="603" width="59.1114" height="22" rx="11" fill="#ffffff" stroke="#15803d" stroke-width="1.1"/>
+<circle cx="575.444" cy="614" r="3.4" fill="#15803d"/>
+<text x="582.444" y="618" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#15803d" text-anchor="end" direction="rtl">شغال</text>
+<text x="384" y="619" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12" fill="#334155" direction="rtl">لو المتصفح رافض التخزين: تنبيه إن التقرير هيضيع</text>
+<rect x="96" y="640" width="1688" height="52" fill="#ffffff"/>
+<rect x="96" y="691" width="1688" height="1" fill="#eef2f6"/>
+<text x="1764" y="671" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13.5" fill="#0f172a" direction="rtl">التقرير — HISN_REPORT</text>
+<rect x="944.444" y="655" width="59.1114" height="22" rx="11" fill="#ffffff" stroke="#15803d" stroke-width="1.1"/>
+<circle cx="955.444" cy="666" r="3.4" fill="#15803d"/>
+<text x="962.444" y="670" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#15803d" text-anchor="end" direction="rtl">شغال</text>
+<rect x="564.444" y="655" width="59.1114" height="22" rx="11" fill="#ffffff" stroke="#15803d" stroke-width="1.1"/>
+<circle cx="575.444" cy="666" r="3.4" fill="#15803d"/>
+<text x="582.444" y="670" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#15803d" text-anchor="end" direction="rtl">شغال</text>
+<text x="384" y="671" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12" fill="#334155" direction="rtl">بيتبني في الصفحة — مفيش سيرفر بيشارك فيه</text>
+<rect x="96" y="743" width="1688" height="1" fill="#eef2f6"/>
+<text x="1764" y="723" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13.5" fill="#0f172a" direction="rtl">سلسلة الهجوم — HISN_CHAIN</text>
+<rect x="944.444" y="707" width="59.1114" height="22" rx="11" fill="#ffffff" stroke="#15803d" stroke-width="1.1"/>
+<circle cx="955.444" cy="718" r="3.4" fill="#15803d"/>
+<text x="962.444" y="722" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#15803d" text-anchor="end" direction="rtl">شغال</text>
+<rect x="564.444" y="707" width="59.1114" height="22" rx="11" fill="#ffffff" stroke="#15803d" stroke-width="1.1"/>
+<circle cx="575.444" cy="718" r="3.4" fill="#15803d"/>
+<text x="582.444" y="722" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#15803d" text-anchor="end" direction="rtl">شغال</text>
+<text x="384" y="723" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12" fill="#334155" direction="rtl">الحساب محلي بالكامل</text>
+<text x="1784" y="770" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#64748b" direction="rtl">الحساب كله محلي: مفيش سيرفر بيستقبل الثغرات ولا التقرير. اللي بيخرج بس هو الأربع طلبات اللي تحت.</text>
+<text x="1784" y="812" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="17" font-weight="700" fill="#6d28d9" direction="rtl">الخدمات الأربعة بالتفصيل</text>
+<rect x="1380" y="838" width="404" height="172" rx="12" fill="#ffffff" stroke="#6d28d9" stroke-width="1.4" stroke-dasharray="6 5"/>
+<rect x="1779" y="850" width="5" height="148" rx="2.5" fill="#6d28d9"/>
+<text x="1766" y="866" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="15" font-weight="700" fill="#0f172a" text-anchor="end">Gemini API</text>
+<text x="1766" y="886" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#6d28d9" direction="rtl">تحليل الصورة</text>
+<text x="1766" y="908" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#334155" direction="rtl">بيروح: الصورة بعد التصغير + البرومبت</text>
+<text x="1766" y="930" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#334155" direction="rtl">مهلة 45 ثانية · 5 محاولات بموديلات مختلفة</text>
+<text x="1766" y="952" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#334155" direction="rtl">لو فشل: رسالة + البديل «وصف بكلامك»</text>
+<text x="1766" y="974" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#334155" direction="rtl">مش بيتحفظ أي كاش للصورة</text>
+<rect x="952" y="838" width="404" height="172" rx="12" fill="#ffffff" stroke="#6d28d9" stroke-width="1.4" stroke-dasharray="6 5"/>
+<rect x="1351" y="850" width="5" height="148" rx="2.5" fill="#6d28d9"/>
+<text x="1338" y="866" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="15" font-weight="700" fill="#0f172a" text-anchor="end">NVD API</text>
+<text x="1338" y="886" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#6d28d9" direction="rtl">بحث CVE</text>
+<text x="1338" y="908" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#334155" direction="rtl">بيروح: رقم الـCVE بس</text>
+<text x="1338" y="930" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#334155" direction="rtl">مهلة 15 ثانية · 5 طلبات كل 30 ثانية بدون مفتاح</text>
+<text x="1338" y="952" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#334155" direction="rtl">بمفتاح مجاني: 50 طلب كل 30 ثانية</text>
+<text x="1338" y="974" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#334155" direction="rtl">لو فشل: 20 CVE مضمّنة في الملف</text>
+<rect x="524" y="838" width="404" height="172" rx="12" fill="#ffffff" stroke="#6d28d9" stroke-width="1.4" stroke-dasharray="6 5"/>
+<rect x="923" y="850" width="5" height="148" rx="2.5" fill="#6d28d9"/>
+<text x="910" y="866" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="15" font-weight="700" fill="#0f172a" text-anchor="end">FIRST EPSS</text>
+<text x="910" y="886" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#6d28d9" direction="rtl">احتمال الاستغلال</text>
+<text x="910" y="908" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#334155" direction="rtl">بيروح: رقم الـCVE</text>
+<text x="910" y="930" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#334155" direction="rtl">مهلة 10 ثواني</text>
+<text x="910" y="952" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#334155" direction="rtl">بيتحفظ في hisn.epss.&lt;CVE&gt;</text>
+<text x="910" y="974" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#334155" direction="rtl">لو فشل: آخر قيمة محفوظة أو «غير متاح»</text>
+<rect x="96" y="838" width="404" height="172" rx="12" fill="#ffffff" stroke="#6d28d9" stroke-width="1.4" stroke-dasharray="6 5"/>
+<rect x="495" y="850" width="5" height="148" rx="2.5" fill="#6d28d9"/>
+<text x="482" y="866" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="15" font-weight="700" fill="#0f172a" text-anchor="end">CISA KEV</text>
+<text x="482" y="886" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#6d28d9" direction="rtl">الاستغلال الفعلي</text>
+<text x="482" y="908" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#334155" direction="rtl">بيروح: مفيش — طلب للكتالوج كامل</text>
+<text x="482" y="930" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#334155" direction="rtl">كل 12 ساعة، والنتيجة في hisn.kev</text>
+<text x="482" y="952" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#334155" direction="rtl">الكتالوج المضمّن: 1,861 ثغرة · 2026.12.18</text>
+<text x="482" y="974" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="11.5" fill="#334155" direction="rtl">لو فشل: الكتالوج المضمّن يفضل شغال</text>
+<rect x="1770" y="1030" width="14" height="14" rx="3" fill="#15803d"/>
+<text x="1764" y="1042" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#64748b" direction="rtl">شغال بدون اتصال</text>
+<rect x="1620.08" y="1030" width="14" height="14" rx="3" fill="#b45309"/>
+<text x="1614.08" y="1042" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#64748b" direction="rtl">جزئي — كاش أو بيانات مضمّنة</text>
+<rect x="1400.64" y="1030" width="14" height="14" rx="3" fill="#b91c1c"/>
+<text x="1394.64" y="1042" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#64748b" direction="rtl">محتاج اتصال</text>
+<text x="56" y="1064" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="11.5" fill="#94a3b8">hisn-vuln-tool · docs/diagrams/05-offline-online · MIT</text>
+</svg>
