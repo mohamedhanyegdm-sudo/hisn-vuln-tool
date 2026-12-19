@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1624" viewBox="0 0 1240 1624" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+</defs>
+<rect width="1240" height="1624" fill="#f6f8fa"/>
+<rect x="0" y="0" width="1240" height="112" fill="#ffffff"/>
+<rect x="0" y="110" width="1240" height="2" fill="#0f766e"/>
+<text x="1206" y="58" text-anchor="start" direction="rtl" font-size="27" font-weight="700" fill="#0f172a">مخطط تدفق البيانات — من فتح الأداة لحد التقرير</text>
+<text x="1206" y="90" text-anchor="start" direction="rtl" font-size="15" fill="#475569">hisn-vuln-tool · index.html ملف واحد · الأسهم بتوضح إيه اللي بيتنقل بين المراحل</text>
+<rect x="258" y="150" width="704" height="94" rx="14" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+<rect x="958" y="160" width="8" height="74" rx="4" fill="#0f766e"/>
+<text x="940" y="184" text-anchor="start" direction="rtl" font-size="18.5" font-weight="700" fill="#0f172a">المستخدم يفتح الصفحة</text>
+<text x="276" y="174" text-anchor="start" font-size="11.5" font-family="'JetBrains Mono','Consolas','Courier New',monospace" fill="#0f766e">index.html</text>
+<text x="940" y="212" text-anchor="start" direction="rtl" font-size="14" fill="#334155">ملف HTML واحد فيه الواجهة والكود والخط المضمّن</text>
+<text x="940" y="238" text-anchor="start" direction="rtl" font-size="14" fill="#334155">مفيش سيرفر ومفيش build ومفيش مكتبات خارجية</text>
+<rect x="258" y="300" width="704" height="94" rx="14" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
+<rect x="958" y="310" width="8" height="74" rx="4" fill="#1d4ed8"/>
+<text x="940" y="334" text-anchor="start" direction="rtl" font-size="18.5" font-weight="700" fill="#0f172a">يقرأ المحتوى القابل للتعديل</text>
+<text x="276" y="324" text-anchor="start" font-size="11.5" font-family="'JetBrains Mono','Consolas','Courier New',monospace" fill="#1d4ed8">loadContent()</text>
+<text x="940" y="362" text-anchor="start" direction="rtl" font-size="14" fill="#334155">GET content.json?v=&lt;timestamp&gt; — مهلة 3 ثواني</text>
+<text x="940" y="388" text-anchor="start" direction="rtl" font-size="14" fill="#334155">بعدها normEntry() يصلّح أي حقل ناقص قبل التطبيق</text>
+<rect x="20" y="304" width="212" height="123" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="220" y="324" text-anchor="start" direction="rtl" font-size="12" font-weight="700" fill="#1d4ed8">لو القراءة فشلت</text>
+<text x="220" y="342" text-anchor="start" direction="rtl" font-size="11" fill="#475569">الملف مش موجود؟</text>
+<text x="220" y="359" text-anchor="start" direction="rtl" font-size="11" fill="#475569">مفيش إنترنت؟</text>
+<text x="220" y="376" text-anchor="start" direction="rtl" font-size="11" fill="#475569">الصفحة مفتوحة file://؟</text>
+<text x="220" y="393" text-anchor="start" direction="rtl" font-size="11" fill="#475569">→ الأداة تكمل بالقيم</text>
+<text x="220" y="410" text-anchor="start" direction="rtl" font-size="11" fill="#475569">المضمّنة جواها</text>
+<line x1="610" y1="250" x2="610" y2="294" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<text x="624" y="277" text-anchor="end" direction="rtl" font-size="13" fill="#475569">تحميل</text>
+<rect x="258" y="450" width="704" height="94" rx="14" fill="#ffffff" stroke="#b45309" stroke-width="1.8"/>
+<rect x="958" y="460" width="8" height="74" rx="4" fill="#b45309"/>
+<text x="940" y="484" text-anchor="start" direction="rtl" font-size="18.5" font-weight="700" fill="#0f172a">يبني الواجهة مرة واحدة</text>
+<text x="276" y="474" text-anchor="start" font-size="11.5" font-family="'JetBrains Mono','Consolas','Courier New',monospace" fill="#b45309">bootApp()</text>
+<text x="940" y="512" text-anchor="start" direction="rtl" font-size="14" fill="#334155">6 تبويبات + حاسبة CVSS + دليل 25 ثغرة</text>
+<text x="940" y="538" text-anchor="start" direction="rtl" font-size="14" fill="#334155">وكتالوج CISA KEV المضمّن للعمل أوفلاين</text>
+<line x1="610" y1="400" x2="610" y2="444" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<text x="624" y="427" text-anchor="end" direction="rtl" font-size="13" fill="#475569">محتوى مُطبّق</text>
+<rect x="258" y="600" width="704" height="120" rx="14" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+<rect x="958" y="610" width="8" height="100" rx="4" fill="#0f766e"/>
+<text x="940" y="634" text-anchor="start" direction="rtl" font-size="18.5" font-weight="700" fill="#0f172a">المستخدم يدخل من أي مسار</text>
+<text x="276" y="624" text-anchor="start" font-size="11.5" font-family="'JetBrains Mono','Consolas','Courier New',monospace" fill="#0f766e">4 مسارات</text>
+<text x="940" y="662" text-anchor="start" direction="rtl" font-size="14" fill="#334155">كل مسار بيطلّع ثغرة بدرجة ومتجه CVSS</text>
+<rect x="786.0" y="672" width="158.0" height="34" rx="8" fill="#f1f5f9" stroke="#0f766e" stroke-width="1.2"/>
+<text x="865.0" y="694" text-anchor="middle" direction="rtl" font-size="13" fill="#1e293b">حاسبة CVSS</text>
+<rect x="616.0" y="672" width="158.0" height="34" rx="8" fill="#f1f5f9" stroke="#0f766e" stroke-width="1.2"/>
+<text x="695.0" y="694" text-anchor="middle" direction="rtl" font-size="13" fill="#1e293b">دليل الثغرات</text>
+<rect x="446.0" y="672" width="158.0" height="34" rx="8" fill="#f1f5f9" stroke="#0f766e" stroke-width="1.2"/>
+<text x="525.0" y="694" text-anchor="middle" direction="rtl" font-size="13" fill="#1e293b">بحث CVE</text>
+<rect x="276.0" y="672" width="158.0" height="34" rx="8" fill="#f1f5f9" stroke="#0f766e" stroke-width="1.2"/>
+<text x="355.0" y="694" text-anchor="middle" direction="rtl" font-size="13" fill="#1e293b">وصف بكلامك</text>
+<line x1="610" y1="550" x2="610" y2="594" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<text x="624" y="577" text-anchor="end" direction="rtl" font-size="13" fill="#475569">جاهز</text>
+<rect x="258" y="776" width="704" height="94" rx="14" fill="#ffffff" stroke="#b45309" stroke-width="1.8"/>
+<rect x="958" y="786" width="8" height="74" rx="4" fill="#b45309"/>
+<text x="940" y="810" text-anchor="start" direction="rtl" font-size="18.5" font-weight="700" fill="#0f172a">حساب الخطورة والحكم على الأولوية</text>
+<text x="276" y="800" text-anchor="start" font-size="11.5" font-family="'JetBrains Mono','Consolas','Courier New',monospace" fill="#b45309">cvss() · verdict()</text>
+<text x="940" y="838" text-anchor="start" direction="rtl" font-size="14" fill="#334155">CVSS v3.1 من 8 مقاييس + المتجه AV/AC/PR/UI/S/C/I/A</text>
+<text x="940" y="864" text-anchor="start" direction="rtl" font-size="14" fill="#334155">الحكم = CVSS + EPSS (احتمال) + KEV (استغلال فعلي)</text>
+<rect x="20" y="780" width="212" height="123" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="220" y="800" text-anchor="start" direction="rtl" font-size="12" font-weight="700" fill="#7c3aed">خدمات خارجية اختيارية</text>
+<text x="220" y="818" text-anchor="start" direction="rtl" font-size="11" fill="#475569">NVD API — بيانات الـ CVE</text>
+<text x="220" y="835" text-anchor="start" direction="rtl" font-size="11" fill="#475569">FIRST EPSS API — الاحتمال</text>
+<text x="220" y="852" text-anchor="start" direction="rtl" font-size="11" fill="#475569">CISA KEV من GitHub</text>
+<text x="220" y="869" text-anchor="start" direction="rtl" font-size="11" fill="#475569">لو فشلت: رسالة واضحة</text>
+<text x="220" y="886" text-anchor="start" direction="rtl" font-size="11" fill="#475569">والأداة تكمل شغلها</text>
+<line x1="610" y1="726" x2="610" y2="770" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<text x="624" y="753" text-anchor="end" direction="rtl" font-size="13" fill="#475569">درجة + حكم</text>
+<rect x="258" y="926" width="704" height="94" rx="14" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+<rect x="958" y="936" width="8" height="74" rx="4" fill="#475569"/>
+<text x="940" y="960" text-anchor="start" direction="rtl" font-size="18.5" font-weight="700" fill="#0f172a">الثغرة تتحول لسطر في القائمة</text>
+<text x="276" y="950" text-anchor="start" font-size="11.5" font-family="'JetBrains Mono','Consolas','Courier New',monospace" fill="#475569">HISN_FINDINGS</text>
+<text x="940" y="988" text-anchor="start" direction="rtl" font-size="14" fill="#334155">العنوان والأصل والوصف والتأثير وخطوات الإصلاح</text>
+<text x="940" y="1014" text-anchor="start" direction="rtl" font-size="14" fill="#334155">وCWE وEPSS/KEV — محفوظة في localStorage</text>
+<line x1="610" y1="876" x2="610" y2="920" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<text x="624" y="903" text-anchor="end" direction="rtl" font-size="13" fill="#475569">ثغرة مؤكدة</text>
+<rect x="258" y="1076" width="704" height="94" rx="14" fill="#ffffff" stroke="#b45309" stroke-width="1.8"/>
+<rect x="958" y="1086" width="8" height="74" rx="4" fill="#b45309"/>
+<text x="940" y="1110" text-anchor="start" direction="rtl" font-size="18.5" font-weight="700" fill="#0f172a">ترتيب الثغرات كسلسلة هجوم</text>
+<text x="276" y="1100" text-anchor="start" font-size="11.5" font-family="'JetBrains Mono','Consolas','Courier New',monospace" fill="#b45309">HISN_CHAIN</text>
+<text x="940" y="1138" text-anchor="start" direction="rtl" font-size="14" fill="#334155">كشف ← دخول ← تنفيذ ← توسيع ← سحب بيانات (autoOrder)</text>
+<text x="940" y="1164" text-anchor="start" direction="rtl" font-size="14" fill="#334155">ودرجة واحدة للسلسلة كلها (chainScore)</text>
+<line x1="610" y1="1026" x2="610" y2="1070" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<text x="624" y="1053" text-anchor="end" direction="rtl" font-size="13" fill="#475569">قائمة الثغرات</text>
+<rect x="258" y="1226" width="704" height="94" rx="14" fill="#ffffff" stroke="#15803d" stroke-width="1.8"/>
+<rect x="958" y="1236" width="8" height="74" rx="4" fill="#15803d"/>
+<text x="940" y="1260" text-anchor="start" direction="rtl" font-size="18.5" font-weight="700" fill="#0f172a">توليد التقرير</text>
+<text x="276" y="1250" text-anchor="start" font-size="11.5" font-family="'JetBrains Mono','Consolas','Courier New',monospace" fill="#15803d">HISN_REPORT</text>
+<text x="940" y="1288" text-anchor="start" direction="rtl" font-size="14" fill="#334155">ملخص تنفيذي + توزيع الخطورة + جدول + تفاصيل كل ثغرة</text>
+<text x="940" y="1314" text-anchor="start" direction="rtl" font-size="14" fill="#334155">وخطة إصلاح مرتبة، ونسخة لغير المتخصصين (اختياري)</text>
+<rect x="20" y="1230" width="212" height="123" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="220" y="1250" text-anchor="start" direction="rtl" font-size="12" font-weight="700" fill="#475569">مفاتيح التخزين</text>
+<text x="220" y="1268" text-anchor="start" direction="rtl" font-size="11" fill="#475569">hisn.calc — الحاسبة</text>
+<text x="220" y="1285" text-anchor="start" direction="rtl" font-size="11" fill="#475569">hisn.v2.findings — الثغرات</text>
+<text x="220" y="1302" text-anchor="start" direction="rtl" font-size="11" fill="#475569">hisn.v2.chain — السلسلة</text>
+<text x="220" y="1319" text-anchor="start" direction="rtl" font-size="11" fill="#475569">hisn.v2.rep — التقرير</text>
+<text x="220" y="1336" text-anchor="start" direction="rtl" font-size="11" fill="#475569">hisn.kev — كاش الكتالوج</text>
+<line x1="610" y1="1176" x2="610" y2="1220" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<text x="624" y="1203" text-anchor="end" direction="rtl" font-size="13" fill="#475569">سلسلة مرتّبة</text>
+<rect x="258" y="1376" width="704" height="94" rx="14" fill="#ffffff" stroke="#15803d" stroke-width="1.8"/>
+<rect x="958" y="1386" width="8" height="74" rx="4" fill="#15803d"/>
+<text x="940" y="1410" text-anchor="start" direction="rtl" font-size="18.5" font-weight="700" fill="#0f172a">التقرير جاهز</text>
+<text x="276" y="1400" text-anchor="start" font-size="11.5" font-family="'JetBrains Mono','Consolas','Courier New',monospace" fill="#15803d">التسليم</text>
+<text x="940" y="1438" text-anchor="start" direction="rtl" font-size="14" fill="#334155">طباعة أو حفظ PDF من المتصفح (Ctrl+P) أو نسخ كنص</text>
+<text x="940" y="1464" text-anchor="start" direction="rtl" font-size="14" fill="#334155">كله على جهاز المستخدم — مفيش بيانات بتطلع برة</text>
+<line x1="610" y1="1326" x2="610" y2="1370" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<text x="624" y="1353" text-anchor="end" direction="rtl" font-size="13" fill="#475569">HTML التقرير</text>
+<text x="1216" y="1510" text-anchor="start" direction="rtl" font-size="12.5" fill="#64748b">المخطط مبني على الكود الفعلي في index.html — الأسماء اللاتينية هي أسماء الدوال ومفاتيح التخزين في الملف.</text>
+<line x1="24" y1="1552" x2="1216" y2="1552" stroke="#cbd5e1"/>
+<text x="1200.0" y="1578" text-anchor="start" direction="rtl" font-size="13" fill="#334155">واجهة / مدخل</text>
+<rect x="1208.0" y="1566" width="14" height="14" rx="4" fill="#0f766e"/>
+<text x="1073.4" y="1578" text-anchor="start" direction="rtl" font-size="13" fill="#334155">طبقة المحتوى</text>
+<rect x="1081.4" y="1566" width="14" height="14" rx="4" fill="#1d4ed8"/>
+<text x="943.7" y="1578" text-anchor="start" direction="rtl" font-size="13" fill="#334155">محرك حساب</text>
+<rect x="951.7" y="1566" width="14" height="14" rx="4" fill="#b45309"/>
+<text x="835.8" y="1578" text-anchor="start" direction="rtl" font-size="13" fill="#334155">شبكة (اختياري)</text>
+<rect x="843.8" y="1566" width="14" height="14" rx="4" fill="#7c3aed"/>
+<text x="690.5" y="1578" text-anchor="start" direction="rtl" font-size="13" fill="#334155">تخزين محلي</text>
+<rect x="698.5" y="1566" width="14" height="14" rx="4" fill="#475569"/>
+<text x="575.3" y="1578" text-anchor="start" direction="rtl" font-size="13" fill="#334155">مخرج</text>
+<rect x="583.3" y="1566" width="14" height="14" rx="4" fill="#15803d"/>
+<text x="24" y="1578" text-anchor="start" font-size="11.5" fill="#94a3b8" font-family="'JetBrains Mono','Consolas','Courier New',monospace">docs/overview-flow.svg</text>
+</svg>
