@@ -20,6 +20,7 @@
 ║  9) النصوص الثابتة (رسائل، عناوين أقسام)  → ابحث عن:  نصوص الواجهة            ║
 ║ 10) طريقة حساب الخطورة (CVSS)              → ابحث عن:  حساب CVSS              ║
 ║ 11) شكل التقرير المطبوع                    → ابحث عن:  قواعد الطباعة          ║
+║ 12) قراءة سكرين شوت بالذكاء الاصطناعي    → ابحث عن:  قراءة سكرين شوت          ║
 ║                                                                              ║
 ║  ملاحظة: الأكواد اللي جوه التعليقات دي للشرح بس. عدّل في الأقسام اللي         ║
 ║  فوقها علامة «=====» زي:  /* ===== دليل الثغرات: البداية ===== */            ║
@@ -558,6 +559,37 @@ main{padding-block:26px 70px}
 .cl-table .why{color:#b8c6d4}
 .cl-alt{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:4px}
 
+/* ===== قراءة سكرين شوت (تحليل صورة بالذكاء الاصطناعي) ===== */
+.shot-h{font-size:.98rem;font-weight:800;margin-bottom:6px}
+.shot-zone{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;margin-top:12px;
+  border:1.5px dashed var(--line-3);border-radius:14px;padding:22px 16px;cursor:pointer;
+  background:var(--panel-2);transition:border-color .15s,background .15s}
+.shot-zone:hover,.shot-zone:focus-visible{border-color:rgba(46,230,168,.55);background:rgba(46,230,168,.05);outline:none}
+.shot-zone.over{border-color:var(--brand);background:rgba(46,230,168,.09)}
+.shot-zone svg{width:30px;height:30px;color:var(--brand)}
+.shot-zone-t{display:grid;gap:3px}
+.shot-zone-t b{font-size:.9rem}
+.shot-zone-t span{font-size:.75rem;color:var(--muted)}
+.shot-prev{display:flex;gap:12px;align-items:flex-start;margin-top:12px}
+.shot-prev img{max-width:min(100%,360px);max-height:230px;border-radius:10px;border:1px solid var(--line-2);background:#0b1219}
+.shot-prev-side{display:grid;gap:6px;justify-items:start}
+.shot-key{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+.shot-key summary{cursor:pointer;font-size:.85rem;color:var(--muted)}
+.shot-key summary:hover{color:var(--brand)}
+.shot-key-in{display:grid;gap:10px;margin-top:10px}
+.shot-steps{margin:0;padding-inline-start:20px;display:grid;gap:5px;font-size:.83rem;line-height:1.75;color:#cfdbe6}
+.shot-steps a{color:var(--brand)}
+.shot-ev{margin-top:4px;font-size:.84rem;color:#cfdbe6}
+.shot-ev ul{margin:5px 0 0;padding-inline-start:18px;display:grid;gap:3px}
+.shot-note{font-size:.74rem;color:var(--muted);margin-top:8px;line-height:1.7}
+.shot-spin{width:15px;height:15px;border-radius:50%;border:2px solid rgba(255,255,255,.22);border-top-color:var(--brand);
+  animation:shotspin .8s linear infinite;display:inline-block;vertical-align:-3px;flex:0 0 15px}
+@keyframes shotspin{to{transform:rotate(360deg)}}
+@media (max-width:640px){
+  .shot-prev{flex-direction:column}
+  .shot-zone{padding:18px 12px}
+}
+
 /* ===== سلسلة الهجوم ===== */
 .chain-grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:22px;align-items:start}
 .ch-list{display:grid;gap:7px;margin-top:6px}
@@ -893,13 +925,69 @@ main{padding-block:26px 70px}
     <section class="panel-view" id="view-classify" role="tabpanel" aria-labelledby="tab-classify" tabindex="-1" hidden>
       <div class="sec-head">
         <div>
-          <span class="eyebrow">من كلامك لنوع الثغرة</span>
-          <h1 class="sec-title" style="margin-top:8px">اوصف اللي شوفته بكلامك العادي</h1>
-          <p class="sec-sub">مش لازم تعرف اسم الثغرة. اكتب اللي حصل بأي لغة، والأداة تقترح نوع الثغرة والمتجه المناسب مع سبب لكل اختيار. التصنيف بالقواعد والكلمات المفتاحية بس — مفيش ذكاء اصطناعي ومفيش إنترنت، ولو مش متأكد هتقولك مش متأكد.</p>
+          <span class="eyebrow">من صورة أو من كلامك لنوع الثغرة</span>
+          <h1 class="sec-title" style="margin-top:8px">ارفع سكرين شوت، أو اوصف اللي شوفته</h1>
+          <p class="sec-sub">مش متأكد إن اللي لقيته ده ثغرة؟ ارفع صورة من الشاشة، والأداة تقراها بالذكاء الاصطناعي وتقولك نوع الثغرة، ليه، وإزاي تصلحها — بالعربي. ومفيش إنترنت أو مفيش مفتاح؟ اكتب اللي حصل بكلامك، والتصنيف بالقواعد شغال بدون أي اتصال.</p>
         </div>
       </div>
 
-      <div class="card card-pad">
+      <div class="card card-pad" id="shot-card">
+        <h2 class="shot-h">عندك صورة من الشاشة؟</h2>
+        <p class="hint" id="shot-hint">التحليل بيستخدم مفتاحك، والصورة بتتبعت لجوجل وقت التحليل بس.</p>
+
+        <div class="shot-zone" id="shot-zone" tabindex="0" role="button" aria-label="ارفع صورة سكرين شوت">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5V6a2 2 0 012-2h2.5M15.5 4H18a2 2 0 012 2v2.5M20 15.5V18a2 2 0 01-2 2h-2.5M8.5 20H6a2 2 0 01-2-2v-2.5"/><circle cx="12" cy="12" r="3.2"/></svg>
+          <span class="shot-zone-t"><b>اسحب الصورة هنا أو اضغط للاختيار</b><span>أو الصقها بـ Ctrl+V — PNG / JPG / WebP</span></span>
+        </div>
+        <input type="file" id="shot-file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp" class="sr-only">
+
+        <div class="shot-prev" id="shot-prev-wrap" hidden>
+          <img id="shot-prev" alt="معاينة الصورة اللي هتتحلل">
+          <div class="shot-prev-side">
+            <span class="hint" id="shot-meta"></span>
+            <button class="btn btn-sm btn-ghost" type="button" id="shot-remove">شيل الصورة</button>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:12px">
+          <button class="btn btn-primary" type="button" id="shot-run" disabled>حلّل الصورة</button>
+          <span class="hint">الصورة بتتصغّر تلقائيًا قبل الإرسال، عشان توفّر من حد الطلبات.</span>
+        </div>
+
+        <div id="shot-status" aria-live="polite"></div>
+
+        <details class="shot-key no-print" id="shot-key-box">
+          <summary>مفتاح التحليل (مجاني — بيتخزن في متصفحك انت بس)</summary>
+          <div class="shot-key-in">
+            <p class="hint">قراءة الصور محتاجة مفتاح Gemini مجاني من جوجل. المفتاح بيتحفظ في المتصفح ده (localStorage) وبيتبعت لجوجل وقت التحليل بس. مفيش مفتاح مكتوب جوه الموقع — كل زائر بيستخدم مفتاحه.</p>
+            <ol class="shot-steps">
+              <li>افتح <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> وسجّل بحساب جوجل.</li>
+              <li>اضغط <b>Create API key</b> وانسخ المفتاح.</li>
+              <li>الصقه هنا واضغط حفظ — مش هتحتاجه تاني على الجهاز ده.</li>
+            </ol>
+            <div class="two">
+              <div class="field">
+                <label for="shot-key">Gemini API Key</label>
+                <input id="shot-key" type="password" autocomplete="off" spellcheck="false" placeholder="AIza...">
+                <span class="hint" id="shot-key-state"></span>
+              </div>
+              <div class="field">
+                <label>التحكم في المفتاح</label>
+                <div class="row">
+                  <button class="btn btn-sm" type="button" id="shot-key-save">حفظ المفتاح</button>
+                  <button class="btn btn-sm btn-ghost" type="button" id="shot-key-forget">حذف</button>
+                </div>
+                <span class="hint">الخطة المجانية ليها حد طلبات يومي، كافي للتجربة والاستخدام الشخصي.</span>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div id="shot-out" aria-live="polite"></div>
+
+      <div class="card card-pad" style="margin-top:16px">
+        <h2 class="shot-h">أو اكتب اللي حصل بكلامك</h2>
         <div class="field">
           <label for="cl-desc">الوصف</label>
           <textarea id="cl-desc" rows="4" placeholder="مثال: المستخدم يقدر يغيّر الرقم اللي في آخر الرابط ويشوف طلبات ناس تانية، أو: أول ما بكتب علامة اقتباس في خانة البحث الموقع بيطلع لي خطأ في قاعدة البيانات"></textarea>
@@ -3497,6 +3585,7 @@ function bootApp() {
   HISN_FINDINGS.init();
   HISN_CHAIN.init();
   HISN_CLASSIFY.init();
+  HISN_VISION.init();
   HISN_RISK.init();
   updateNet();
   window.addEventListener("online", updateNet);
@@ -4172,6 +4261,480 @@ const HISN_CLASSIFY = (function () {
 
 /* تصدير الموديول عشان أي جزء تاني في الملف يلاقيه */
 window.HISN_CLASSIFY = HISN_CLASSIFY;
+
+/* ============================================================================
+   قراءة سكرين شوت بالذكاء الاصطناعي — Gemini API بمفتاح المستخدم
+   ============================================================================
+   - مفيش مفتاح مكتوب في الموقع ولا في الريبو: كل زائر بيحط مفتاحه المجاني
+     مرة واحدة، وبيتخزن في متصفحه هو (localStorage)، وبيتبعت لجوجل وقت
+     التحليل بس. نفس فكرة مفتاح NVD اللي فوق.
+   - الموديل بيتحدد لوحده من قائمة الموديلات المتاحة للمفتاح، فلو جوجل
+     غيّرت الأسماء الأداة بتلاقي البديل من غير تعديل كود.
+   - من غير مفتاح أو من غير إنترنت: رسالة واضحة + الطريقة اليدوية
+     («وصف بكلامك») اللي شغالة بدون أي API ولا إنترنت.
+   ============================================================================ */
+const HISN_VISION = (function () {
+  "use strict";
+
+  const KEY_LS = "hisn.gemkey";        /* المفتاح — على جهاز المستخدم بس */
+  const MODEL_LS = "hisn.gemmodel";    /* الموديل اللي اتحدد آخر مرة */
+  const BASE = "https://generativelanguage.googleapis.com/v1beta";
+  /* لو قائمة الموديلات مش متاحة، بندرّب على الأسماء دي بالترتيب */
+  const FALLBACK = ["gemini-3.8-flash", "gemini-3.5-flash", "gemini-3.1-flash-lite", "gemini-2.5-flash"];
+  const MAX_SIDE = 1600;               /* أقصى ضلع للصورة بعد التصغير */
+  const JPEG_Q = 0.85;
+  const MAX_OUT = 1200;                /* أقصى توكنز في الرد */
+
+  let picked = null;   /* { dataUrl, w, h, bytes, name } */
+  let busy = false;
+
+  const el = (id) => document.getElementById(id);
+
+  /* ---------- المفتاح ---------- */
+  function getKey() { try { return String(localStorage.getItem(KEY_LS) || "").trim(); } catch (e) { return ""; } }
+  function setKey(v) { try { localStorage.setItem(KEY_LS, v); } catch (e) {} }
+  function getModel() { try { return String(localStorage.getItem(MODEL_LS) || "").trim(); } catch (e) { return ""; } }
+  function setModel(v) { try { localStorage.setItem(MODEL_LS, v); } catch (e) {} }
+  function dropKey() { try { localStorage.removeItem(KEY_LS); localStorage.removeItem(MODEL_LS); } catch (e) {} }
+
+  function updateKeyState() {
+    const has = !!getKey();
+    const st = el("shot-key-state");
+    if (st) st.textContent = has
+      ? "مفتاح محفوظ في المتصفح ده — التحليل جاهز."
+      : "مفيش مفتاح محفوظ. التحليل بالذكاء الاصطناعي محتاج مفتاح مجاني من جوجل.";
+    const hint = el("shot-hint");
+    if (hint) hint.textContent = has
+      ? "التحليل بيستخدم مفتاحك، والصورة بتتبعت لجوجل وقت التحليل بس."
+      : "من غير مفتاح: اكتب وصفك تحت، والتصنيف بالقواعد شغال بدون إنترنت.";
+    const box = el("shot-key-box");
+    if (box && has) box.open = false;
+  }
+
+  /* ---------- الصورة ---------- */
+  function readFile(file) {
+    return new Promise((resolve, reject) => {
+      if (!file) return reject(new Error("no-file"));
+      if (!/^image\//.test(file.type || "")) return reject(new Error("not-image"));
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, MAX_SIDE / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+        const w = Math.max(1, Math.round((img.naturalWidth || 1) * scale));
+        const h = Math.max(1, Math.round((img.naturalHeight || 1) * scale));
+        const cv = document.createElement("canvas");
+        cv.width = w; cv.height = h;
+        const ctx = cv.getContext("2d");
+        ctx.fillStyle = "#ffffff";  /* خلفية بيضا لو الصورة فيها شفافية */
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(url);
+        let dataUrl;
+        try { dataUrl = cv.toDataURL("image/jpeg", JPEG_Q); } catch (e) { return reject(new Error("encode")); }
+        const bytes = Math.round((dataUrl.length - 23) * 3 / 4);
+        resolve({ dataUrl: dataUrl, w: w, h: h, bytes: bytes, name: file.name || "screenshot" });
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("decode")); };
+      img.src = url;
+    });
+  }
+
+  function showPreview() {
+    const wrap = el("shot-prev-wrap");
+    const img = el("shot-prev");
+    const meta = el("shot-meta");
+    const btn = el("shot-run");
+    if (!wrap || !img) return;
+    if (!picked) {
+      wrap.hidden = true;
+      img.removeAttribute("src");
+      if (btn) btn.disabled = true;
+      return;
+    }
+    img.src = picked.dataUrl;
+    wrap.hidden = false;
+    if (meta) meta.textContent = picked.w + "×" + picked.h + " · " + Math.max(1, Math.round(picked.bytes / 1024)) + " كيلوبايت بعد الضغط";
+    if (btn) btn.disabled = busy;
+  }
+
+  async function takeFile(file) {
+    try {
+      picked = await readFile(file);
+      showPreview();
+      setStatus("");
+      const out = el("shot-out");
+      if (out) out.innerHTML = "";
+    } catch (e) {
+      picked = null;
+      showPreview();
+      setStatus('<div class="status status-err"><div class="st-body"><b>مش قادر أقرا الصورة دي</b>' +
+        (e && e.message === "not-image" ? "الملف مش صورة. ارفع PNG أو JPG أو WebP." : "جرّب صورة PNG أو JPG، أو خد سكرين شوت تاني.") + "</div></div>");
+    }
+  }
+
+  /* ---------- الموديل ---------- */
+  function httpErr(res, body) {
+    const err = new Error((body && body.error && body.error.message) || ("HTTP " + res.status));
+    err.status = res.status;
+    err.detail = body && body.error;
+    return err;
+  }
+
+  function rankModel(id) {
+    let s = 0;
+    if (/flash-lite/i.test(id)) s += 8;
+    else if (/flash/i.test(id)) s += 14;
+    if (!/preview|exp/i.test(id)) s += 4;
+    const v = String(id).match(/(\d+(?:\.\d+)?)/);
+    if (v) s += Math.min(parseFloat(v[1]), 9);
+    return s;
+  }
+
+  async function listModels(key) {
+    const res = await fetch(BASE + "/models?pageSize=1000", { headers: { "x-goog-api-key": key } });
+    let body = null;
+    try { body = await res.json(); } catch (e) {}
+    if (!res.ok) throw httpErr(res, body);
+    return ((body && body.models) || [])
+      .filter((m) => (m.supportedGenerationMethods || []).indexOf("generateContent") >= 0)
+      .map((m) => String(m.name || "").replace(/^models\//, ""))
+      .filter((id) => /^gemini-/i.test(id) && !/(image|tts|audio|embedding|live|learnlm|aqa|robotics|computer-use|veo)/i.test(id));
+  }
+
+  async function pickModel(key) {
+    const cached = getModel();
+    if (cached) return cached;
+    const ids = await listModels(key);
+    if (!ids.length) throw new Error("no-model");
+    const best = ids.slice().sort((a, b) => rankModel(b) - rankModel(a))[0];
+    setModel(best);
+    return best;
+  }
+
+  /* ---------- البرومبت ---------- */
+  function buildPrompt() {
+    const list = PLAYBOOK.map((p) => p.id + " = " + p.ar + " (" + p.en + ")").join("\n");
+    return [
+      "انت مساعد تقييم ثغرات ويب. جالك سكرين شوت من مستخدم: ممكن يكون من المتصفح، Burp، تيرمنال، رسالة خطأ، تقرير، أو كود.",
+      "المطلوب: تقول هل في الصورة دليل على ثغرة أمنية في تطبيق ويب، وتصنّفها من القائمة، وتشرحها بالعربي المصري البسيط.",
+      "",
+      "قواعد صارمة:",
+      "1) اعتمد على اللي ظاهر في الصورة بس. متخمّنش حاجة مش باينة، ومتخترعش دليل.",
+      "2) لو الصورة مش واضحة أو مالهاش علاقة بالأمن (شاشة ترحيب، إعدادات عادية، تصميم)، قول كده بصراحة.",
+      "3) لو لقيت دليل على ثغرة، اختار نوع واحد من القائمة دي بالظبط بالـ id:",
+      list,
+      "4) لو الثغرة مش موجودة في القائمة، سيب type_id فاضي واكتب اسمها بالعربي في title_ar.",
+      "5) الشرح بالعربي المصري، جمل قصيرة، والمصطلحات التقنية بالإنجليزي زي ما هي.",
+      "6) متكتبش أي حاجة بره JSON، ومفيش أي شرح خارج الـ JSON.",
+      "",
+      "رجّع JSON بالشكل ده بالظبط:",
+      '{"verdict": "vuln أو not_vuln أو unclear", "type_id": "<id من القائمة، أو فاضي>", "title_ar": "<اسم الثغرة بالعربي>", "confidence": "high أو medium أو low", "see": "<اللي ظاهر في الصورة، سطر أو اتنين>", "why": "<ليه دي ثغرة أو ليه مش ثغرة، 2-3 جمل>", "evidence": ["<دليل من الصورة>", "<دليل تاني>"], "fix_ar": "<أهم خطوة إصلاح في جملة>", "alt_ids": ["<id تاني محتمل>"]}'
+    ].join("\n");
+  }
+
+  function parseJson(text) {
+    let t = String(text || "").trim();
+    t = t.replace(/^```(?:json)?/i, "").replace(/```\s*$/, "").trim();
+    const i = t.indexOf("{"), j = t.lastIndexOf("}");
+    if (i >= 0 && j > i) t = t.slice(i, j + 1);
+    return JSON.parse(t);
+  }
+
+  async function generate(key, model, dataUrl) {
+    const b64 = String(dataUrl).split(",")[1] || "";
+    const body = {
+      contents: [{ role: "user", parts: [
+        { text: buildPrompt() },
+        { inlineData: { mimeType: "image/jpeg", data: b64 } }
+      ] }],
+      generationConfig: { temperature: 0.15, topP: 0.9, maxOutputTokens: MAX_OUT, responseMimeType: "application/json" },
+      safetySettings: [
+        { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_ONLY_HIGH" },
+        { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_ONLY_HIGH" },
+        { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_ONLY_HIGH" },
+        { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_ONLY_HIGH" }
+      ]
+    };
+    const res = await fetch(BASE + "/models/" + encodeURIComponent(model) + ":generateContent", {
+      method: "POST",
+      headers: { "x-goog-api-key": key, "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+    let j = null, raw = "";
+    try { raw = await res.text(); j = JSON.parse(raw); } catch (e) {}
+    if (!res.ok) throw httpErr(res, j);
+    const cand = (j && j.candidates && j.candidates[0]) || null;
+    const txt = cand && cand.content && (cand.content.parts || []).map((p) => p.text || "").join("");
+    if (!txt) {
+      const err = new Error("empty");
+      err.status = 0;
+      err.detail = { finishReason: cand && cand.finishReason, blockReason: j && j.promptFeedback && j.promptFeedback.blockReason };
+      throw err;
+    }
+    return parseJson(txt);
+  }
+
+  /* بيجرّب الموديل المحفوظ، وبعدين قائمة الموديلات المتاحة، وبعدين الأسماء الاحتياطية */
+  async function analyzeWithFallback(key) {
+    const tried = [];
+    const order = [];
+    const cached = getModel();
+    if (cached) order.push(cached);
+    try {
+      const ids = (await listModels(key)).sort((a, b) => rankModel(b) - rankModel(a));
+      ids.slice(0, 3).forEach((id) => { if (order.indexOf(id) < 0) order.push(id); });
+    } catch (e) {
+      if (e.status === 400 || e.status === 403) throw e;   /* المفتاح نفسه غلط */
+    }
+    FALLBACK.forEach((id) => { if (order.indexOf(id) < 0) order.push(id); });
+    let lastErr = null;
+    for (let i = 0; i < order.length && i < 6; i++) {
+      const model = order[i];
+      try {
+        const data = await generate(key, model, picked.dataUrl);
+        setModel(model);
+        return { model: model, data: data };
+      } catch (e) {
+        lastErr = e;
+        tried.push(model);
+        if (e.status === 404) { if (model === cached) setModel(""); continue; }
+        if (e.status === 0) continue;      /* رد فاضي — جرّب موديل تاني */
+        throw e;
+      }
+    }
+    throw lastErr || new Error("no-model");
+  }
+
+  /* ---------- رسائل الخطأ ---------- */
+  function errorHtml(e) {
+    const st = e && e.status;
+    let title = "التحليل ماقدرش يكمل";
+    let body = "";
+    if (e && e.message === "not-image") { title = "الملف مش صورة"; body = "ارفع PNG أو JPG أو WebP."; }
+    else if (e && e.message === "no-model") { title = "مفيش موديل متاح للمفتاح ده"; body = "افتح aistudio.google.com/apikey وتأكد إن المفتاح من مشروع فيه Gemini API مفعّل."; }
+    else if (st === 400 || st === 403) { title = "المفتاح مش مقبول"; body = "المفتاح غلط أو مش مسموح له بالموديل ده. افتح aistudio.google.com/apikey واعمل مفتاح جديد والصقه هنا."; }
+    else if (st === 429) { title = "خلصت طلبات النهاردة المجانية"; body = "الخطة المجانية ليها حد يومي، وبيتجدد 12 بالليل بتوقيت المحيط الهادي. استخدم «وصف بكلامك» دلوقتي، أو جرّب بكرة."; }
+    else if (st === 404) { title = "الموديل مش متاح"; body = "جوجل غيّرت الموديلات المتاحة. جرّب تاني بعد شوية — الأداة بتختار الموديل تلقائيًا."; }
+    else if (st === 500 || st === 503 || st === 502) { title = "جوجل مش متاح دلوقتي"; body = "جرّب تاني بعد دقيقة."; }
+    else if (e && e.name === "TypeError") { title = "الطلب ماقدرش يوصل"; body = "يا إما مفيش إنترنت، يا إما الصفحة مفتوحة من الملف مباشرة (file://) والمتصفح بيمنع الطلب. افتح النسخة الأونلاين وجرّب."; }
+    else { title = "حصل خطأ في التحليل"; body = (e && e.message ? String(e.message) : "جرّب تاني."); }
+    return '<div class="status status-err"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 9v4m0 3.5v.5"/><circle cx="12" cy="12" r="9"/></svg>' +
+      '<div class="st-body"><b>' + esc(title) + '</b>' + esc(body) + '</div></div>';
+  }
+
+  function setStatus(html) {
+    const s = el("shot-status");
+    if (s) s.innerHTML = html || "";
+  }
+
+  /* ---------- عرض النتيجة ---------- */
+  function confLabel(c) {
+    const m = { high: "ثقة عالية", medium: "ثقة متوسطة", low: "ثقة ضعيفة" };
+    return m[String(c || "").toLowerCase()] || "ثقة مش محددة";
+  }
+
+  function renderResult(res, model) {
+    const host = el("shot-out");
+    if (!host) return;
+    const v = String((res && res.verdict) || "").toLowerCase();
+    const pb = PLAYBOOK.find((p) => p.id === String((res && res.type_id) || "").trim()) || null;
+    const see = String((res && res.see) || "").trim();
+    const why = String((res && res.why) || "").trim();
+    const fix = String((res && res.fix_ar) || "").trim();
+    const titleAr = String((res && res.title_ar) || "").trim();
+    const ev = Array.isArray(res && res.evidence) ? res.evidence.filter(Boolean).slice(0, 5) : [];
+    const alts = Array.isArray(res && res.alt_ids) ? res.alt_ids.map((x) => String(x).trim()).filter((x) => x && (!pb || x !== pb.id)) : [];
+
+    const seeBlock = see ? '<p class="cl-what"><b>اللي شافه في الصورة:</b> ' + esc(see) + "</p>" : "";
+    const evBlock = ev.length ? '<div class="shot-ev"><b>الدليل:</b><ul>' + ev.map((x) => "<li>" + esc(String(x)) + "</li>").join("") + "</ul></div>" : "";
+    const fixBlock = fix ? '<p class="cl-what"><b>أول خطوة إصلاح:</b> ' + esc(fix) + "</p>" : "";
+    const note = '<p class="shot-note">القراءة دي بالذكاء الاصطناعي (' + esc(model) + ") — ممكن تغلط. راجعها بنفسك قبل ما تعتمدها في تقرير.</p>";
+
+    let body = "";
+    if (v === "vuln" && pb) {
+      const sc = cvss(pb.vector);
+      const band = bandOf(sc.score);
+      const altBtns = alts.map((id) => {
+        const p2 = PLAYBOOK.find((p) => p.id === id);
+        return p2 ? '<button class="qbtn" type="button" data-shot-alt="' + esc(p2.id) + '">' + esc(p2.ar) + "</button>" : "";
+      }).join(" ");
+      body =
+        '<div class="cl-top">' +
+          '<span class="cl-conf cl-ok">آه، دي ثغرة</span>' +
+          '<h2 class="cl-title">' + esc(pb.ar) + ' <span class="ltr muted">' + esc(pb.en) + "</span></h2>" +
+          '<span class="sev sev-' + band.cls + '"><span class="n">' + sc.score.toFixed(1) + "</span> " + esc(band.ar) + "</span>" +
+        "</div>" +
+        '<p class="cl-hits">النوع من دليل الأداة: <span class="tag">' + esc(pb.id) + "</span> · " + esc(confLabel(res.confidence)) + "</p>" +
+        seeBlock + (why ? '<p class="cl-what">' + esc(why) + "</p>" : "") + evBlock + fixBlock +
+        '<div class="row" style="margin-top:12px">' +
+          '<button class="btn btn-primary btn-sm" type="button" id="shot-open-calc">افتح المتجه في الحاسبة</button>' +
+          '<button class="btn btn-sm" type="button" id="shot-add">أضف الثغرة للتقرير</button>' +
+          '<button class="btn btn-sm btn-ghost" type="button" id="shot-open-pb">افتح الشرح والإصلاح</button>' +
+        "</div>" +
+        (altBtns ? '<div class="cl-alt"><span class="hint">مش النوع ده؟ جرّب:</span> ' + altBtns + "</div>" : "") +
+        note;
+    } else if (v === "vuln") {
+      body =
+        '<div class="cl-top"><span class="cl-conf cl-ok">آه، دي ثغرة</span>' +
+          '<h2 class="cl-title">' + esc(titleAr || "ثغرة") + "</h2>" +
+          '<span class="cl-conf cl-warn">' + esc(confLabel(res.confidence)) + "</span></div>" +
+        seeBlock + (why ? '<p class="cl-what">' + esc(why) + "</p>" : "") + evBlock + fixBlock +
+        '<div class="status status-warn" style="margin-top:4px"><div class="st-body"><b>النوع ده مش في دليل الـ25</b>الأداة عندها 25 نوع شائع. اختار أقرب نوع من الدليل لو عايز المتجه والتقرير، أو اكتبه بنفسك في الحاسبة.</div></div>' +
+        '<div class="row" style="margin-top:10px"><button class="btn btn-sm" type="button" id="shot-open-guide">افتح دليل الثغرات</button>' +
+        '<button class="btn btn-sm btn-ghost" type="button" id="shot-open-calc2">افتح الحاسبة</button></div>' + note;
+    } else if (v === "not_vuln") {
+      body =
+        '<div class="status status-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>' +
+        '<div class="st-body"><b>مفيش دليل واضح على ثغرة في الصورة</b>' + esc(why || "الصورة مبينتسش سلوك غير طبيعي.") + "</div></div>" +
+        seeBlock + evBlock +
+        '<p class="hint" style="margin-top:10px">لو انت متأكد إن فيه حاجة، جرّب سكرين شوت أوضح للجزء اللي شكله غريب، أو اكتب اللي حصل بكلامك تحت.</p>' + note;
+    } else {
+      body =
+        '<div class="status status-warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 9v4m0 3.5v.5"/><circle cx="12" cy="12" r="9"/></svg>' +
+        '<div class="st-body"><b>الصورة مش واضحة كفاية</b>' + esc(why || "مش قادر أحدد من الصورة دي.") +
+        " قرّب على الجزء المهم (الرسالة، الطلب، الرقم)، أو خد سكرين شوت للخطأ كامل مع عنوان الصفحة.</div></div>" +
+        seeBlock + evBlock + note;
+    }
+
+    host.innerHTML = '<div class="card card-pad cl-result">' + body + "</div>";
+
+    if (pb) {
+      const c1 = el("shot-open-calc");
+      if (c1) c1.addEventListener("click", () => applyVector(pb.vector, { goto: true, msg: "اتفتح المتجه في الحاسبة" }));
+      const c2 = el("shot-add");
+      if (c2) c2.addEventListener("click", () => window.HISN_FINDINGS.fromPlaybook(pb));
+      const c3 = el("shot-open-pb");
+      if (c3) c3.addEventListener("click", () => openPlaybook(pb.id));
+      host.querySelectorAll("[data-shot-alt]").forEach((b) => b.addEventListener("click", () => openPlaybook(b.dataset.shotAlt)));
+    }
+    const g = el("shot-open-guide");
+    if (g) g.addEventListener("click", () => switchTab("playbook"));
+    const c4 = el("shot-open-calc2");
+    if (c4) c4.addEventListener("click", () => switchTab("calc"));
+  }
+
+  /* ---------- التشغيل ---------- */
+  async function analyze() {
+    if (busy) return;
+    if (!picked) { toast("ارفع صورة الأول"); return; }
+    const out = el("shot-out");
+    if (out) out.innerHTML = "";
+
+    if (location.protocol === "file:") {
+      setStatus('<div class="status status-warn"><div class="st-body"><b>افتح النسخة الأونلاين</b>التحليل بيبعت الصورة لجوجل، والمتصفح بيمنع الطلبات دي من ملف مفتوح مباشرة (file://). افتح نسخة الموقع الأونلاين وجرّب تاني — وباقي الأداة شغال هنا عادي.</div></div>');
+      return;
+    }
+    if (!navigator.onLine) {
+      setStatus('<div class="status status-warn"><div class="st-body"><b>مفيش إنترنت</b>قراءة الصورة محتاجة اتصال. استخدم «وصف بكلامك» تحت — شغال بدون إنترنت.</div></div>');
+      return;
+    }
+    const key = getKey();
+    if (!key) {
+      setStatus('<div class="status status-warn"><div class="st-body"><b>محتاج مفتاح مجاني الأول</b>التحليل بالذكاء الاصطناعي بيستخدم مفتاح Gemini بتاعك انت (مجاني، وبيتخزن في المتصفح ده بس). الخطوات في خانة «مفتاح التحليل» تحت.</div></div>' +
+        '<div class="row" style="margin-top:8px"><button class="btn btn-sm" type="button" id="shot-go-key">افتح خانة المفتاح</button>' +
+        '<button class="btn btn-sm btn-ghost" type="button" id="shot-go-manual">اكتب وصف بكلامي</button></div>');
+      const k = el("shot-go-key");
+      if (k) k.addEventListener("click", openKeyBox);
+      const m = el("shot-go-manual");
+      if (m) m.addEventListener("click", () => { const d = el("cl-desc"); if (d) { d.scrollIntoView({ block: "center" }); d.focus(); } });
+      return;
+    }
+
+    busy = true;
+    const btn = el("shot-run");
+    if (btn) btn.disabled = true;
+    setStatus('<div class="status status-warn"><span class="shot-spin" aria-hidden="true"></span><div class="st-body"><b>بقرا الصورة…</b>ببعت الصورة لجوجل وأستنى التحليل. ثواني.</div></div>');
+
+    try {
+      const r = await analyzeWithFallback(key);
+      setStatus("");
+      renderResult(r.data, r.model);
+    } catch (e) {
+      setStatus(errorHtml(e));
+    } finally {
+      busy = false;
+      if (btn) btn.disabled = !picked;
+    }
+  }
+
+  function openKeyBox() {
+    const box = el("shot-key-box");
+    if (!box) return;
+    box.open = true;
+    box.scrollIntoView({ block: "center" });
+    const k = el("shot-key");
+    if (k && !getKey()) k.focus();
+  }
+
+  /* ---------- التهيئة ---------- */
+  function init() {
+    const zone = el("shot-zone");
+    const input = el("shot-file");
+    if (!zone || !input) return;
+
+    zone.addEventListener("click", () => input.click());
+    zone.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); input.click(); }
+    });
+    input.addEventListener("change", () => {
+      if (input.files && input.files[0]) takeFile(input.files[0]);
+      input.value = "";
+    });
+
+    ["dragenter", "dragover"].forEach((ev) => zone.addEventListener(ev, (e) => {
+      e.preventDefault(); zone.classList.add("over");
+    }));
+    ["dragleave", "dragend"].forEach((ev) => zone.addEventListener(ev, () => zone.classList.remove("over")));
+    zone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      zone.classList.remove("over");
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) takeFile(f);
+    });
+
+    /* لصق سكرين شوت بـ Ctrl+V وهو في تبويب «وصف بكلامك» */
+    document.addEventListener("paste", (e) => {
+      const view = el("view-classify");
+      if (!view || view.hidden) return;
+      const items = (e.clipboardData && e.clipboardData.items) || [];
+      for (let i = 0; i < items.length; i++) {
+        if (items[i].type && items[i].type.indexOf("image/") === 0) {
+          const f = items[i].getAsFile();
+          if (f) { e.preventDefault(); takeFile(f); toast("استلمت الصورة من الكليبورد"); return; }
+        }
+      }
+    });
+
+    const rm = el("shot-remove");
+    if (rm) rm.addEventListener("click", () => { picked = null; showPreview(); setStatus(""); const o = el("shot-out"); if (o) o.innerHTML = ""; });
+    const run = el("shot-run");
+    if (run) run.addEventListener("click", analyze);
+
+    const save = el("shot-key-save");
+    if (save) save.addEventListener("click", () => {
+      const v = (el("shot-key").value || "").trim();
+      if (!v) { toast("الصق المفتاح الأول"); return; }
+      if (v.length < 20) { toast("المفتاح قصير — اتأكد إنك نسخته كامل"); return; }
+      setKey(v);
+      el("shot-key").value = "";
+      updateKeyState();
+      toast("اتحفظ المفتاح على جهازك");
+    });
+    const forget = el("shot-key-forget");
+    if (forget) forget.addEventListener("click", () => {
+      dropKey();
+      updateKeyState();
+      toast("المفتاح اتمسح");
+    });
+
+    updateKeyState();
+    showPreview();
+  }
+
+  return { init: init, analyze: analyze, openKeyBox: openKeyBox };
+})();
+
+window.HISN_VISION = HISN_VISION;
 
 /* ============================================================================
    قائمة الثغرات
