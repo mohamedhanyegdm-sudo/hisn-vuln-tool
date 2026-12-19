@@ -921,7 +921,7 @@ details.steps code{font-family:var(--mono);font-size:.8rem;background:#0a121a;bo
     ch.textContent = "مثال الكود";
     body.appendChild(ch);
     var cg = document.createElement("div");
-    cg.className = "grid3";
+    cg.className = "grid2";
     cg.appendChild(fieldEl({
       label: "اللغة", dir: "ltr", value: p.code.lang, ph: "python",
       onInput: function (v) { p.code.lang = v; touch(); }
@@ -930,11 +930,11 @@ details.steps code{font-family:var(--mono);font-size:.8rem;background:#0a121a;bo
       label: "العنوان", value: p.code.label, ph: "Python — قبل وبعد",
       onInput: function (v) { p.code.label = v; touch(); }
     }).wrap);
-    cg.appendChild(fieldEl({
-      label: "الكود نفسه", type: "textarea", rows: 9, dir: "ltr", spell: false, value: p.code.body,
+    body.appendChild(cg);
+    body.appendChild(fieldEl({
+      label: "الكود نفسه", type: "textarea", rows: 12, dir: "ltr", spell: false, value: p.code.body,
       onInput: function (v) { p.code.body = v; touch(); }
     }).wrap);
-    body.appendChild(cg);
     var rtlWrap = document.createElement("label");
     rtlWrap.className = "hint";
     rtlWrap.style.cssText = "display:flex;gap:8px;align-items:center;cursor:pointer";
