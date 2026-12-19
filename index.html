@@ -31,9 +31,57 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>حِصن — أداة تقييم الثغرات الأمنية</title>
+<title>حِصن — أداة تقييم الثغرات وشرح الإصلاح | CVSS 3.1</title>
 <meta name="description" content="أداة عربية لتقييم خطورة الثغرات: حاسبة CVSS 3.1، دليل 25 نوع ثغرة مع خطوات الإصلاح، بحث CVE مع EPSS وCISA KEV، ربط ATT&CK والامتثال، تقرير متعدد الثغرات، وسلسلة هجوم.">
 <meta name="author" content="Mohamed Hany">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="keywords" content="تقييم الثغرات, حاسبة CVSS, CVSS 3.1, دليل الثغرات, EPSS, CISA KEV, بحث CVE, تقرير اختبار اختراق, أمن المعلومات, OWASP, MITRE ATT&amp;CK, vulnerability assessment, Arabic CVSS calculator">
+<meta name="theme-color" content="#070b10">
+<link rel="canonical" href="https://mohamedhanyegdm-sudo.github.io/hisn-vuln-tool/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="حِصن">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="حِصن — أداة تقييم الثغرات وشرح الإصلاح">
+<meta property="og:description" content="أداة عربية مجانية في ملف واحد: تحسب درجة CVSS 3.1، وتشرح 25 نوع ثغرة وإزاي تصلحها، وتبحث عن CVE مع EPSS وCISA KEV، وتجمع الثغرات في تقرير جاهز للطباعة — وتعمل بالكامل بدون إنترنت.">
+<meta property="og:url" content="https://mohamedhanyegdm-sudo.github.io/hisn-vuln-tool/">
+<meta property="og:image" content="https://mohamedhanyegdm-sudo.github.io/hisn-vuln-tool/docs/screenshots/00-hero.png">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="1180">
+<meta property="og:image:alt" content="حاسبة CVSS في أداة حِصن — درجة 9.8 مع المتجه الجاهز للنسخ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="حِصن — أداة تقييم الثغرات وشرح الإصلاح">
+<meta name="twitter:description" content="حاسبة CVSS 3.1 بالعربي، دليل 25 نوع ثغرة، بحث CVE مع EPSS وCISA KEV، وتقرير جاهز للطباعة. تعمل بدون إنترنت.">
+<meta name="twitter:image" content="https://mohamedhanyegdm-sudo.github.io/hisn-vuln-tool/docs/screenshots/00-hero.png">
+<meta name="twitter:image:alt" content="حاسبة CVSS في أداة حِصن">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "حِصن",
+  "alternateName": "HISN — Arabic vulnerability assessment tool",
+  "url": "https://mohamedhanyegdm-sudo.github.io/hisn-vuln-tool/",
+  "description": "أداة عربية لتقييم خطورة الثغرات: حاسبة CVSS 3.1، دليل 25 نوع ثغرة مع خطوات الإصلاح، بحث CVE مع EPSS وCISA KEV، تصنيف الثغرة من وصف بالعربي، وتقرير متعدد الثغرات — تعمل بالكامل بدون إنترنت.",
+  "applicationCategory": "SecurityApplication",
+  "applicationSubCategory": "Vulnerability assessment",
+  "operatingSystem": "Any (runs in a web browser)",
+  "inLanguage": "ar",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "license": "https://opensource.org/license/mit",
+  "codeRepository": "https://github.com/mohamedhanyegdm-sudo/hisn-vuln-tool",
+  "featureList": [
+    "CVSS v3.1 base score calculator",
+    "25-entry vulnerability playbook with remediation steps",
+    "CVE lookup with EPSS and CISA KEV",
+    "Plain-language vulnerability classifier",
+    "Multi-finding report generation",
+    "Attack chain builder",
+    "Works offline"
+  ],
+  "author": { "@type": "Person", "name": "Mohamed Hany" }
+}
+</script>
 
 <!-- ===== الخط العربي (Cairo) مضمّن جوه الملف بصيغة base64 — عشان يشتغل بدون إنترنت ===== -->
 <style>
