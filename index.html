@@ -4441,21 +4441,7 @@ const HISN_VISION = (function () {
     return JSON.parse(t);
   }
 
-  async function generate(key, model, dataUrl) {
-    const b64 = String(dataUrl).split(",")[1] || "";
-    const body = {
-      contents: [{ role: "user", parts: [
-        { text: buildPrompt() },
-        { inlineData: { mimeType: "image/jpeg", data: b64 } }
-      ] }],
-      generationConfig: { temperature: 0.15, topP: 0.9, maxOutputTokens: MAX_OUT, responseMimeType: "application/json" },
-      safetySettings: [
-        { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_ONLY_HIGH" },
-        { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_ONLY_HIGH" },
-        { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_ONLY_HIGH" },
-        { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_ONLY_HIGH" }
-      ]
-    };
+  async function callApi(key, model, body) {
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), 45000);
     let res;
@@ -4473,6 +4459,35 @@ const HISN_VISION = (function () {
     let j = null, raw = "";
     try { raw = await res.text(); j = JSON.parse(raw); } catch (e) {}
     if (!res.ok) throw httpErr(res, j);
+    return j;
+  }
+
+  async function generate(key, model, dataUrl) {
+    const b64 = String(dataUrl).split(",")[1] || "";
+    const body = {
+      contents: [{ role: "user", parts: [
+        { text: buildPrompt() },
+        { inlineData: { mimeType: "image/jpeg", data: b64 } }
+      ] }],
+      generationConfig: { temperature: 0.15, topP: 0.9, maxOutputTokens: MAX_OUT, responseMimeType: "application/json", thinkingConfig: { thinkingBudget: 0 } },
+      safetySettings: [
+        { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_ONLY_HIGH" },
+        { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_ONLY_HIGH" },
+        { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_ONLY_HIGH" },
+        { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_ONLY_HIGH" }
+      ]
+    };
+    let j;
+    try {
+      j = await callApi(key, model, body);
+    } catch (e) {
+      /* بعض الموديلات مش بتقبل إطفاء التفكير — بنشيله ونجرّب تاني */
+      const msg = String((e && e.detail && e.detail.message) || (e && e.message) || "");
+      if (e && e.status === 400 && /thinking|Unknown name|Invalid JSON/i.test(msg)) {
+        delete body.generationConfig.thinkingConfig;
+        j = await callApi(key, model, body);
+      } else { throw e; }
+    }
     const cand = (j && j.candidates && j.candidates[0]) || null;
     const txt = cand && cand.content && (cand.content.parts || []).map((p) => p.text || "").join("");
     if (!txt) {
@@ -4656,7 +4671,7 @@ const HISN_VISION = (function () {
     busy = true;
     const btn = el("shot-run");
     if (btn) btn.disabled = true;
-    setStatus('<div class="status status-warn"><span class="shot-spin" aria-hidden="true"></span><div class="st-body"><b>بقرا الصورة…</b>ببعت الصورة لجوجل وأستنى التحليل. ثواني.</div></div>');
+    setStatus('<div class="status status-warn"><span class="shot-spin" aria-hidden="true"></span><div class="st-body"><b>بقرا الصورة…</b>ببعت الصورة لجوجل وأستنى التحليل. عادةً بتاخد من ثواني لحد نص دقيقة.</div></div>');
 
     try {
       const r = await analyzeWithFallback(key);
