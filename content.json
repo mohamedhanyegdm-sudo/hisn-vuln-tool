@@ -75,7 +75,7 @@
         "I": "H",
         "A": "H"
       },
-      "what": "المستخدم بيقدر يحقن أوامر SQL جوه استعلام قاعدة البيانات عن طريق حقل إدخال أو بارامتر في الرابط.",
+      "what": "المستخدم بيقدر يحقن أوامر SQL جوه استعلام قاعدة البيانات عن طريق حقل إدخال أو بارامتر في الرابط. (اتعدلت من لوحة التحكم)",
       "why": "وصول كامل لقاعدة البيانات: قراءة بيانات العملاء، تعديلها، أو مسحها. وفي حالات كتير بتوصل لتنفيذ كود على السيرفر أو تسريب كلمات المرور.",
       "find": "جرّب علامة اقتباس واحدة ' في كل حقل وبارامتر وشوف لو ظهر خطأ SQL، أو أضف AND 1=1 و AND 1=2 وقارن الردود. أسرع طريقة: احفظ الطلب من Burp وشغّل عليه sqlmap.",
       "whyScore": "9.8 حرجة: من الإنترنت بدون أي حساب، والتأثير كامل على السرية والسلامة والتوفر. أي SQL Injection مثبتة تقريبًا بتاخد الدرجة القصوى.",
@@ -88,7 +88,8 @@
       "code": {
         "lang": "python",
         "label": "Python — قبل وبعد",
-        "body": "# BAD: building SQL from strings\ncur.execute(\"SELECT * FROM users WHERE email='\" + email + \"'\")\n\n# GOOD: parameterized query (the driver sends it as data, never as code)\ncur.execute(\"SELECT id, name FROM users WHERE email = ?\", (email,))\nrow = cur.fetchone()"
+        "body": "# BAD: building SQL from strings\ncur.execute(\"SELECT * FROM users WHERE email='\" + email + \"'\")\n\n# GOOD: parameterized query (the driver sends it as data, never as code)\ncur.execute(\"SELECT id, name FROM users WHERE email = ?\", (email,))\nrow = cur.fetchone()",
+        "rtl": false
       },
       "attack": [
         {
@@ -170,7 +171,8 @@
       "code": {
         "lang": "http",
         "label": "رأس CSP + تهريب في القالب",
-        "body": "# response header (Nginx)\nadd_header Content-Security-Policy \"default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'\" always;\n\n<!-- BAD -->\n<p>نتيجة البحث: {{ q | safe }}</p>\n\n<!-- GOOD -->\n<p>نتيجة البحث: {{ q }}</p>   {# auto-escaped #}"
+        "body": "# response header (Nginx)\nadd_header Content-Security-Policy \"default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'\" always;\n\n<!-- BAD -->\n<p>نتيجة البحث: {{ q | safe }}</p>\n\n<!-- GOOD -->\n<p>نتيجة البحث: {{ q }}</p>   {# auto-escaped #}",
+        "rtl": false
       },
       "attack": [
         {
@@ -244,7 +246,8 @@
       "code": {
         "lang": "javascript",
         "label": "تنقية قبل الحفظ أو العرض",
-        "body": "import DOMPurify from \"dompurify\";\n\n// allow simple formatting tags only; strip scripts and handlers\nconst clean = DOMPurify.sanitize(userHtml, {\n  ALLOWED_TAGS: [\"b\", \"i\", \"em\", \"strong\", \"a\", \"p\", \"br\", \"ul\", \"li\"],\n  ALLOWED_ATTR: [\"href\", \"title\"]\n});\nel.innerHTML = clean;"
+        "body": "import DOMPurify from \"dompurify\";\n\n// allow simple formatting tags only; strip scripts and handlers\nconst clean = DOMPurify.sanitize(userHtml, {\n  ALLOWED_TAGS: [\"b\", \"i\", \"em\", \"strong\", \"a\", \"p\", \"br\", \"ul\", \"li\"],\n  ALLOWED_ATTR: [\"href\", \"title\"]\n});\nel.innerHTML = clean;",
+        "rtl": false
       },
       "attack": [
         {
@@ -326,7 +329,8 @@
       "code": {
         "lang": "javascript",
         "label": "Node/Express — تحقق ملكية",
-        "body": "// BAD: fetch by id only\napp.get(\"/api/invoices/:id\", async (req, res) => {\n  res.json(await db.invoice.findById(req.params.id));\n});\n\n// GOOD: scope the query to the owner\napp.get(\"/api/invoices/:id\", auth, async (req, res) => {\n  const inv = await db.invoice.findOne({\n    id: req.params.id, ownerId: req.user.id\n  });\n  if (!inv) return res.status(404).json({ error: \"not found\" });\n  res.json(inv);\n});"
+        "body": "// BAD: fetch by id only\napp.get(\"/api/invoices/:id\", async (req, res) => {\n  res.json(await db.invoice.findById(req.params.id));\n});\n\n// GOOD: scope the query to the owner\napp.get(\"/api/invoices/:id\", auth, async (req, res) => {\n  const inv = await db.invoice.findOne({\n    id: req.params.id, ownerId: req.user.id\n  });\n  if (!inv) return res.status(404).json({ error: \"not found\" });\n  res.json(inv);\n});",
+        "rtl": false
       },
       "attack": [
         {
@@ -408,7 +412,8 @@
       "code": {
         "lang": "javascript",
         "label": "Middleware صلاحيات مركزي",
-        "body": "const can = (perm) => (req, res, next) => {\n  if (!req.user?.perms?.includes(perm))\n    return res.status(403).json({ error: \"forbidden\" });\n  next();\n};\n\napp.delete(\"/api/users/:id\", auth, can(\"users.delete\"), deleteUser);\napp.get(\"/api/reports/finance\", auth, can(\"reports.finance\"), finance);"
+        "body": "const can = (perm) => (req, res, next) => {\n  if (!req.user?.perms?.includes(perm))\n    return res.status(403).json({ error: \"forbidden\" });\n  next();\n};\n\napp.delete(\"/api/users/:id\", auth, can(\"users.delete\"), deleteUser);\napp.get(\"/api/reports/finance\", auth, can(\"reports.finance\"), finance);",
+        "rtl": false
       },
       "attack": [
         {
@@ -490,7 +495,8 @@
       "code": {
         "lang": "python",
         "label": "Python — تحقق من العنوان قبل الطلب",
-        "body": "import ipaddress, socket\nfrom urllib.parse import urlparse\n\nALLOWED = {\"images.example.com\", \"cdn.example.com\"}\n\ndef safe_fetch(url: str):\n    host = urlparse(url).hostname\n    if host not in ALLOWED:\n        raise ValueError(\"host not allowed\")\n    ip = ipaddress.ip_address(socket.gethostbyname(host))\n    if ip.is_private or ip.is_loopback or ip.is_link_local:\n        raise ValueError(\"blocked address\")\n    return requests.get(url, allow_redirects=False, timeout=5)"
+        "body": "import ipaddress, socket\nfrom urllib.parse import urlparse\n\nALLOWED = {\"images.example.com\", \"cdn.example.com\"}\n\ndef safe_fetch(url: str):\n    host = urlparse(url).hostname\n    if host not in ALLOWED:\n        raise ValueError(\"host not allowed\")\n    ip = ipaddress.ip_address(socket.gethostbyname(host))\n    if ip.is_private or ip.is_loopback or ip.is_link_local:\n        raise ValueError(\"blocked address\")\n    return requests.get(url, allow_redirects=False, timeout=5)",
+        "rtl": false
       },
       "attack": [
         {
@@ -568,7 +574,8 @@
       "code": {
         "lang": "javascript",
         "label": "التحقق من JWT بشكل صحيح",
-        "body": "import jwt from \"jsonwebtoken\";\n\n// BAD: decode() does not verify the signature\n// GOOD: verify with a fixed algorithm\nconst payload = jwt.verify(token, PUBLIC_KEY, {\n  algorithms: [\"RS256\"],\n  issuer: \"https://auth.example.com\",\n  audience: \"app\"\n});"
+        "body": "import jwt from \"jsonwebtoken\";\n\n// BAD: decode() does not verify the signature\n// GOOD: verify with a fixed algorithm\nconst payload = jwt.verify(token, PUBLIC_KEY, {\n  algorithms: [\"RS256\"],\n  issuer: \"https://auth.example.com\",\n  audience: \"app\"\n});",
+        "rtl": false
       },
       "attack": [
         {
@@ -650,7 +657,8 @@
       "code": {
         "lang": "javascript",
         "label": "مثال: من eval لتنفيذ آمن",
-        "body": "// BAD: runs arbitrary user code\nconst result = eval(req.body.expression);\n\n// GOOD: closed, explicit logic\nconst OPS = { \"+\": (a, b) => a + b, \"-\": (a, b) => a - b };\nfunction calc(op, a, b) {\n  if (!Object.hasOwn(OPS, op)) throw new Error(\"unsupported\");\n  return OPS[op](Number(a), Number(b));\n}"
+        "body": "// BAD: runs arbitrary user code\nconst result = eval(req.body.expression);\n\n// GOOD: closed, explicit logic\nconst OPS = { \"+\": (a, b) => a + b, \"-\": (a, b) => a - b };\nfunction calc(op, a, b) {\n  if (!Object.hasOwn(OPS, op)) throw new Error(\"unsupported\");\n  return OPS[op](Number(a), Number(b));\n}",
+        "rtl": false
       },
       "attack": [
         {
@@ -732,7 +740,8 @@
       "code": {
         "lang": "python",
         "label": "Python — subprocess بأمان",
-        "body": "import subprocess, ipaddress\n\n# BAD: shell=True + string concat = command injection\nos.system(\"ping -c 1 \" + host)\n\n# GOOD: validate input, pass an argument list\nipaddress.ip_address(host)          # يرفض أي حاجة مش IP\nsubprocess.run([\"ping\", \"-c\", \"1\", host], shell=False, timeout=5)"
+        "body": "import subprocess, ipaddress\n\n# BAD: shell=True + string concat = command injection\nos.system(\"ping -c 1 \" + host)\n\n# GOOD: validate input, pass an argument list\nipaddress.ip_address(host)          # يرفض أي حاجة مش IP\nsubprocess.run([\"ping\", \"-c\", \"1\", host], shell=False, timeout=5)",
+        "rtl": false
       },
       "attack": [
         {
@@ -802,7 +811,8 @@
       "code": {
         "lang": "python",
         "label": "Python — مسار آمن",
-        "body": "import os\nfrom pathlib import Path\n\nBASE = Path(\"/srv/app/files\").resolve()\n\ndef safe_path(name: str) -> Path:\n    p = (BASE / os.path.basename(name)).resolve()\n    if not str(p).startswith(str(BASE) + os.sep):\n        raise ValueError(\"invalid path\")\n    return p"
+        "body": "import os\nfrom pathlib import Path\n\nBASE = Path(\"/srv/app/files\").resolve()\n\ndef safe_path(name: str) -> Path:\n    p = (BASE / os.path.basename(name)).resolve()\n    if not str(p).startswith(str(BASE) + os.sep):\n        raise ValueError(\"invalid path\")\n    return p",
+        "rtl": false
       },
       "attack": [
         {
@@ -876,7 +886,8 @@
       "code": {
         "lang": "nginx",
         "label": "منع التنفيذ + تحقق في الكود",
-        "body": "location /uploads/ {\n    # serve as static files only\n    location ~ \\.(php|phtml|jsp|py|sh)$ { deny all; }\n    add_header X-Content-Type-Options nosniff;\n}\n\n# Python: check the real magic bytes\nimport imghdr\nif imghdr.what(stream) not in (\"png\", \"jpeg\", \"webp\"):\n    raise ValueError(\"unsupported file\")"
+        "body": "location /uploads/ {\n    # serve as static files only\n    location ~ \\.(php|phtml|jsp|py|sh)$ { deny all; }\n    add_header X-Content-Type-Options nosniff;\n}\n\n# Python: check the real magic bytes\nimport imghdr\nif imghdr.what(stream) not in (\"png\", \"jpeg\", \"webp\"):\n    raise ValueError(\"unsupported file\")",
+        "rtl": false
       },
       "attack": [
         {
@@ -954,7 +965,8 @@
       "code": {
         "lang": "python",
         "label": "Python — محلل آمن",
-        "body": "# BAD: xml.etree may resolve external entities\n# GOOD: defusedxml rejects them\nfrom defusedxml import ElementTree as ET\n\nroot = ET.fromstring(request.data)"
+        "body": "# BAD: xml.etree may resolve external entities\n# GOOD: defusedxml rejects them\nfrom defusedxml import ElementTree as ET\n\nroot = ET.fromstring(request.data)",
+        "rtl": false
       },
       "attack": [
         {
@@ -1024,7 +1036,8 @@
       "code": {
         "lang": "javascript",
         "label": "كوكي آمن + تحقق Origin",
-        "body": "res.cookie(\"sid\", token, {\n  httpOnly: true, secure: true, sameSite: \"lax\", maxAge: 8 * 3600e3\n});\n\n// extra origin check for state-changing requests\napp.use((req, res, next) => {\n  if ([\"POST\", \"PUT\", \"PATCH\", \"DELETE\"].includes(req.method)) {\n    const origin = req.get(\"origin\");\n    if (origin && origin !== \"https://app.example.com\")\n      return res.status(403).end();\n  }\n  next();\n});"
+        "body": "res.cookie(\"sid\", token, {\n  httpOnly: true, secure: true, sameSite: \"lax\", maxAge: 8 * 3600e3\n});\n\n// extra origin check for state-changing requests\napp.use((req, res, next) => {\n  if ([\"POST\", \"PUT\", \"PATCH\", \"DELETE\"].includes(req.method)) {\n    const origin = req.get(\"origin\");\n    if (origin && origin !== \"https://app.example.com\")\n      return res.status(403).end();\n  }\n  next();\n});",
+        "rtl": false
       },
       "attack": [
         {
@@ -1093,7 +1106,8 @@
       "code": {
         "lang": "javascript",
         "label": "تحقق من مسار داخلي فقط",
-        "body": "function safeNext(next) {\n  if (typeof next !== \"string\") return \"/\";\n  if (!next.startsWith(\"/\") || next.startsWith(\"//\") || next.includes(\"\\\\\"))\n    return \"/\";\n  return next;\n}"
+        "body": "function safeNext(next) {\n  if (typeof next !== \"string\") return \"/\";\n  if (!next.startsWith(\"/\") || next.startsWith(\"//\") || next.includes(\"\\\\\"))\n    return \"/\";\n  return next;\n}",
+        "rtl": false
       },
       "attack": [
         {
@@ -1153,7 +1167,8 @@
       "code": {
         "lang": "bash",
         "label": "فحص سريع",
-        "body": "dig +short dev.example.com CNAME\n# dev.example.com. 300 IN CNAME old-app.herokuapp.com.\ncurl -sI https://dev.example.com | head -1\n# a 404 with the platform message means the subdomain can be taken over"
+        "body": "dig +short dev.example.com CNAME\n# dev.example.com. 300 IN CNAME old-app.herokuapp.com.\ncurl -sI https://dev.example.com | head -1\n# a 404 with the platform message means the subdomain can be taken over",
+        "rtl": false
       },
       "attack": [
         {
@@ -1217,7 +1232,8 @@
       "code": {
         "lang": "nginx",
         "label": "إخفاء الملفات الحساسة",
-        "body": "location ~ /\\.(?!well-known) { deny all; }        # .git .env .htaccess\nlocation ~* \\.(bak|old|zip|tar|gz|sql|log)$ { deny all; }\nserver_tokens off;\n\n# generic error message in the app\napp.use((err, req, res, next) => {\n  console.error(err);                        // log the detail only\n  res.status(500).json({ error: \"server_error\" });\n});"
+        "body": "location ~ /\\.(?!well-known) { deny all; }        # .git .env .htaccess\nlocation ~* \\.(bak|old|zip|tar|gz|sql|log)$ { deny all; }\nserver_tokens off;\n\n# generic error message in the app\napp.use((err, req, res, next) => {\n  console.error(err);                        // log the detail only\n  res.status(500).json({ error: \"server_error\" });\n});",
+        "rtl": false
       },
       "attack": [
         {
@@ -1299,7 +1315,8 @@
       "code": {
         "lang": "nginx",
         "label": "قصر الوصول على عناوين محددة",
-        "body": "location /admin/ {\n    allow 41.32.0.0/16;      # company office range\n    allow 197.45.10.7;       # admin static IP\n    deny all;\n    proxy_pass http://app_backend;\n}\n\nlocation ~ ^/(actuator|debug|server-status) { deny all; }"
+        "body": "location /admin/ {\n    allow 41.32.0.0/16;      # company office range\n    allow 197.45.10.7;       # admin static IP\n    deny all;\n    proxy_pass http://app_backend;\n}\n\nlocation ~ ^/(actuator|debug|server-status) { deny all; }",
+        "rtl": false
       },
       "attack": [
         {
@@ -1377,8 +1394,8 @@
       "code": {
         "lang": "checklist",
         "label": "قائمة فحص التركيب",
-        "rtl": true,
-        "body": "[ ] تغيير كلمة سر الأدمن على كل جهاز\n[ ] تعطيل حسابات الخدمة الافتراضية غير المستخدمة\n[ ] إغلاق الواجهة الإدارية من WAN\n[ ] تحديث الفيرموير قبل التسليم\n[ ] تسليم كلمات السر في مظروف مقفول أو مدير كلمات سر"
+        "body": "[ ] تغيير كلمة سر الأدمن على كل جهاز\n[ ] تعطيل حسابات الخدمة الافتراضية غير المستخدمة\n[ ] إغلاق الواجهة الإدارية من WAN\n[ ] تحديث الفيرموير قبل التسليم\n[ ] تسليم كلمات السر في مظروف مقفول أو مدير كلمات سر",
+        "rtl": true
       },
       "attack": [
         {
@@ -1456,7 +1473,8 @@
       "code": {
         "lang": "nginx",
         "label": "إعداد حديث",
-        "body": "ssl_protocols TLSv1.2 TLSv1.3;\nssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-CHACHA20-POLY1305;\nssl_prefer_server_ciphers off;\nssl_session_cache shared:SSL:10m;\nadd_header Strict-Transport-Security \"max-age=31536000; includeSubDomains\" always;"
+        "body": "ssl_protocols TLSv1.2 TLSv1.3;\nssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-CHACHA20-POLY1305;\nssl_prefer_server_ciphers off;\nssl_session_cache shared:SSL:10m;\nadd_header Strict-Transport-Security \"max-age=31536000; includeSubDomains\" always;",
+        "rtl": false
       },
       "attack": [
         {
@@ -1525,7 +1543,8 @@
       "code": {
         "lang": "python",
         "label": "argon2id",
-        "body": "from argon2 import PasswordHasher\n\nph = PasswordHasher(time_cost=3, memory_cost=65536, parallelism=4)\n\nhashed = ph.hash(password)          # stored in the database\nph.verify(hashed, attempt)          # raises on mismatch\n\n# transparent rehash when params change\nif ph.check_needs_rehash(hashed):\n    save(ph.hash(attempt))"
+        "body": "from argon2 import PasswordHasher\n\nph = PasswordHasher(time_cost=3, memory_cost=65536, parallelism=4)\n\nhashed = ph.hash(password)          # stored in the database\nph.verify(hashed, attempt)          # raises on mismatch\n\n# transparent rehash when params change\nif ph.check_needs_rehash(hashed):\n    save(ph.hash(attempt))",
+        "rtl": false
       },
       "attack": [
         {
@@ -1607,7 +1626,8 @@
       "code": {
         "lang": "javascript",
         "label": "express-session",
-        "body": "app.use(session({\n  name: \"sid\",\n  secret: process.env.SESSION_SECRET,\n  resave: false,\n  saveUninitialized: false,\n  cookie: { httpOnly: true, secure: true, sameSite: \"lax\", maxAge: 8 * 3600e3 }\n}));\n\n// after a successful login: fresh session id\nreq.session.regenerate(err => { req.session.userId = user.id; });"
+        "body": "app.use(session({\n  name: \"sid\",\n  secret: process.env.SESSION_SECRET,\n  resave: false,\n  saveUninitialized: false,\n  cookie: { httpOnly: true, secure: true, sameSite: \"lax\", maxAge: 8 * 3600e3 }\n}));\n\n// after a successful login: fresh session id\nreq.session.regenerate(err => { req.session.userId = user.id; });",
+        "rtl": false
       },
       "attack": [
         {
@@ -1685,7 +1705,8 @@
       "code": {
         "lang": "nginx",
         "label": "حد على مستوى السيرفر",
-        "body": "limit_req_zone $binary_remote_addr zone=login:10m rate=5r/m;\n\nlocation = /login {\n    limit_req zone=login burst=3 nodelay;\n    limit_req_status 429;\n    proxy_pass http://app_backend;\n}"
+        "body": "limit_req_zone $binary_remote_addr zone=login:10m rate=5r/m;\n\nlocation = /login {\n    limit_req zone=login burst=3 nodelay;\n    limit_req_status 429;\n    proxy_pass http://app_backend;\n}",
+        "rtl": false
       },
       "attack": [
         {
@@ -1759,7 +1780,8 @@
       "code": {
         "lang": "bash",
         "label": "إغلاق الوصول العام",
-        "body": "aws s3api put-public-access-block \\\n  --bucket company-files \\\n  --public-access-block-configuration \\\n  \"BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true\"\n\n# serve files through short-lived signed URLs\naws s3 presign s3://company-files/invoice-1042.pdf --expires-in 300"
+        "body": "aws s3api put-public-access-block \\\n  --bucket company-files \\\n  --public-access-block-configuration \\\n  \"BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true\"\n\n# serve files through short-lived signed URLs\naws s3 presign s3://company-files/invoice-1042.pdf --expires-in 300",
+        "rtl": false
       },
       "attack": [
         {
@@ -1841,7 +1863,8 @@
       "code": {
         "lang": "javascript",
         "label": "Apollo Server",
-        "body": "import depthLimit from \"graphql-depth-limit\";\nimport { createComplexityLimitRule } from \"graphql-validation-complexity\";\n\nconst server = new ApolloServer({\n  typeDefs, resolvers,\n  introspection: false,                       // production only\n  validationRules: [depthLimit(6), createComplexityLimitRule(1000)],\n  context: ({ req }) => ({ user: auth(req) })\n});\n\n// authorize inside the resolver, not in middleware\nQuery: { invoice: (_, { id }, { user }) => db.invoice.findOne({ id, ownerId: user.id }) }"
+        "body": "import depthLimit from \"graphql-depth-limit\";\nimport { createComplexityLimitRule } from \"graphql-validation-complexity\";\n\nconst server = new ApolloServer({\n  typeDefs, resolvers,\n  introspection: false,                       // production only\n  validationRules: [depthLimit(6), createComplexityLimitRule(1000)],\n  context: ({ req }) => ({ user: auth(req) })\n});\n\n// authorize inside the resolver, not in middleware\nQuery: { invoice: (_, { id }, { user }) => db.invoice.findOne({ id, ownerId: user.id }) }",
+        "rtl": false
       },
       "attack": [
         {
@@ -1919,7 +1942,8 @@
       "code": {
         "lang": "python",
         "label": "Python — من pickle لـ JSON موقّع",
-        "body": "# BAD: arbitrary code execution on load\ndata = pickle.loads(request.cookies[\"state\"])\n\n# GOOD: JSON + HMAC signature\nimport hmac, hashlib, json, base64\nraw = base64.urlsafe_b64decode(cookie)\nsig, body = raw[:32], raw[32:]\nif not hmac.compare_digest(sig, hmac.new(SECRET, body, hashlib.sha256).digest()):\n    raise ValueError(\"bad signature\")\nstate = json.loads(body)          # بيانات بس، مفيش كود"
+        "body": "# BAD: arbitrary code execution on load\ndata = pickle.loads(request.cookies[\"state\"])\n\n# GOOD: JSON + HMAC signature\nimport hmac, hashlib, json, base64\nraw = base64.urlsafe_b64decode(cookie)\nsig, body = raw[:32], raw[32:]\nif not hmac.compare_digest(sig, hmac.new(SECRET, body, hashlib.sha256).digest()):\n    raise ValueError(\"bad signature\")\nstate = json.loads(body)          # بيانات بس، مفيش كود",
+        "rtl": false
       },
       "attack": [
         {
