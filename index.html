@@ -1087,7 +1087,8 @@ main{padding-block:26px 70px}
 
         <div class="paper-wrap">
           <div class="paper-tools no-print">
-            <button class="btn btn-sm btn-primary" type="button" id="rep-print">طباعة / حفظ PDF</button>
+            <button class="btn btn-sm btn-primary" type="button" id="rep-client-pdf">تقرير العميل — PDF</button>
+            <button class="btn btn-sm" type="button" id="rep-print">طباعة المعاينة</button>
             <button class="btn btn-sm" type="button" id="rep-copy">نسخ كنص</button>
             <span class="hint" id="rep-saved">محفوظ تلقائيًا على جهازك</span>
           </div>
@@ -5513,6 +5514,9 @@ const HISN_REPORT = (function () {
 
     const pr = document.getElementById("rep-print");
     if (pr) pr.addEventListener("click", () => { render(); setTimeout(() => window.print(), 60); });
+    /* تقرير العميل: صفحة منفصلة بتقرا نفس الثغرات من المتصفح وبتطبع A4 بأرقام صفحات */
+    const cl = document.getElementById("rep-client-pdf");
+    if (cl) cl.addEventListener("click", () => { save(); window.open("report.html", "_blank"); });
     const cp = document.getElementById("rep-copy");
     if (cp) cp.addEventListener("click", () => copyText(asText(), "اتنسخ التقرير كنص"));
   }

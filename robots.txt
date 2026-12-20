@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /report.html
 
 Sitemap: https://mohamedhanyegdm-sudo.github.io/hisn-vuln-tool/sitemap.xml
