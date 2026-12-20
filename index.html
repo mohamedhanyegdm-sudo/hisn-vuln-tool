@@ -13,7 +13,7 @@
 ║  2) الألوان (الخلفية، الأخضر، ألوان الخطورة) → ابحث عن:  لوحة الألوان        ║
 ║  3) عنوان الصفحة في المتصفح               → ابحث عن:  <title>                 ║
 ║  4) نص التبويبات والهيدر والفوتر          → ابحث عن:  الهيدر   و  الفوتر       ║
-║  5) دليل الثغرات (25 ثغرة)                → ابحث عن:  دليل الثغرات: البداية   ║
+║  5) دليل الثغرات (60 ثغرة)                → ابحث عن:  دليل الثغرات: البداية   ║
 ║  6) تقنيات ATT&CK لكل ثغرة                → ابحث عن:  تقنيات ATT&CK            ║
 ║  7) أكواد الامتثال (ISO / PCI / PDPL)     → ابحث عن:  خريطة الامتثال          ║
 ║  8) الشرح المبسط لغير المتخصصين           → ابحث عن:  الشرح المبسط            ║
@@ -79,7 +79,7 @@
     "Arabic plain-language description of a finding, turned into type, score and reasoning",
     "Screenshot analysis: upload an image and learn whether it is a vulnerability",
     "CVSS v3.1 base score calculator with a reason for every metric",
-    "Arabic remediation playbook covering 25 vulnerability types",
+    "Arabic remediation playbook covering 60 vulnerability types",
     "Client-ready assessment report for multiple findings",
     "CVE lookup with EPSS and CISA KEV",
     "Attack chain builder",
@@ -3963,7 +3963,7 @@ const HISN_CLASSIFY = (function () {
       weak: ["مدير", "حساب", "وظائف", "إدارة", "مستخدم عادي"]
     },
     "auth-bypass": {
-      strong: ["بدون كلمة سر", "تخطي تسجيل الدخول", "login bypass", "auth bypass", "توكن مزيف", "jwt", "دخلت من غير"],
+      strong: ["بدون كلمة سر", "تخطي تسجيل الدخول", "login bypass", "auth bypass", "توكن مزيف", "دخلت من غير"],
       weak: ["تسجيل الدخول", "دخول", "مصادقة", "bypass", "تخطي"]
     },
     "ssrf": {
@@ -4043,6 +4043,148 @@ const HISN_CLASSIFY = (function () {
     "deserialization": {
       strong: ["deserialize", "فك التسلسل", "serialize", "pickle", "java object", "yaml.load", "unsafe deserialization"],
       weak: ["تسلسل", "كائن", "object"]
+    },
+
+    /* ——— أنواع الدليل الـ35 المضافة ——— */
+    "bola": {
+      strong: ["bola", "صلاحيه الكائن", "الكائن مش بتاعي", "بيانات مستخدم تاني من ال api", "api بيرجع بيانات حد تاني", "object level"],
+      weak: ["api", "id", "uuid", "بيانات", "طلب"]
+    },
+    "bfla": {
+      strong: ["bfla", "وظيفه اداريه", "function level", "endpoint اداريه", "حذف مستخدم من ال api", "تصعيد صلاحيات من ال api"],
+      weak: ["admin", "صلاحيه", "دور", "api"]
+    },
+    "mass-assignment": {
+      strong: ["mass assignment", "حقل زياده", "role=admin", "isadmin", "حقل مش في الفورم", "بعته في ال body"],
+      weak: ["body", "حقل", "صلاحيه", "تسجيل"]
+    },
+    "resource-consumption": {
+      strong: ["استهلاك موارد", "resource consumption", "rate limit", "طلبات كتير", "حجم كبير", "تعطيل الخدمه", "فاتوره كبيره"],
+      weak: ["بطء", "سيرفر", "طلبات", "حمل"]
+    },
+    "api-data-exposure": {
+      strong: ["بيانات زياده", "excessive data", "الرد فيه حقول زياده", "حقول حساسه في الرد", "network tab"],
+      weak: ["api", "رد", "حقول", "json"]
+    },
+    "business-flow": {
+      strong: ["business flow", "كوبون", "خصم", "حجز", "مخزون", "سكربت بيكرر", "scalping"],
+      weak: ["تكرار", "عمليه", "شراء", "حساب"]
+    },
+    "api-inventory": {
+      strong: ["نسخه قديمه من ال api", "api inventory", "/v1", "staging", "بيئه تجريبيه", "api قديم"],
+      weak: ["api", "نسخه", "مسار", "بيئه"]
+    },
+    "jwt": {
+      strong: ["jwt", "alg none", "توقيع التوكن", "token signature", "تزوير توكن", "hs256", "rs256"],
+      weak: ["توكن", "توقيع", "token", "دخول"]
+    },
+    "session-fixation": {
+      strong: ["session fixation", "تثبيت الجلسه", "معرف الجلسه ما اتغيرش", "phpsessid", "session id نفسه"],
+      weak: ["جلسه", "كوكي", "session", "دخول"]
+    },
+    "oauth": {
+      strong: ["oauth", "redirect_uri", "رد توجيه", "كود التفويض", "authorization code", "state parameter", "سوشيال لوجين"],
+      weak: ["تسجيل دخول", "جوجل", "توكن", "تفويض"]
+    },
+    "mfa-bypass": {
+      strong: ["mfa bypass", "تخطي التحقق الثنائي", "otp", "كود التحقق", "الخطوه التانيه", "2fa", "تجاوز الكود"],
+      weak: ["تحقق", "كود", "دخول", "مصادقه"]
+    },
+    "credential-stuffing": {
+      strong: ["credential stuffing", "حشو بيانات الدخول", "قائمه مسربه", "كلمات سر مسربه", "combo list", "محاولات دخول كتير"],
+      weak: ["كلمه سر", "دخول", "محاولات", "حساب"]
+    },
+    "ssti": {
+      strong: ["ssti", "template injection", "قالب", "jinja", "twig", "{{7*7}}", "${7*7}"],
+      weak: ["كود", "تعبير", "صفحه", "ناتج"]
+    },
+    "race-condition": {
+      strong: ["race condition", "toctou", "طلبات متزامنه", "نفس الطلب مرتين", "اتخصم مرتين", "الكوبون اتستخدم مرتين"],
+      weak: ["تزامن", "تكرار", "رصيد", "طلب"]
+    },
+    "request-smuggling": {
+      strong: ["request smuggling", "content-length", "transfer-encoding", "te.cl", "cl.te", "تهريب طلب"],
+      weak: ["بروكسي", "طلب", "رد", "سيرفر"]
+    },
+    "host-header": {
+      strong: ["host header", "هيدر host", "x-forwarded-host", "رابط اعاده تعيين", "password reset link", "تسميم الرابط"],
+      weak: ["هيدر", "رابط", "ايميل", "دومين"]
+    },
+    "clickjacking": {
+      strong: ["clickjacking", "iframe", "x-frame-options", "frame-ancestors", "اختطاف النقر", "زر شفاف"],
+      weak: ["ضغطه", "صفحه", "موقع تاني", "اطار"]
+    },
+    "postmessage": {
+      strong: ["postmessage", "addEventListener message", "origin check", "iframe بيبعت", "رساله من موقع تاني"],
+      weak: ["رساله", "iframe", "موقع", "متصفح"]
+    },
+    "dom-xss": {
+      strong: ["dom xss", "dom-based", "innerhtml", "location.hash", "document.write", "من غير ما يتبعت للسيرفر"],
+      weak: ["سكربت", "جافاسكريبت", "صفحه", "كود"]
+    },
+    "prototype-pollution": {
+      strong: ["prototype pollution", "__proto__", "constructor prototype", "تلويث ال prototype", "تلويث prototype"],
+      weak: ["كائن", "json", "دمج", "جافاسكريبت"]
+    },
+    "cors": {
+      strong: ["cors", "access-control-allow-origin", "allow-credentials", "اصل الطلب", "origin header"],
+      weak: ["origin", "موقع تاني", "متصفح", "طلب"]
+    },
+    "iam-overprivilege": {
+      strong: ["iam", "administratoraccess", "action: *", "صلاحيات سحابيه", "دور السحابه", "least privilege"],
+      weak: ["سحابه", "صلاحيات", "دور", "aws"]
+    },
+    "cloud-metadata": {
+      strong: ["169.254.169.254", "metadata service", "imds", "metadata.google.internal", "بيانات وصفيه"],
+      weak: ["سحابه", "مفاتيح", "سيرفر", "ssrf"]
+    },
+    "dns-zone-transfer": {
+      strong: ["axfr", "zone transfer", "نقل منطقه", "dig axfr", "allow-transfer"],
+      weak: ["dns", "سجلات", "دومين", "سيرفر"]
+    },
+    "unpatched-services": {
+      strong: ["نسخه قديمه", "unpatched", "outdated", "ثغره معروفه", "cve قديم", "npm audit", "pip-audit"],
+      weak: ["تحديث", "اصدار", "مكتبه", "خدمه"]
+    },
+    "hardcoded-secrets": {
+      strong: ["hardcoded", "مفتاح في الكود", "api_key", "AKIA", "secret في الكود", "مفتاح مكتوب", "git log"],
+      weak: ["مفتاح", "كود", "مستودع", "secret"]
+    },
+    "kerberoasting": {
+      strong: ["kerberoasting", "spn", "gettuserspns", "getuserspns", "تكت الخدمه", "service ticket"],
+      weak: ["دومين", "حساب خدمه", "تكت", "active directory"]
+    },
+    "asrep-roasting": {
+      strong: ["as-rep", "asrep", "preauth", "pre-auth", "getnpusers", "بدون pre authentication"],
+      weak: ["دومين", "حساب", "كيربيروس", "كلمه سر"]
+    },
+    "password-spraying": {
+      strong: ["password spraying", "رش كلمات", "كلمه سر شائعه", "spray", "4625"],
+      weak: ["محاولات", "حسابات", "دخول", "كلمه سر"]
+    },
+    "llmnr-poisoning": {
+      strong: ["llmnr", "nbt-ns", "responder", "تسميم الاسماء", "broadcast name"],
+      weak: ["شبكه", "هاش", "ntlm", "اسم"]
+    },
+    "smb-signing": {
+      strong: ["smb signing", "smb relay", "ntlm relay", "signing not required", "توقيع smb"],
+      weak: ["smb", "شبكه", "مشاركه", "هاش"]
+    },
+    "unconstrained-delegation": {
+      strong: ["unconstrained delegation", "trustedfordelegation", "تفويض غير مقيد", "tgt", "delegation"],
+      weak: ["دومين", "تفويض", "سيرفر", "تكت"]
+    },
+    "prompt-injection": {
+      strong: ["prompt injection", "حقن الاوامر", "تجاهل التعليمات", "llm", "الموديل", "مساعد ذكي", "chatbot"],
+      weak: ["ذكاء اصطناعي", "محتوى", "مستند", "اوامر"]
+    },
+    "llm-key-exposure": {
+      strong: ["gemini", "openai", "api key في المتصفح", "مفتاح الموديل", "aiza", "sk-"],
+      weak: ["مفتاح", "متصفح", "موديل", "فاتوره"]
+    },
+    "llm-tool-access": {
+      strong: ["tool access", "excessive agency", "ادوات الموديل", "الموديل بينفذ", "function calling"],
+      weak: ["ادوات", "موديل", "صلاحيات", "تنفيذ"]
     }
   };
 
@@ -4611,7 +4753,7 @@ const HISN_VISION = (function () {
           '<h2 class="cl-title">' + esc(titleAr || "ثغرة") + "</h2>" +
           '<span class="cl-conf cl-warn">' + esc(confLabel(res.confidence)) + "</span></div>" +
         seeBlock + (why ? '<p class="cl-what">' + esc(why) + "</p>" : "") + evBlock + fixBlock +
-        '<div class="status status-warn" style="margin-top:4px"><div class="st-body"><b>النوع ده مش في دليل الـ25</b>الأداة عندها 25 نوع شائع. اختار أقرب نوع من الدليل لو عايز المتجه والتقرير، أو اكتبه بنفسك في الحاسبة.</div></div>' +
+        '<div class="status status-warn" style="margin-top:4px"><div class="st-body"><b>النوع ده مش في الدليل</b>الأداة عندها ' + PLAYBOOK.length + ' نوع شائع. اختار أقرب نوع من الدليل لو عايز المتجه والتقرير، أو اكتبه بنفسك في الحاسبة.</div></div>' +
         '<div class="row" style="margin-top:10px"><button class="btn btn-sm" type="button" id="shot-open-guide">افتح دليل الثغرات</button>' +
         '<button class="btn btn-sm btn-ghost" type="button" id="shot-open-calc2">افتح الحاسبة</button></div>' + note;
     } else if (v === "not_vuln") {

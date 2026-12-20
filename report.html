@@ -607,6 +607,290 @@ Object.assign(EN_TEXT, {
   }
 });
 
+/* النصوص الإنجليزية للأنواع الـ35 المضافة */
+Object.assign(EN_TEXT, {
+  "bola": {
+    w: "An identifier in the request (invoice, account, file) is accepted without checking that the object belongs to the authenticated caller.",
+    i: "Any authenticated user can read or modify other users' records by changing one identifier, which scales into a full customer-data breach.",
+    f: ["Check object ownership on the server before returning or changing the record.",
+        "Scope every query by the user id from the session or token, never by a client-supplied id alone.",
+        "Use random identifiers (UUID) instead of sequential numbers as an extra layer, not as a replacement for the check.",
+        "Add automated tests that request another user's object and expect 403."]
+  },
+  "bfla": {
+    w: "Administrative API functions (delete a user, change a role, edit a price) are reachable by any signed-in account because authorisation is enforced in the UI, not on the server.",
+    i: "An ordinary user performs administrative actions: self-promotion to admin, deleting accounts, or changing financial records.",
+    f: ["Require an explicit permission on every route on the server, not just an authenticated session.",
+        "Deny by default; a new route stays closed until its allowed roles are declared.",
+        "Enforce the check in one central middleware rather than repeating it in each controller.",
+        "Test every route against every role in automated tests."]
+  },
+  "mass-assignment": {
+    w: "The endpoint binds the whole request body onto the model, so any extra field the client sends (role, isAdmin, balance) is written.",
+    i: "A user changes fields they were never meant to control: privileges, prices, balances, order state.",
+    f: ["Accept an explicit allow-list of writable fields per endpoint (DTO or serializer).",
+        "Never bind the request body straight onto the model.",
+        "Give privilege and money fields no user-writable path at all.",
+        "Add a test that posts extra fields and asserts they are rejected or ignored."]
+  },
+  "resource-consumption": {
+    w: "The API sets no limits on request rate, payload size or response size, so a single expensive request or a burst of cheap ones can exhaust the service.",
+    i: "Denial of service for real customers and a runaway cloud bill; a single heavy query or upload can take the service down.",
+    f: ["Set explicit limits per endpoint: rate, request size, page size, maximum upload.",
+        "Rate-limit per account, per IP and per API key, and return 429 with Retry-After.",
+        "Cap query cost and timeouts, and require pagination.",
+        "Monitor consumption and alert when it leaves the normal band."]
+  },
+  "api-data-exposure": {
+    w: "The endpoint returns the full object while the interface displays only part of it, leaving sensitive fields in the response for anyone who looks.",
+    i: "Disclosure of personal data, tokens and internal notes to any user who opens developer tools, even though the screen never shows them.",
+    f: ["Define an explicit response shape containing only what the interface needs.",
+        "Use serializers that exclude sensitive fields by default.",
+        "Audit existing responses and remove extra fields, especially tokens and internal notes.",
+        "Classify what reaches logs and APM as well as the response body."]
+  },
+  "business-flow": {
+    w: "Valuable business flows (checkout, coupons, booking, transfers, sign-up) have no guard against automation, so one script can repeat them thousands of times like a human.",
+    i: "Discount abuse, stock bought out by one buyer, fake accounts and polluted customer data. The loss is commercial, not technical.",
+    f: ["Define the normal rate per sensitive flow and reject anything above it: one coupon per account, one booking per device.",
+        "Add a human check or an extra confirmation when the flow repeats quickly.",
+        "Watch the patterns: same device, same IP, new accounts behaving identically.",
+        "Make repetition expensive: verified email or phone, plus a cool-down."]
+  },
+  "api-inventory": {
+    w: "Old versions and test environments of the API (v1, staging, /api/internal) stay reachable on the internet with nobody owning them, so none of the current checks apply.",
+    i: "Forgotten versions keep vulnerabilities that were fixed in the current one while reaching the same database; attackers look for the oldest interface, not the maintained one.",
+    f: ["Inventory every API, version and environment, with a named owner for each.",
+        "Take old versions and test environments off the internet, or put them behind VPN or mTLS.",
+        "Route every supported version through the same gateway, scanning and monitoring.",
+        "Review the inventory quarterly and delete anything without an owner."]
+  },
+  "jwt": {
+    w: "The application accepts JWTs without verifying the signature properly, allows alg=none, or signs with a weak secret, so a token can be forged for any account.",
+    i: "Impersonation of any user, administrators included, with no password and no interaction. One forged token is enough for full access.",
+    f: ["Pin the accepted algorithm in the verification library and reject every other one, including none.",
+        "Verify iss, aud, exp and nbf, and never take the verification key from the token itself (jku/x5u).",
+        "Sign with a strong key (at least 256-bit) held in environment variables or a KMS, and rotate it.",
+        "Keep tokens short-lived, use refresh tokens, and keep a revocation list for sensitive operations."]
+  },
+  "session-fixation": {
+    w: "The application keeps the same session identifier before and after sign-in, so an attacker who chooses the identifier can take over the session once the victim signs in.",
+    i: "Full takeover of the victim's session with no password: their data and every action they are allowed to take.",
+    f: ["Issue a completely new session identifier after sign-in and after any privilege change.",
+        "Reject session identifiers supplied in the URL; accept them only from a cookie.",
+        "Invalidate the old session server-side instead of reusing its identifier.",
+        "Set an idle timeout and sign out all devices on a password change."]
+  },
+  "oauth": {
+    w: "The OAuth configuration accepts a redirect_uri that does not belong to the app or skips the state check, so an attacker captures the victim's authorisation code or token.",
+    i: "Full account takeover through a single link the victim opens, with no password and no warning.",
+    f: ["Register every allowed redirect_uri in full (scheme, host, path) and compare exactly, not by prefix.",
+        "Use a random state per request and verify it; use PKCE for public clients.",
+        "Accept an authorisation code only once and keep its lifetime short.",
+        "Verify iss and aud on the ID token and never trust an unverified token."]
+  },
+  "mfa-bypass": {
+    w: "The second factor is enforced in the interface only, or the code is checked in one place while the session is issued in another, so one request skips the step.",
+    i: "Accounts protected by MFA are still taken over with the password alone, up to administrator accounts.",
+    f: ["Do not issue a full session until every verification step completes; use a restricted pending session.",
+        "Verify the second factor on the server on each protected request, not once at sign-in.",
+        "Make each code single-use, short-lived, and bound to the account and device.",
+        "Count attempts, lock after a few, and log every change to MFA settings."]
+  },
+  "credential-stuffing": {
+    w: "The application allows unlimited sign-in attempts and reveals whether an email exists, so leaked credential lists work against it at scale.",
+    i: "Real accounts opened with passwords leaked elsewhere, with no exploitation of the application itself; a small hit rate across millions of attempts is still many accounts.",
+    f: ["Throttle attempts per account, per IP and per device, with increasing delay.",
+        "Check passwords against breach lists (k-anonymity range API) and force a reset on a hit.",
+        "Use one generic error message and a uniform response time regardless of whether the account exists.",
+        "Require a second factor and alert on sign-in from a new device."]
+  },
+  "ssti": {
+    w: "User input is compiled as part of a template that the server evaluates, so the template engine executes the expression the attacker supplies.",
+    i: "Code execution on the server: reading files, reaching the database, and taking control of the service.",
+    f: ["Never build a template from user input; pass the input only as template data.",
+        "Use a template engine with a sandbox and enable its safe mode.",
+        "Run the application with a low-privilege account and keep environment secrets out of its reach.",
+        "Add SAST rules for template construction from input, and test every field that is rendered."]
+  },
+  "race-condition": {
+    w: "The application checks a condition and then acts on it, with a gap between the two, so concurrent identical requests pass the check more than once.",
+    i: "A coupon or balance used twice, a double withdrawal, or the same seat booked twice: direct financial loss with no exploitation needed.",
+    f: ["Lock the row inside a transaction (SELECT ... FOR UPDATE) before changing it.",
+        "Make the operation idempotent with a unique key (order, coupon, account) so repeats are rejected.",
+        "Add a unique constraint in the database as the last line of defence, not only a code check.",
+        "Test money paths with concurrent requests in automated tests."]
+  },
+  "request-smuggling": {
+    w: "The front end and back end disagree on where a request ends (Content-Length versus Transfer-Encoding), so one request carries a second one that is served to a different user.",
+    i: "Authentication bypass, cache poisoning and hijacking of other users' responses, with no account needed.",
+    f: ["Make the front end and back end parse Content-Length and Transfer-Encoding identically, and reject requests carrying both.",
+        "Use a modern server that speaks HTTP/2 to the back end, or disable connection reuse between the two tiers.",
+        "Reject unusual Transfer-Encoding values and multiple Content-Length headers.",
+        "Alert on request-count mismatches between tiers and add WAF rules for smuggling patterns."]
+  },
+  "host-header": {
+    w: "The application builds links (such as a password reset URL) from the Host header supplied with the request, so an attacker points the link at their own domain.",
+    i: "Password reset tokens stolen, caches poisoned, and users redirected to a look-alike site, all through a link that appears to come from the real one.",
+    f: ["Allow only a fixed list of hostnames and reject anything else with 400.",
+        "Build links from a configured BASE_URL, never from the request header.",
+        "Trust X-Forwarded-Host only from your own proxy, and name that proxy explicitly.",
+        "Test every path that sends a link by email or SMS."]
+  },
+  "clickjacking": {
+    w: "The page can be framed by another site, and the attacker overlays a transparent layer so the victim clicks a control on your site while believing they are clicking something else.",
+    i: "The victim performs actions in their own account without knowing: a transfer, a settings change, or a permission grant.",
+    f: ["Send Content-Security-Policy: frame-ancestors 'self' on every page.",
+        "Add X-Frame-Options: DENY or SAMEORIGIN for older browsers.",
+        "Require an explicit confirmation or password for sensitive actions instead of a single click.",
+        "Test the headers on every page that carries an action, not only the home page."]
+  },
+  "postmessage": {
+    w: "The page sends or accepts messages between windows and frames without checking the origin, so any other site can drive it or read what it sends.",
+    i: "Session tokens and page data leaked, actions performed in the page's context, or page content rewritten by the attacker's site.",
+    f: ["In the listener, compare event.origin against an exact allowed value; never use includes or startsWith.",
+        "When sending, name a known targetOrigin and never use '*'.",
+        "Validate the message shape before acting, and never evaluate HTML or code that arrives in a message.",
+        "Log rejected messages and review every message listener in the code."]
+  },
+  "dom-xss": {
+    w: "Browser-side code reads a value from an unsafe source (hash, query string, message) and writes it into the page as HTML, so the server never sees it.",
+    i: "JavaScript runs in the victim's session: tokens stolen, actions performed as the user, fake sign-in pages shown, and no server-side filter ever sees the payload.",
+    f: ["Write user-supplied text with textContent or innerText instead of innerHTML.",
+        "If HTML is genuinely needed, sanitise it with an allow-list library such as DOMPurify.",
+        "Never pass URL or message values into eval or new Function.",
+        "Deploy a CSP that blocks inline script, and review every sink with SAST."]
+  },
+  "prototype-pollution": {
+    w: "The application merges a user-supplied object into another without blocking __proto__ or constructor, so the behaviour of every object in the process changes.",
+    i: "Application logic changes: an authorisation check passes, default values flip, and in many cases it leads to code execution.",
+    f: ["Use Object.create(null) or Map for user-supplied data.",
+        "Reject __proto__, constructor and prototype keys in any merge or copy.",
+        "Use a maintained safe merge library, or copy only the allow-listed fields.",
+        "Freeze the critical prototypes as an extra layer, and review dependencies."]
+  },
+  "cors": {
+    w: "The server answers any Origin with read access, or allows credentials with an arbitrary origin, so any other site can read the user's data while they are signed in.",
+    i: "A site the victim opens reads their account data, messages and every API response from the real service.",
+    f: ["Accept origins from a fixed allow-list and compare them exactly, not by substring.",
+        "Never combine Access-Control-Allow-Origin: * with Allow-Credentials: true.",
+        "Apply CORS only to the routes that need it instead of globally.",
+        "Reject the null origin and review CORS at the CDN and gateway as well."]
+  },
+  "iam-overprivilege": {
+    w: "The cloud role or user carries far more permission than its job needs (Action: * or AdministratorAccess), so one leaked key means control of the whole account.",
+    i: "A single leaked key reads all storage, changes configuration and deletes resources, with no vulnerability in the application code.",
+    f: ["Start from least privilege: one role per service, no AdministratorAccess for applications.",
+        "Use short-lived roles (OIDC or instance roles) instead of static keys.",
+        "Add permission boundaries and SCPs that cap the maximum reachable permission.",
+        "Review permissions regularly with Access Analyzer and remove anything unused for 90 days."]
+  },
+  "cloud-metadata": {
+    w: "The instance can reach the cloud metadata service (169.254.169.254) without restriction, so any SSRF in the application retrieves the role's temporary credentials.",
+    i: "Cloud credentials leak through an SSRF in the app, and whoever holds them gets the role's full permissions over the account's resources.",
+    f: ["Require IMDSv2 with a mandatory token on every instance.",
+        "Set the hop limit to 1 and block the metadata address from application containers.",
+        "Run workloads under narrow roles, not account-wide permissions.",
+        "Monitor and block metadata requests at the egress layer."]
+  },
+  "dns-zone-transfer": {
+    w: "The DNS server answers a full zone transfer (AXFR) request from anyone, returning every name and address in the zone.",
+    i: "A complete map of the network: subdomains, internal servers, test environments and hostnames that hint at what runs where.",
+    f: ["Restrict transfers to your own secondary name servers with allow-transfer.",
+        "Disable transfers from the internet entirely when they are not needed.",
+        "Keep internal names out of the public zone and use split-horizon DNS.",
+        "Alert on AXFR attempts from outside your own infrastructure."]
+  },
+  "unpatched-services": {
+    w: "A service or library runs an outdated version with a published vulnerability, and no update process exists to catch it.",
+    i: "Exploitation is public and needs no skill; an outdated known component is the most common route into real environments.",
+    f: ["Inventory every service and dependency with its version, containers included.",
+        "Patch on a schedule and gate deployment on a known-vulnerability scan.",
+        "Track CISA KEV and high CVSS, and fix what is in the catalogue first.",
+        "Remove services nobody uses to shrink the attack surface."]
+  },
+  "hardcoded-secrets": {
+    w: "API keys, passwords and tokens sit in the source code, in a file in the repository, or in the JavaScript shipped to the browser.",
+    i: "Anyone who reaches the repository or the file uses the key with your permissions: reading data, sending messages as you, or spending from your account.",
+    f: ["Move every secret into environment variables or a secrets manager.",
+        "Rotate every exposed key and assume it has already been used.",
+        "Add a secret scan (gitleaks or trufflehog) to CI so it cannot be committed again.",
+        "Use scoped, short-lived, revocable keys."]
+  },
+  "kerberoasting": {
+    w: "Any domain user can request a service ticket for any service account, and the ticket is encrypted with that account's password, so it can be cracked offline.",
+    i: "The service account password falls offline, and service accounts usually hold broad rights on the servers they run on.",
+    f: ["Set service account passwords to 25+ random characters and rotate them, or use gMSA.",
+        "Remove SPNs from accounts that do not need them and run services under managed service accounts.",
+        "Alert on bursts of RC4 (0x17) ticket requests for SPNs from one account.",
+        "Reduce service account rights; they should not be administrators on servers."]
+  },
+  "asrep-roasting": {
+    w: "Accounts with Kerberos pre-authentication disabled answer any authentication request with a reply encrypted under their password, which can be cracked offline.",
+    i: "The account password falls with no sign-in attempt at all, leaving nothing in the failed-logon logs.",
+    f: ["Clear \"Do not require Kerberos preauthentication\" on every account.",
+        "Set long random passwords for any account that still carries the flag.",
+        "Monitor 4768 events that return without pre-auth (PreAuthType 0).",
+        "Review stale and disabled accounts and remove the ones nobody uses."]
+  },
+  "password-spraying": {
+    w: "The attacker tries one common password against many accounts instead of many passwords against one, so no account locks and nothing stands out.",
+    i: "Real accounts open with one common password and no technical exploitation, a common first step in ransomware intrusions.",
+    f: ["Block common and breached passwords in the password policy.",
+        "Alert on many failed sign-ins across different accounts from one source.",
+        "Require a second factor on every account, especially privileged ones.",
+        "Rate-limit per account and per source, using progressive lockout instead of a permanent lock an attacker can weaponise."]
+  },
+  "llmnr-poisoning": {
+    w: "When a host cannot resolve a name through DNS it broadcasts the question, and any machine on the network can answer and collect the user's hash.",
+    i: "NTLMv2 hashes captured with no interaction, then cracked offline or relayed, which leads to rights on other servers.",
+    f: ["Disable LLMNR and NBT-NS through Group Policy on every host.",
+        "Make sure internal DNS resolves every name in use, so no broadcast is needed.",
+        "Require SMB signing on servers and reduce NTLM where possible.",
+        "Monitor UDP 5355/137 traffic and unexpected ARP replies."]
+  },
+  "smb-signing": {
+    w: "SMB servers do not require signing, so anyone on the path can take an authentication session and replay it to another server as the user.",
+    i: "Control of servers with an ordinary user account and no password: command execution, file access, sometimes domain rights.",
+    f: ["Require SMB signing on every server and workstation (RequireSecuritySignature = 1).",
+        "Disable NTLM where possible and rely on Kerberos.",
+        "Enable SMB encryption for sensitive shares.",
+        "Alert on relay patterns: the same hash against several hosts in a short window."]
+  },
+  "unconstrained-delegation": {
+    w: "An account or server with unconstrained delegation receives a TGT for every user who connects to it, so compromising it hands over everyone's tickets.",
+    i: "Access to any service in the domain as any user who touched that server, administrators included: escalation to domain rights.",
+    f: ["Remove unconstrained delegation everywhere and move to constrained or resource-based constrained delegation.",
+        "Put delegated accounts in Protected Users and forbid their sign-in on untrusted servers.",
+        "Mark administrator accounts \"Account is sensitive and cannot be delegated\".",
+        "Monitor 4624 and 4769 on delegated servers and any unexpected TGT."]
+  },
+  "prompt-injection": {
+    w: "The application places text from a user, a document or a page inside the model's instructions, so that content turns into commands executed with the application's authority.",
+    i: "The model leaks context data, calls a tool with the app's permissions, or returns a misleading answer a person then acts on, with no vulnerability in the code.",
+    f: ["Keep system instructions separate from any content the user or a document supplies, and label that content as data.",
+        "Give the model no more authority than the requesting user has, and require human confirmation before any tool that changes state.",
+        "Sanitise inbound text: strip hidden HTML and comments, and cap input length.",
+        "Log instructions and outputs, and test with known injection payloads before each release."]
+  },
+  "llm-key-exposure": {
+    w: "The model API key sits in the browser bundle or the mobile app, so any visitor can take it and spend it on the owner's account.",
+    i: "A bill on the owner's account, access to anything the key's project can reach, and an outage once the quota is burned.",
+    f: ["Never ship a static key in client code; call the model from your own server.",
+        "If a client key is unavoidable, restrict it by app, domain or IP and give it a small quota.",
+        "Watch usage and quota, and alert on abnormal growth.",
+        "Rotate any exposed key and block it from builds with a CI secret scan."]
+  },
+  "llm-tool-access": {
+    w: "The model holds tools that act: read files, send email, run code, touch the database, all under one broad credential and no human confirmation.",
+    i: "One injection or one bad call makes the model take real actions: delete data, send messages, read secrets.",
+    f: ["Give each tool its own narrow scope and credential, not the service's master key.",
+        "Require explicit human confirmation for any tool that changes state (send, delete, pay).",
+        "Allow-list the operations and cap their rate and size.",
+        "Log every tool call with who requested it and what happened, and review the log."]
+  }
+});
+
 /* ============================================================================
    5) الحالة والتخزين — نفس مفاتيح الأداة
    ============================================================================ */

@@ -17,7 +17,7 @@
 | القسم | اللي بتاخده |
 | --- | --- |
 | **حاسبة CVSS** | درجة من 10 ومتجه `CVSS:3.1/...` جاهز للنسخ، مع شرح كل مقياس |
-| **دليل الثغرات** | 25 نوع ثغرة: يعني إيه، إزاي تكتشفها، إزاي تصلحها بالترتيب، مثال كود، ATT&CK، وامتثال |
+| **دليل الثغرات** | 60 نوع ثغرة: يعني إيه، إزاي تكتشفها، إزاي تصلحها بالترتيب، مثال كود، ATT&CK، وامتثال |
 | **بحث CVE** | رقم CVE واحد → درجة من NVD + احتمال EPSS + هل هو في CISA KEV + الحكم النهائي |
 | **وصف بكلامك** | تكتب اللي شوفته بالعربي، والأداة تقترح نوع الثغرة والمتجه مع سبب لكل مقياس |
 | **تحليل صورة** | ترفع سكرين شوت للثغرة، والأداة تقراها وتقول نوعها والدليل اللي شافته وأول خطوة إصلاح |
@@ -51,7 +51,7 @@
 <table>
 <tr>
 <td width="50%" align="center" valign="top"><a href="docs/screenshots/01-cvss-calculator.png"><img src="docs/screenshots/01-cvss-calculator.png" width="370" alt="حاسبة CVSS"></a><br><sub><b>حاسبة CVSS</b> — الدرجة والمتجه لكل مقياس بشرحه</sub></td>
-<td width="50%" align="center" valign="top"><a href="docs/screenshots/02-vulnerability-playbook.png"><img src="docs/screenshots/02-vulnerability-playbook.png" width="370" alt="دليل الثغرات"></a><br><sub><b>دليل الثغرات</b> — 25 نوع بشرح وإصلاح وكود وATT&CK</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/screenshots/02-vulnerability-playbook.png"><img src="docs/screenshots/02-vulnerability-playbook.png" width="370" alt="دليل الثغرات"></a><br><sub><b>دليل الثغرات</b> — 60 نوع بشرح وإصلاح وكود وATT&CK</sub></td>
 </tr>
 <tr>
 <td width="50%" align="center" valign="top"><a href="docs/screenshots/03-cve-lookup.png"><img src="docs/screenshots/03-cve-lookup.png" width="370" alt="بحث CVE"></a><br><sub><b>بحث CVE</b> — NVD + EPSS + KEV والحكم النهائي</sub></td>
@@ -81,7 +81,7 @@
 <td width="50%" align="center" valign="top"><a href="docs/diagrams/02-cvss-engine.svg"><img src="docs/diagrams/02-cvss-engine.png" width="440" alt="محرك CVSS"></a><br><sub><b>٢ · محرك CVSS</b> — الـ8 مقاييس بأوزانها، معادلة FIRST خطوة بخطوة، الدرجة والمتجه، وسلم الأولويات<br><a href="docs/diagrams/02-cvss-engine.svg">SVG</a> · <a href="docs/diagrams/02-cvss-engine.drawio">drawio</a></sub></td>
 </tr>
 <tr>
-<td width="50%" align="center" valign="top"><a href="docs/diagrams/03-content-and-report.svg"><img src="docs/diagrams/03-content-and-report.png" width="440" alt="المحتوى والتقرير"></a><br><sub><b>٣ · المحتوى والتقرير</b> — حقول الـ25 نوع، مين بيستخدم الدليل، أقسام التقرير، ودورة تعديل المحتوى من اللوحة<br><a href="docs/diagrams/03-content-and-report.svg">SVG</a> · <a href="docs/diagrams/03-content-and-report.drawio">drawio</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/diagrams/03-content-and-report.svg"><img src="docs/diagrams/03-content-and-report.png" width="440" alt="المحتوى والتقرير"></a><br><sub><b>٣ · المحتوى والتقرير</b> — حقول الـ60 نوع، مين بيستخدم الدليل، أقسام التقرير، ودورة تعديل المحتوى من اللوحة<br><a href="docs/diagrams/03-content-and-report.svg">SVG</a> · <a href="docs/diagrams/03-content-and-report.drawio">drawio</a></sub></td>
 <td width="50%" align="center" valign="top"><a href="docs/diagrams/04-screenshot-analysis.svg"><img src="docs/diagrams/04-screenshot-analysis.png" width="440" alt="تحليل الصورة"></a><br><sub><b>٤ · تحليل الصورة</b> — الرفع والتصغير، المفتاح، اختيار الموديل، الطلب والرد، وكل مسارات الفشل<br><a href="docs/diagrams/04-screenshot-analysis.svg">SVG</a> · <a href="docs/diagrams/04-screenshot-analysis.drawio">drawio</a></sub></td>
 </tr>
 <tr>
@@ -131,7 +131,7 @@ python3 -m http.server 8000
 ملاحظة: تحليل الصورة محتاج الصفحة تفتح من `http` أو من الموقع الأونلاين — المتصفح بيمنع
 الطلبات دي من ملف مفتوح مباشرة (`file://`). باقي الأداة شغال عادي في الحالتين.
 
-التعديل على المحتوى (الاسم، النصوص، الـ25 ثغرة) بيتم من `admin.html` — التفاصيل في
+التعديل على المحتوى (الاسم، النصوص، الـ60 ثغرة) بيتم من `admin.html` — التفاصيل في
 [SETUP-ADMIN.md](SETUP-ADMIN.md).
 
 ---
@@ -145,7 +145,7 @@ MIT — شوف [LICENSE](LICENSE).
 ## English summary
 
 **HISN** (حِصن) is a single-file Arabic web tool for vulnerability assessment. It scores a
-vulnerability on the **CVSS v3.1** base metrics, explains 25 vulnerability classes with detection
+vulnerability on the **CVSS v3.1** base metrics, explains 60 vulnerability classes with detection
 and remediation steps, looks up a CVE on NVD and enriches it with **EPSS** and **CISA KEV** into one
 prioritised verdict, classifies a vulnerability from a plain-language description, reads a screenshot
 of a finding with Gemini vision, and assembles multiple findings into a printable report with an
@@ -159,7 +159,7 @@ The screenshot reader uses a **bring-your-own free Gemini key**: the visitor pas
 in their browser's `localStorage`, and it is sent to Google only when they run an analysis. No key is
 ever committed to this repository or embedded in the page.
 
-Content (app name, UI strings, all 25 playbook entries) lives in `content.json` and is edited through
+Content (app name, UI strings, all 60 playbook entries) lives in `content.json` and is edited through
 `admin.html`, which commits it to the repo with a fine-grained GitHub token that never leaves the
 browser. How it works, module by module: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) ·
 five diagrams covering the whole system: [docs/diagrams](docs/diagrams) (SVG + editable draw.io).
