@@ -1,4 +1,6 @@
-# حِصن (HISN) — Arabic vulnerability assessment & reporting tool
+# HISN — Arabic vulnerability assessment & reporting tool
+
+**حِصن** — أداة تقييم الثغرات وشرح الإصلاح
 
 **HISN** is a single-file, offline-first web app for penetration testers and security teams who work in Arabic: score findings with **CVSS v3.1**, look up any of the **60 vulnerability types** with detection steps and fixes, enrich CVEs with **NVD, EPSS and CISA KEV**, import **Nmap / ZAP / Nessus** results, and generate a client-ready report. No server, no account, no build step.
 
