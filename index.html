@@ -771,6 +771,80 @@ main{padding-block:26px 70px}
 .fcard[data-sev="triage"]{border-inline-start:3px solid var(--violet)}
 
 </style>
+<style>
+/* ============================================================================
+   فحص الكود — تنسيقات التبويب الثامن
+   ============================================================================ */
+.cr-honest{border:1px solid rgba(227,179,65,.4);background:rgba(227,179,65,.07);border-radius:12px;padding:12px 14px;font-size:.86rem;color:#f4e2b4;line-height:1.75}
+.cr-honest b{color:#fff}
+.cr-own{display:flex;gap:10px;align-items:flex-start;margin-top:14px;border:1px solid var(--line-2);background:var(--panel-2);border-radius:12px;padding:11px 13px;cursor:pointer;font-size:.87rem;line-height:1.7}
+.cr-own input{width:18px;height:18px;flex:0 0 18px;margin-top:3px;accent-color:var(--brand);cursor:pointer}
+.cr-own b{color:#fff}
+.cr-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.cr-sum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0 8px}
+.cr-sum>div{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:2px;min-width:0}
+.cr-sum b{font-size:1.35rem;font-family:var(--mono);line-height:1.15}
+.cr-sum span{font-size:.72rem;color:var(--muted)}
+.cr-sum .c-crit b{color:var(--crit)}.cr-sum .c-high b{color:var(--high)}
+.cr-sum .c-med b{color:var(--med)}.cr-sum .c-low b{color:var(--low)}.cr-sum .c-info b{color:var(--muted)}
+.cr-chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.cr-chip{cursor:pointer;border:1px solid var(--line-2);background:var(--panel-2);color:var(--muted);border-radius:999px;padding:5px 11px;font-size:.78rem;font-family:inherit}
+.cr-chip:hover{border-color:var(--line-3);color:var(--text)}
+.cr-chip[aria-pressed="true"]{background:rgba(46,230,168,.12);border-color:rgba(46,230,168,.45);color:var(--brand)}
+.cr-list{display:grid;gap:9px;margin-top:10px}
+.cr-item{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cr-item[open]{border-color:var(--line-3)}
+.cr-item[hidden]{display:none}
+.cr-item summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px}
+.cr-item summary::-webkit-details-marker{display:none}
+.cr-item summary:hover{background:rgba(255,255,255,.02)}
+.cr-t{min-width:0}
+.cr-ttl{font-weight:700;font-size:.95rem;overflow-wrap:anywhere}
+.cr-where{font-family:var(--mono);font-size:.73rem;color:#8fd8ff;direction:ltr;text-align:right;overflow-wrap:anywhere;line-height:1.6}
+.cr-body{padding:4px 16px 16px;border-top:1px solid var(--line);display:grid;gap:13px;margin-top:2px}
+.cr-sec h4{font-size:.79rem;color:var(--brand);font-weight:700;margin-bottom:5px;letter-spacing:.02em}
+.cr-sec p{font-size:.88rem;color:#cfdbe6;line-height:1.8}
+.cr-why{border:1px solid rgba(248,81,73,.32);background:rgba(248,81,73,.07);border-radius:10px;padding:10px 12px;font-size:.86rem;color:#ffd4d1;line-height:1.75}
+.cr-why b{color:#fff}
+.cr-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cr-code{border:1px solid var(--line-2);border-radius:10px;overflow:hidden;background:#080e14;min-width:0}
+.cr-code.bad{border-color:rgba(248,81,73,.4)}
+.cr-code.good{border-color:rgba(63,185,80,.4)}
+.cr-code-head{display:flex;align-items:center;gap:7px;padding:6px 10px;background:#0c141c;border-bottom:1px solid var(--line);font-size:.72rem;color:var(--muted)}
+.cr-code.bad .cr-code-head{color:#ff9a92}
+.cr-code.good .cr-code-head{color:#9ae6a4}
+.cr-code-head .mono{font-size:.7rem;opacity:.8}
+.cr-code-head button{margin-inline-start:auto;appearance:none;background:none;border:1px solid var(--line-2);color:var(--muted);border-radius:7px;padding:1px 8px;font-size:.7rem;cursor:pointer;font-family:inherit}
+.cr-code-head button:hover{border-color:var(--brand);color:var(--brand)}
+.cr-code pre{margin:0;padding:10px 12px;overflow-x:auto;direction:ltr;text-align:left;font-family:var(--mono);font-size:.76rem;line-height:1.62;color:#cfe3dc;white-space:pre;max-height:340px}
+.cr-fw{background:rgba(74,168,255,.06);border:1px solid rgba(74,168,255,.25);border-radius:10px;padding:10px 12px;font-size:.86rem;color:#cfe4fb;line-height:1.8}
+.cr-fw b{color:#fff}
+.cr-fw code,.cr-sec code{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;display:inline-block;background:#0a121a;border:1px solid var(--line-2);border-radius:6px;padding:1px 6px;margin:1px 2px;font-size:.86em;color:#bfe9d8;max-width:100%;overflow-wrap:anywhere;text-align:left;line-height:1.5}
+.cr-item-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cr-deps{margin-top:16px}
+.cr-dep-table{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:8px}
+.cr-dep-table th{text-align:start;font-weight:700;color:#c7d5e2;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.cr-dep-table td{padding:7px 8px;border-bottom:1px solid var(--line);color:#cfdbe6;vertical-align:top;overflow-wrap:anywhere}
+.cr-dep-table td.ltr{font-family:var(--mono);font-size:.76rem;direction:ltr;text-align:left}
+.cr-dep-table a{color:#8fd8ff}
+.cr-miss{display:grid;gap:7px;margin-top:8px}
+.cr-miss li{font-size:.86rem;color:#cfdbe6;line-height:1.75;list-style:none;padding-inline-start:20px;position:relative}
+.cr-miss li::before{content:"—";position:absolute;inset-inline-start:0;color:var(--muted-2)}
+.cr-foot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.p-code{font-family:var(--mono);font-size:10.5px;line-height:1.55;background:#f7f9fb;border:1px solid #dbe2e8;border-radius:6px;padding:7px 9px;direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;margin:2px 0 8px;color:#1d2833}
+.p-code.bad{border-inline-start:3px solid #d64545}
+.p-code.good{border-inline-start:3px solid #0f9d76}
+@media (max-width:760px){
+  .cr-pair{grid-template-columns:1fr}
+  .cr-sum{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cr-sum>div:first-child{grid-column:1/-1}
+  .cr-item summary{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"sev sev" "ttl ttl";gap:6px}
+  .cr-item summary .sev{grid-area:sev;justify-self:start}
+  .cr-t{grid-area:ttl}
+  .cr-code pre{font-size:.72rem;max-height:260px}
+}
+
+</style>
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -823,6 +897,10 @@ main{padding-block:26px 70px}
     <button class="tab" role="tab" id="tab-import" aria-controls="view-import" aria-selected="false" tabindex="-1">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a2 2 0 012-2h3l2 2h7a2 2 0 012 2v3"/><path d="M12 20V10m0 0l-3.5 3.5M12 10l3.5 3.5"/><path d="M20 14v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5"/></svg>
       <span>استيراد فحص</span>
+    </button>
+    <button class="tab" role="tab" id="tab-code" aria-controls="view-code" aria-selected="false" tabindex="-1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 8L5.5 12l4 4"/><path d="M14.5 8l4 4-4 4"/></svg>
+      <span>فحص الكود</span>
     </button>
     <button class="tab" role="tab" id="tab-findings" aria-controls="view-findings" aria-selected="false" tabindex="-1">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
@@ -1143,6 +1221,94 @@ main{padding-block:26px 70px}
       </div>
 
       <div id="imp-out" aria-live="polite"></div>
+    </section>
+
+    <!-- ====================================================================
+         قسم: فحص الكود — يرفع zip الموقع، يتفك ويتقرا جوه المتصفح
+         ==================================================================== -->
+    <section class="panel-view" id="view-code" role="tabpanel" aria-labelledby="tab-code" tabindex="-1" hidden>
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">فحص كود ساكن — مش اختبار اختراق</span>
+          <h1 class="sec-title" style="margin-top:8px">ارفع ملف الموقع، والأداة تقرا الكود</h1>
+          <p class="sec-sub">افتح الـ zip بتاع موقعك هنا. الملف بيتفك ويتقرا جوه المتصفح بس — مش بيترفع لأي سيرفر، ومش بيتبعت منه أي حاجة إلا لو انت وافقت.</p>
+        </div>
+      </div>
+
+      <div class="cr-honest" id="cr-honest">
+        <b>ده فحص كود ساكن (Static Code Review)، مش اختبار اختراق.</b>
+        معناه إن الأداة بتقرا ملفات الكود وبتدور على حاجات باينة في نص الكود: أسرار مكتوبة، إعدادات غلط، أنماط خطرة، ومكتبات قديمة. هي مش بتشغّل الموقع ومش بتضربه بأي طلب، فمش هتلاقي ثغرة محتاجة تجربة فعلية زي صلاحيات مكسورة في API شغال، أو منطق أعمال قابل للتحايل. الفحص ده بيكمّل حِصن، مش بيغني عن اختبار حقيقي.
+      </div>
+
+      <div class="card card-pad" style="margin-top:16px">
+        <h2 class="shot-h">ملف الموقع</h2>
+        <p class="hint">ملف واحد بصيغة zip، بحد أقصى 60 ميجا. لو الموقع كبير، ارفع المجلد اللي فيه الكود (من غير node_modules أو vendor).</p>
+
+        <div class="shot-zone" id="cr-zone" tabindex="0" role="button" aria-label="ارفع ملف zip للموقع">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5a2 2 0 012-2h3l2 2h7a2 2 0 012 2v3"/><path d="M12 20V10m0 0l-3.5 3.5M12 10l3.5 3.5"/><path d="M20 14v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5"/></svg>
+          <span class="shot-zone-t"><b>اسحب ملف الـ zip هنا أو اضغط للاختيار</b><span>ZIP · لحد 60 ميجا · بيتفك ويتفحص على جهازك</span></span>
+        </div>
+        <input type="file" id="cr-file-input" accept=".zip,application/zip,application/x-zip-compressed" class="sr-only">
+
+        <label class="cr-own" for="cr-own">
+          <input type="checkbox" id="cr-own">
+          <span><b>أقر إن الموقع ده بتاعي،</b> أو معايا إذن كتابي من صاحبه أفحص كوده. فحص كود مش بتاعك من غير إذن ممكن يخالف القانون.</span>
+        </label>
+
+        <div class="cr-actions">
+          <button class="btn btn-primary" type="button" id="cr-run" disabled>ابدأ الفحص</button>
+          <button class="btn btn-sm btn-ghost" type="button" id="cr-reset" hidden>ملف تاني</button>
+          <span class="hint" id="cr-file-label">مفيش ملف مختار</span>
+        </div>
+
+        <div id="cr-progress" hidden>
+          <div class="imp-bar"><i id="cr-bar-fill"></i></div>
+          <div class="imp-prog">
+            <span id="cr-pct">0%</span>
+            <span id="cr-stage">—</span>
+            <button class="btn btn-xs btn-ghost" type="button" id="cr-cancel">إلغاء</button>
+          </div>
+        </div>
+
+        <div id="cr-msg" aria-live="polite"></div>
+      </div>
+
+      <div id="cr-results" hidden>
+        <div class="card card-pad" style="margin-top:16px">
+          <div class="row" style="justify-content:space-between;align-items:flex-start">
+            <h2 class="shot-h" style="margin:0">نتيجة الفحص</h2>
+            <span class="hint" id="cr-meta"></span>
+          </div>
+
+          <div class="cr-sum" id="cr-sum"></div>
+          <div class="cr-chips" id="cr-chips" role="group" aria-label="تصفية النتائج"></div>
+
+          <div class="cr-list" id="cr-list" role="group" aria-label="نتائج فحص الكود"></div>
+
+          <div id="cr-empty" class="empty" hidden></div>
+
+          <div class="cr-foot">
+            <button class="btn btn-primary" type="button" id="cr-add-all">أضف كل النتائج للتقرير</button>
+            <button class="btn btn-sm btn-ghost" type="button" id="cr-add-sel">أضف المفتوح بس</button>
+            <span class="hint" id="cr-add-hint"></span>
+          </div>
+        </div>
+
+        <div class="card card-pad cr-deps" id="cr-deps-card" hidden>
+          <div class="row" style="justify-content:space-between;align-items:flex-start">
+            <h2 class="shot-h" style="margin:0">المكتبات القديمة</h2>
+            <span class="hint" id="cr-deps-state">—</span>
+          </div>
+          <p class="hint" id="cr-deps-note">المكتبات اللي لقيناها في ملفات الاعتماديات، ونسخها. الثغرات المعروفة بتيجي من قاعدة OSV بتاعة جوجل — وده الاتصال الوحيد اللي الأداة بتعمله على النت، وبتبعت فيه اسم المكتبة ونسختها ونوع المشروع بس. مفيش كود ومفيش أسماء ملفات ومفيش أي حاجة عنك.</p>
+          <div id="cr-deps-body"></div>
+        </div>
+
+        <div class="card card-pad" style="margin-top:16px">
+          <h2 class="shot-h">الفحص ده بيمسك إيه، وبيسيب إيه</h2>
+          <p class="hint" id="cr-looked"></p>
+          <ul class="cr-miss" id="cr-miss"></ul>
+        </div>
+      </div>
     </section>
 
     <!-- ====================================================================
@@ -3115,7 +3281,7 @@ function renderQuick() {
 }
 
 /* ===== التبويبات ===== */
-const TABS = ["calc", "playbook", "cve", "classify", "import", "findings", "chain"];
+const TABS = ["calc", "playbook", "cve", "classify", "import", "code", "findings", "chain"];
 function switchTab(name) {
   TABS.forEach((t) => {
     const tab = $("#tab-" + t);
@@ -3736,6 +3902,7 @@ function bootApp() {
   HISN_CLASSIFY.init();
   HISN_VISION.init();
   HISN_IMPORT.init();
+  HISN_CODE.init();
   HISN_RISK.init();
   updateNet();
   window.addEventListener("online", updateNet);
@@ -6293,6 +6460,1455 @@ const HISN_IMPORT = (function () {
 })();
 window.HISN_IMPORT = HISN_IMPORT;
 
+/* ============================================================================
+   فحص الكود — يرفع zip، يفكه جوه المتصفح، ويقرا الكود
+   ============================================================================
+   كل حاجة هنا بتشتغل جوه المتصفح: مفيش رفع لأي سيرفر. فك الضغط بيستخدم
+   DecompressionStream('deflate-raw') اللي جوه المتصفح نفسه، وفهرس الـ zip
+   بيتقرا يدويًا (central directory) عشان نقدر نفك ملف واحد واحد بدل ما
+   نفك الملف كله في الذاكرة مرة واحدة.
+   الاتصال الخارجي الوحيد: OSV (api.osv.dev) لأسماء ونسخ المكتبات — وبس.
+   ============================================================================ */
+const HISN_CODE = (function () {
+  "use strict";
+
+  /* ---------- الحدود ---------- */
+  const MAX_ZIP_MB = 60;
+  const MAX_ENTRIES = 12000;          /* أقصى عدد ملفات بنقراه من الفهرس */
+  const MAX_SCAN_FILE = 2 * 1024 * 1024;  /* أقصى حجم ملف واحد بنفحصه */
+  const MAX_SCAN_TOTAL = 48 * 1024 * 1024;/* أقصى مجموع بنفحصه */
+  const MAX_FINDINGS = 400;
+  const MAX_PER_RULE = 50;
+  const MAX_SECRET_PER_FILE = 6;
+  const OSV_MAX_PKGS = 60;
+
+  const S = {
+    file: null, entries: [], findings: [], deps: [], scan: null,
+    busy: false, cancel: false, filter: "all", ran: false,
+    stats: null, depState: ""
+  };
+
+  /* ---------- أدوات صغيرة ---------- */
+  const EXT = (n) => {
+    const m = String(n || "").toLowerCase().match(/\.([a-z0-9]+)$/);
+    return m ? m[1] : "";
+  };
+  const BASE = (n) => String(n || "").split("/").pop() || n;
+
+  /* امتدادات الكود اللي بنفحصها كنص */
+  const TEXT_EXT = {
+    php: 1, phtml: 1, php3: 1, php4: 1, php5: 1, phps: 1,
+    js: 1, mjs: 1, cjs: 1, jsx: 1, ts: 1, tsx: 1, vue: 1, svelte: 1,
+    py: 1, rb: 1, java: 1, kt: 1, go: 1, cs: 1, rs: 1, swift: 1, scala: 1,
+    c: 1, h: 1, cpp: 1, hpp: 1, cc: 1,
+    json: 1, yml: 1, yaml: 1, toml: 1, ini: 1, conf: 1, config: 1, env: 1,
+    xml: 1, properties: 1, sh: 1, bash: 1, sql: 1, htaccess: 1,
+    txt: 1, md: 1, lock: 1, tf: 1, gradle: 1, mk: 1
+  };
+  /* ملفات إعدادات من غير امتداد */
+  const TEXT_NAME = {
+    ".env": 1, ".htaccess": 1, ".npmrc": 1, ".gitignore": 1, ".gitattributes": 1,
+    "dockerfile": 1, "gemfile": 1, "gemfile.lock": 1, "procfile": 1, "makefile": 1,
+    "requirements.txt": 1, "composer.json": 1, "package.json": 1, "pom.xml": 1,
+    "go.mod": 1, "cargo.toml": 1, "web.config": 1, "app.config": 1, "config.php": 1,
+    "settings.py": 1, "wp-config.php": 1, ".env.local": 1, ".env.production": 1,
+    ".env.example": 1, "docker-compose.yml": 1, "composer.lock": 1
+  };
+
+  function isTextName(name) {
+    const b = BASE(name).toLowerCase();
+    if (TEXT_NAME[b]) return true;
+    if (b.startsWith(".env")) return true;
+    return !!TEXT_EXT[EXT(b)];
+  }
+
+  /* لغة الملف — بنستخدمها في شرح المشكلة وفي مثال الإصلاح */
+  function langOf(name) {
+    const b = BASE(name).toLowerCase();
+    const e = EXT(b);
+    if (e === "php" || e === "phtml" || e === "php3" || e === "php4" || e === "php5" || e === "phps" || b === "wp-config.php") return "php";
+    if (e === "js" || e === "mjs" || e === "cjs" || e === "jsx") return "js";
+    if (e === "ts" || e === "tsx" || e === "vue" || e === "svelte") return "ts";
+    if (e === "py") return "py";
+    if (e === "rb" || b === "gemfile") return "rb";
+    if (e === "java" || e === "kt" || e === "scala") return "java";
+    if (e === "cs") return "cs";
+    if (e === "go") return "go";
+    if (b.startsWith(".env") || e === "env" || e === "ini" || e === "conf" || e === "properties") return "env";
+    if (e === "yml" || e === "yaml") return "yml";
+    if (e === "json") return "json";
+    return "txt";
+  }
+
+  const LANG_LABEL = { php: "PHP", js: "JavaScript", ts: "TypeScript", py: "Python", rb: "Ruby", java: "Java", cs: "C#", go: "Go", env: "إعدادات", yml: "YAML", json: "JSON", txt: "نص" };
+
+  function firstVisible(text, idx) {
+    let i = idx;
+    while (i < text.length && /[ \t\r\n]/.test(text[i])) i++;
+    return i;
+  }
+  function lineAt(text, idx) {
+    let n = 1;
+    for (let i = 0; i < idx && i < text.length; i++) if (text.charCodeAt(i) === 10) n++;
+    return n;
+  }
+  function lineText(text, idx) {
+    const a = text.lastIndexOf("\n", idx - 1) + 1;
+    let b = text.indexOf("\n", idx);
+    if (b < 0) b = text.length;
+    return text.slice(a, b).trim();
+  }
+
+  /* ---------- قراءة الـ ZIP ---------- */
+  async function sliceBytes(file, start, len) {
+    const end = Math.min(file.size, start + len);
+    return new Uint8Array(await file.slice(start, end).arrayBuffer());
+  }
+
+  async function readIndex(file) {
+    const tailLen = Math.min(file.size, 22 + 65535);
+    const tailStart = file.size - tailLen;
+    const tail = await sliceBytes(file, tailStart, tailLen);
+    const tv = new DataView(tail.buffer, tail.byteOffset, tail.byteLength);
+    let eocd = -1;
+    for (let i = tail.length - 22; i >= 0; i--) {
+      if (tail[i] === 0x50 && tail[i + 1] === 0x4b && tail[i + 2] === 0x05 && tail[i + 3] === 0x06) { eocd = i; break; }
+    }
+    if (eocd < 0) throw new Error("ZIP_EOCD");
+
+    let count = tv.getUint16(eocd + 10, true);
+    let cdSize = tv.getUint32(eocd + 12, true);
+    let cdOff = tv.getUint32(eocd + 16, true);
+
+    if (count === 0xffff || cdSize === 0xffffffff || cdOff === 0xffffffff) {
+      const locAt = eocd - 20;
+      if (locAt >= 0 && tail[locAt] === 0x50 && tail[locAt + 1] === 0x4b && tail[locAt + 2] === 0x06 && tail[locAt + 3] === 0x07) {
+        const z64Off = Number(tv.getBigUint64(locAt + 8, true));
+        const z = await sliceBytes(file, z64Off, 56);
+        const zv = new DataView(z.buffer, z.byteOffset, z.byteLength);
+        count = Number(zv.getBigUint64(32, true));
+        cdSize = Number(zv.getBigUint64(40, true));
+        cdOff = Number(zv.getBigUint64(48, true));
+      }
+    }
+    if (!cdSize || cdOff >= file.size) throw new Error("ZIP_CD");
+
+    const cd = await sliceBytes(file, cdOff, cdSize);
+    const cv = new DataView(cd.buffer, cd.byteOffset, cd.byteLength);
+    const dec = new TextDecoder("utf-8", { fatal: false });
+    const out = [];
+    let p = 0;
+    while (p + 46 <= cd.length) {
+      if (!(cd[p] === 0x50 && cd[p + 1] === 0x4b && cd[p + 2] === 0x01 && cd[p + 3] === 0x02)) break;
+      const flags = cv.getUint16(p + 8, true);
+      const method = cv.getUint16(p + 10, true);
+      let compSize = cv.getUint32(p + 20, true);
+      let uncompSize = cv.getUint32(p + 24, true);
+      const nameLen = cv.getUint16(p + 28, true);
+      const extraLen = cv.getUint16(p + 30, true);
+      const cmtLen = cv.getUint16(p + 32, true);
+      let localOff = cv.getUint32(p + 42, true);
+      const name = dec.decode(cd.subarray(p + 46, p + 46 + nameLen));
+
+      /* ZIP64 extra: القيم اللي بتبقى 0xffffffff بتتقرا من الإكسترا */
+      if (uncompSize === 0xffffffff || compSize === 0xffffffff || localOff === 0xffffffff) {
+        let q = p + 46 + nameLen;
+        const end = q + extraLen;
+        while (q + 4 <= end) {
+          const tag = cv.getUint16(q, true), len = cv.getUint16(q + 2, true);
+          if (tag === 0x0001) {
+            let r = q + 4;
+            if (uncompSize === 0xffffffff && r + 8 <= q + 4 + len) { uncompSize = Number(cv.getBigUint64(r, true)); r += 8; }
+            if (compSize === 0xffffffff && r + 8 <= q + 4 + len) { compSize = Number(cv.getBigUint64(r, true)); r += 8; }
+            if (localOff === 0xffffffff && r + 8 <= q + 4 + len) { localOff = Number(cv.getBigUint64(r, true)); }
+            break;
+          }
+          q += 4 + len;
+        }
+      }
+
+      if (name && !name.endsWith("/")) {
+        out.push({ name: name.replace(/^\.?\//, ""), method, compSize, uncompSize, localOff, enc: !!(flags & 1) });
+      }
+      p += 46 + nameLen + extraLen + cmtLen;
+      if (out.length >= MAX_ENTRIES) break;
+    }
+    return { entries: out, total: count };
+  }
+
+  async function entryBytes(file, e) {
+    const h = await sliceBytes(file, e.localOff, 30);
+    const hv = new DataView(h.buffer, h.byteOffset, h.byteLength);
+    const nameLen = hv.getUint16(26, true);
+    const extraLen = hv.getUint16(28, true);
+    const start = e.localOff + 30 + nameLen + extraLen;
+    const raw = await sliceBytes(file, start, e.compSize);
+    if (e.method === 0) return raw;
+    if (e.method === 8) {
+      const stream = new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+      return new Uint8Array(await new Response(stream).arrayBuffer());
+    }
+    throw new Error("ZIP_METHOD");
+  }
+
+  function looksBinary(bytes) {
+    const n = Math.min(bytes.length, 1024);
+    for (let i = 0; i < n; i++) if (bytes[i] === 0) return true;
+    return false;
+  }
+
+  /* ---------- تقدم الواجهة ---------- */
+  function setProg(pct, stage) {
+    const bar = document.getElementById("cr-bar-fill");
+    const p = document.getElementById("cr-pct");
+    const st = document.getElementById("cr-stage");
+    if (bar) bar.style.width = Math.max(0, Math.min(100, pct)) + "%";
+    if (p) p.textContent = Math.round(pct) + "%";
+    if (st && stage != null) st.textContent = stage;
+  }
+  function showMsg(html, kind) {
+    const box = document.getElementById("cr-msg");
+    if (!box) return;
+    if (!html) { box.innerHTML = ""; return; }
+    const cls = kind === "warn" ? "status-warn" : kind === "err" ? "status-err" : kind === "ok" ? "status-ok" : "status-info";
+    box.innerHTML = `<div class="status ${cls}"><div class="st-body">${html}</div></div>`;
+  }
+
+  /* ==========================================================================
+     القواعد — كل قاعدة ليها شرح بالعربي، وليه خطر، وكود قبل/بعد بلغة الملف
+     ==========================================================================
+     الشكل:
+       id      معرف القاعدة
+       pb      نوع الثغرة في دليل حِصن (منه بتتولد الدرجة والمتجه)
+       sev     لو مفيش pb: critical | high | medium | low | info
+       rx      تعبير نمطي (بيتطبق على كل سطر)
+       langs   اللغات اللي القاعدة بتتطبق عليها (فاضي = الكل)
+       skip    دالة ترجع true لو المطابقة مش حقيقية
+       what    شرح المشكلة بالعربي
+       why     ليه ده خطر — جملة واحدة يحسها المبرمج
+       impact  الأثر على العمل (بيتحط في التقرير)
+       by      كود قبل/بعد لكل لغة + حل الفريمورك
+     ========================================================================== */
+
+  const PLACEHOLDER = /(changeme|change_me|your[_-]?|example|sample|dummy|placeholder|xxxx|<[a-z_ ]+>|\$\{|process\.env|os\.environ|getenv|env\(|redacted|\*\*\*|todo|fixme|lorem|test[_-]?key|not[_-]?real|secret[_-]?here)/i;
+
+  function entropy(s) {
+    const m = {};
+    for (const ch of s) m[ch] = (m[ch] || 0) + 1;
+    let h = 0;
+    for (const k in m) { const p = m[k] / s.length; h -= p * Math.log2(p); }
+    return h;
+  }
+
+  /* ---------- 1) الأسرار المكتوبة في الكود ---------- */
+  const SECRET_RULES = [
+    {
+      id: "secret-aws", pb: "hardcoded-secrets", label: "مفتاح AWS",
+      rx: /\b(?:AKIA|ASIA)[0-9A-Z]{16}\b/g,
+      skip: (m) => /EXAMPLE|XXXX|1234/.test(m[0]),
+      what: "ده Access Key ID بتاع AWS مكتوب في الكود نفسه. أي حد يوصل للملف ده — من الريبو، أو من نسخة احتياطية، أو من ملف مرفوع بالغلط — بيبقى معاه نص مفتاح الحساب.",
+      why: "المفتاح ده بيفتح حساب AWS بتاعك: حد يقدر يقرا الـ S3 buckets، يشغّل سيرفرات على حسابك، أو يمسح موارد. الفاتورة بتيجي عليك انت.",
+      impact: "سيطرة على حساب السحابة وتكلفة مالية مفتوحة، وممكن تسريب بيانات العملاء المخزنة هناك.",
+      by: {
+        any: { before: "const AWS_KEY = \"AKIA****************\";\naws.config.update({ accessKeyId: AWS_KEY });", after: "// المفتاح يتقرا من متغير بيئة مش من الكود\naws.config.update({ region: \"eu-west-1\" });\n// السيرفر بياخده من الـ role أو من env", fw: "على AWS نفسها: اربط السيرفر بـ IAM Role بدل مفاتيح ثابتة. وفي Laravel أو Node حط المفتاح في .env بره الريبو." }
+      }
+    },
+    {
+      id: "secret-private-key", pb: "hardcoded-secrets", label: "مفتاح خاص",
+      rx: /-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY-----/g,
+      what: "مفتاح خاص (private key) جوّه الكود. المفتاح ده هو نص الهوية بتاعة السيرفر أو المستخدم.",
+      why: "اللي معاه المفتاح ده يتنكر كالسيرفر أو المستخدم: يفك تشفير الاتصالات، يدخل SSH، أو يوقّع توكنات باسمك.",
+      impact: "انتحال هوية السيرفر أو المستخدم، وفك تشفير أي اتصال محمي بالمفتاح ده.",
+      by: { any: { before: "-----BEGIN RSA PRIVATE KEY-----\nMIIEow...\n-----END RSA PRIVATE KEY-----", after: "// المفتاح في ملف بره الريبو، والمسار بييجي من env\nSSL_CERT = process.env.SSL_CERT_PATH;", fw: "خزّن المفتاح في secret manager (AWS Secrets Manager، أو Doppler، أو حتى متغير بيئة على السيرفر) وبس." } }
+    },
+    {
+      id: "secret-db-url", pb: "hardcoded-secrets", label: "رابط قاعدة بيانات فيه كلمة سر",
+      rx: /\b(?:mysql|postgres|postgresql|mongodb|mongodb\+srv|redis|amqp|mssql):\/\/[^\s"'<>:]+:[^\s"'<>@]+@/gi,
+      what: "رابط اتصال قاعدة البيانات مكتوب كامل، ومعاه اسم المستخدم وكلمة السر.",
+      why: "أي حد يشوف السطر ده يقدر يتصل بقاعدة البيانات مباشرة من أي جهاز — من غير ما يعدي على موقعك ولا على أي حماية.",
+      impact: "قراءة وتعديل ومسح بيانات العملاء كلها، من بره التطبيق تمامًا.",
+      by: { any: { before: "DATABASE_URL = \"postgres://admin:P@ssw0rd123@db.example.com:5432/app\"", after: "DATABASE_URL = os.environ[\"DATABASE_URL\"]  # في .env مش في الكود", fw: "Django: dj-database-url من env. Laravel: DB_* في .env. Express: process.env.DATABASE_URL. وبدّل كلمة السر دي فورًا لأنها اتكشفت." } }
+    },
+    {
+      id: "secret-google", pb: "hardcoded-secrets", label: "مفتاح Google API",
+      rx: /\bAIza[0-9A-Za-z_\-]{35}\b/g,
+      what: "مفتاح Google API مكتوب في الكود. لو ده مفتاح سيرفر (مش مفتاح متصفح مقيّد) فده خطر مباشر.",
+      why: "حد يستخدم المفتاح على حسابك: يستهلك حصة الـ API، أو يقرا خدمات مفعّلة على المشروع، والفاتورة تيجي على حسابك.",
+      impact: "استهلاك ميزانية المشروع، ووصول لخدمات جوجل المفعّلة باسمك.",
+      by: { any: { before: "const key = \"AIza****************************\";\nnew MapsClient({ key });", after: "const key = process.env.GOOGLE_API_KEY;", fw: "من Google Cloud Console: قيّد المفتاح على الـ API والـ referrer أو الـ IP، وبعدها انقله لـ env." } }
+    },
+    {
+      id: "secret-stripe", pb: "hardcoded-secrets", label: "مفتاح Stripe حقيقي",
+      rx: /\bsk_live_[0-9A-Za-z]{16,}\b/g,
+      what: "ده Secret Key بتاع Stripe في وضع live — يعني مفتاح بيحرّك فلوس حقيقية.",
+      why: "أي حد يمسك المفتاح ده يقدر يعمل استرداد مبالغ، يشوف كل المدفوعات والعملاء، أو يعمل charge على حسابك.",
+      impact: "خسارة مالية مباشرة، وتسريب بيانات عملاء الدفع، ومخالفة PCI.",
+      by: { any: { before: "const stripe = require('stripe')('sk_live_********************');", after: "const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);", fw: "من لوحة Stripe: roll المفتاح فورًا (ده أول حاجة)، وبعدها حطه في env على السيرفر بس." } }
+    },
+    {
+      id: "secret-github", pb: "hardcoded-secrets", label: "توكن GitHub",
+      rx: /\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{30,})\b/g,
+      what: "توكن وصول GitHub مكتوب في الكود.",
+      why: "التوكن بيدّي صلاحية على الريبوهات: قراءة كود خاص، دفع commits باسمك، أو تعديل الـ workflows (يعني تنفيذ كود على السيرفرات).",
+      impact: "تعديل كودك أو حذفه، وتسريب ريبوهات خاصة، وممكن تنفيذ كود في CI.",
+      by: { any: { before: "git push https://ghp_********************@github.com/org/repo", after: "git push https://${GITHUB_TOKEN}@github.com/org/repo  # التوكن من env", fw: "اعمل revoke للتوكن من GitHub → Settings → Developer settings، واستخدم GitHub Actions secrets بدل ما تكتبه." } }
+    },
+    {
+      id: "secret-slack", pb: "hardcoded-secrets", label: "توكن Slack",
+      rx: /\bxox[baprs]-[0-9A-Za-z-]{10,}\b/g,
+      what: "توكن بوت أو مستخدم Slack مكتوب في الكود.",
+      why: "اللي معاه التوكن يقرا رسائل الشغل الداخلية، ويبعت رسائل باسم البوت، ويسحب ملفات مرفوعة على الـ workspace.",
+      impact: "تسريب محادثات داخلية وملفات، وانتحال البوت في قنوات الشركة.",
+      by: { any: { before: "const token = 'xoxb-********************';", after: "const token = process.env.SLACK_BOT_TOKEN;", fw: "من Slack Admin: revoke التوكن، واعمله من جديد وخزّنه في secret manager." } }
+    },
+    {
+      id: "secret-sendgrid", pb: "hardcoded-secrets", label: "مفتاح SendGrid",
+      rx: /\bSG\.[A-Za-z0-9_\-]{16,}\.[A-Za-z0-9_\-]{16,}\b/g,
+      what: "مفتاح SendGrid مكتوب في الكود، وده بيسمح بإرسال إيميل باسم دومينك.",
+      why: "حد يبعت إيميلات باسم شركتك لكل العملاء — تصيّد أو سبام — والدومين بتاعك يتحط في القوائم السوداء.",
+      impact: "تلف سمعة الدومين، وحملات تصيّد موجهة لعملائك باسمك.",
+      by: { any: { before: "sg.send({ to, from: 'no-reply@example.com', apiKey: 'SG.xxxx.yyyy' });", after: "sg.send({ to, from: 'no-reply@example.com' }); // المفتاح في sg.setApiKey(process.env.SENDGRID_KEY)", fw: "اعمل مفتاح جديد من SendGrid → Settings → API Keys، وامنحه صلاحية الإرسال بس." } }
+    },
+    {
+      id: "secret-generic", pb: "hardcoded-secrets", label: "كلمة سر أو مفتاح مكتوب في الكود",
+      rx: /\b(api[_-]?key|apikey|secret[_-]?key|secret|token|passwd|password|pwd|auth[_-]?key|access[_-]?key|private[_-]?key|client[_-]?secret)\b\s*[:=]\s*["']([^"'\n]{8,120})["']/gi,
+      minEntropy: 2.6,
+      skip: (m, line) => {
+        const v = m[2];
+        if (PLACEHOLDER.test(v) || PLACEHOLDER.test(line)) return true;
+        if (/^\s*$/.test(v)) return true;
+        if (/^(true|false|null|undefined|none|nil)$/i.test(v)) return true;
+        if (/^[\d._-]+$/.test(v)) return true;
+        if (v.length < 10 && entropy(v) < 3.2) return true;
+        return false;
+      },
+      what: "كلمة سر أو مفتاح مكتوب نصًا في الكود بدل ما يتقرا من إعدادات بره الريبو.",
+      why: "أي حد يشوف الملف (زميل، ريبو عام، نسخة قديمة، باك أب) بيبقى معاه المفتاح، ومفيش طريقة تعرف إنه استخدمه.",
+      impact: "دخول غير مصرح بيه للنظام أو للخدمة اللي المفتاح بيفتحها، من غير أي أثر في اللوجات.",
+      by: {
+        php: { before: "$password = \"Sup3rS3cret!\";\n$db->connect($user, $password);", after: "$password = getenv('DB_PASSWORD'); // من .env بره الريبو\n$db->connect($user, $password);", fw: "Laravel: حط القيمة في .env واقراها بـ env('DB_PASSWORD')، و .env لازم يكون في .gitignore. لو الملف ده wp-config.php، انقل القيم لـ wp-config بره الريبو أو استخدم متغيرات البيئة." },
+        js: { before: "const password = \"Sup3rS3cret!\";\nawait db.connect(user, password);", after: "const password = process.env.DB_PASSWORD; // في .env مش في الكود\nawait db.connect(user, password);", fw: "Express/Node: استخدم dotenv، وحط .env في .gitignore، واعمل .env.example بالقيم الفاضية." },
+        py: { before: "PASSWORD = \"Sup3rS3cret!\"\nconn = psycopg2.connect(user=USER, password=PASSWORD)", after: "import os\nPASSWORD = os.environ[\"DB_PASSWORD\"]\nconn = psycopg2.connect(user=USER, password=PASSWORD)", fw: "Django: اقرا من os.environ أو django-environ، وخلي SECRET_KEY من env. وفي Flask نفس الفكرة مع app.config.from_envvar." },
+        any: { before: "const password = \"Sup3rS3cret!\";", after: "const password = process.env.DB_PASSWORD;", fw: "حط القيمة في متغير بيئة على السيرفر، وامسحها من تاريخ الريبو (git history) مش من الملف بس." }
+      }
+    },
+    {
+      id: "secret-jwt", pb: "hardcoded-secrets", label: "مفتاح توقيع JWT ثابت",
+      rx: /(?:jwt\.sign\s*\([^)]*,\s*["'][^"'\n]{6,}["']|(?:JWT_SECRET|jwtSecret|JWT_KEY)\s*[:=]\s*["'][^"'\n]{6,}["'])/g,
+      what: "مفتاح توقيع الـ JWT مكتوب في الكود. المفتاح ده هو اللي بيمنع أي حد يزوّر توكن.",
+      why: "اللي معاه المفتاح يقدر يعمل توكن بأي هوية — أدمن مثلًا — ويوقّعه صح، والسيرفر هيقبله.",
+      impact: "انتحال أي حساب في النظام بما فيهم الأدمن، من غير كلمة سر.",
+      by: { any: { before: "jwt.sign(payload, \"my-super-secret\");", after: "jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: '1h' });", fw: "اعمل مفتاح عشوائي 32 بايت على الأقل (openssl rand -hex 32)، حطه في env، ولو اتكشف بدّله — كل التوكنات القديمة هتبطل، وده المطلوب." } }
+    }
+  ];
+
+  /* ---------- 2) أنماط كود خطرة ---------- */
+  const SQLWORDS = "(?:select|insert|update|delete|replace)\\b";
+
+  const PATTERN_RULES = [
+    {
+      id: "sql-concat", pb: "sqli", langs: ["php", "js", "ts", "py", "java", "cs", "rb"],
+      rx: new RegExp([
+        /* PHP/JS: "SELECT ..." . $x  و  'SELECT ...' . $x */
+        '"[^"\\n]*' + SQLWORDS + '[^"\\n]*"\\s*\\.\\s*\\$',
+        "'[^'\\n]*" + SQLWORDS + "[^'\\n]*'\\s*\\.\\s*\\$",
+        /* PHP: متغير جوه نص مزدوج "... $x" */
+        '"[^"\\n]*' + SQLWORDS + '[^"\\n]*\\$[A-Za-z_{]',
+        /* JS: "SELECT ..." + x  و  'SELECT ...' + x */
+        '"[^"\\n]*' + SQLWORDS + '[^"\\n]*"\\s*\\+',
+        "'[^'\\n]*" + SQLWORDS + "[^'\\n]*'\\s*\\+",
+        /* JS template literal */
+        '`[^`\\n]*' + SQLWORDS + '[^`\\n]*\\$\\{',
+        /* Python: % و .format و f-string */
+        '"[^"\\n]*' + SQLWORDS + '[^"\\n]*"\\s*%',
+        "'[^'\\n]*" + SQLWORDS + "[^'\\n]*'\\s*%",
+        '"[^"\\n]*' + SQLWORDS + '[^"\\n]*"\\s*\\.\\s*format\\s*\\(',
+        "'[^'\\n]*" + SQLWORDS + "[^'\\n]*'\\s*\\.\\s*format\\s*\\(",
+        'f"[^"\\n]*' + SQLWORDS + '[^"\\n]*\\{',
+        "f'[^'\\n]*" + SQLWORDS + "[^'\\n]*\\{",
+        /* Java/C# */
+        '"[^"\\n]*' + SQLWORDS + '[^"\\n]*"\\s*\\+\\s*[A-Za-z_]'
+      ].join("|"), "gi"),
+      skip: (m, line) => /\bprepare\s*\(/i.test(line) && !/\+\s*\$|\+\s*[A-Za-z_]/.test(line),
+      what: "الاستعلام متجمّع من نص + قيمة جاية من المستخدم (بارامتر، فورم، أو متغير مش متحقق منه). قاعدة البيانات مش بتفرّق بين «الكود» و«البيانات» هنا، فالمستخدم يقدر يكتب SQL جوه القيمة.",
+      why: "المستخدم مش بيكتب قيمة، هو بيكتب جزء من الأمر. حقل بحث واحد ممكن يرجّع كل جدول المستخدمين بكلمات السر، أو يمسح الجدول.",
+      impact: "تسريب قاعدة البيانات كلها (عملاء، كلمات سر، مدفوعات)، وممكن تنفيذ أوامر على السيرفر.",
+      by: {
+        php: { before: "$rows = $pdo->query(\"SELECT * FROM users WHERE email = '\" . $_GET['email'] . \"'\")->fetchAll();", after: "$st = $pdo->prepare(\"SELECT id, name FROM users WHERE email = ?\");  // mysqli: $conn->prepare(...)\n$st->execute([$_GET['email']]);\n$rows = $st->fetchAll();", fw: "Laravel: استخدم Eloquent أو الـ Query Builder — بيعمّل binding لوحده: <code>User::where('email', $request->input('email'))->get();</code> ولو محتاج SQL خام استخدم <code>DB::select('... where email = ?', [$email])</code>." },
+        js: { before: "const rows = await db.query(\"SELECT * FROM users WHERE email = '\" + req.query.email + \"'\");", after: "const rows = await db.query(\"SELECT id, name FROM users WHERE email = ?\", [req.query.email]);", fw: "Express: أي درايفر (mysql2, pg, better-sqlite3) بيدعم placeholders. ولو بتستخدم ORM: <code>prisma.user.findUnique({ where: { email } })</code> أو <code>User.findOne({ email })</code> في Mongoose — كلهم بيعزلوا القيمة عن الأمر." },
+        py: { before: "cur.execute(\"SELECT * FROM users WHERE email = '%s'\" % email)", after: "cur.execute(\"SELECT id, name FROM users WHERE email = %s\", (email,))", fw: "Django: <code>User.objects.filter(email=email)</code>. SQLAlchemy: <code>session.execute(text(\"... WHERE email = :email\"), {\"email\": email})</code> — النقطتين معناها binding، مش علامة استفهام." },
+        java: { before: "stmt.executeQuery(\"SELECT * FROM users WHERE email = '\" + email + \"'\");", after: "PreparedStatement ps = conn.prepareStatement(\"SELECT * FROM users WHERE email = ?\");\nps.setString(1, email);\nps.executeQuery();", fw: "Spring: استخدم JdbcTemplate بالـ <code>?</code>، أو JPA repository methods — مش بتبني استعلامات بالنص." },
+        cs: { before: "new SqlCommand(\"SELECT * FROM Users WHERE Email = '\" + email + \"'\", conn);", after: "var cmd = new SqlCommand(\"SELECT * FROM Users WHERE Email = @email\", conn);\ncmd.Parameters.AddWithValue(\"@email\", email);", fw: "EF Core: <code>context.Users.Where(u => u.Email == email)</code> — بيتحوّل لاستعلام مُعامَل تلقائيًا." },
+        rb: { before: "User.where(\"email = '#{params[:email]}'\")", after: "User.where(email: params[:email])", fw: "Rails: استخدم hash conditions أو <code>where('email = ?', params[:email])</code> — النص المتجمّع بـ #{} خطر." },
+        any: { before: "query(\"SELECT ... WHERE x = '\" + input + \"'\")", after: "query(\"SELECT ... WHERE x = ?\", [input])", fw: "استخدم prepared statements أو ORM — القيمة تروح كبيانات مش كجزء من النص." }
+      }
+    },
+    {
+      id: "eval-input", pb: "rce", langs: ["php", "js", "ts", "py"],
+      rx: /\b(?:eval|create_function)\s*\(\s*[^"'`)\s]|\bnew\s+Function\s*\(|(?:exec|execfile)\s*\(\s*(?:req|request|params|body|input|user)|\bos\.system\s*\(|\bshell_exec\s*\(|\bsubprocess\.(?:call|run|Popen)\s*\([^)]*shell\s*=\s*True/g,
+      what: "الكود بيمرّر نص جاي من المستخدم لدالة بتنفّذه: eval أو Function أو exec. الدالة دي بتتنفذ بنفس صلاحيات السيرفر.",
+      why: "مش محتاج ثغرة تانية: اللي بيوصل للسطر ده بيشغّل أي كود هو عايزه على السيرفر — يقرا الملفات، يثبّت برنامج، أو يمسح كل حاجة.",
+      impact: "سيطرة كاملة على السيرفر، وتسريب أي حاجة على الجهاز: كود، قواعد بيانات، مفاتيح.",
+      by: {
+        php: { before: "eval($_POST['code']);", after: "// مفيش حالة شرعية لـ eval على مدخل مستخدم — شيلها\n$allowed = ['sum' => fn($a,$b) => $a + $b];\n$fn = $allowed[$_POST['op']] ?? null;", fw: "Laravel: استخدم <code>match()</code> أو map للعمليات المسموحة. لو بتحسب معادلة، استخدم مكتبة parser زي <code>symfony/expression-language</code> بدل eval." },
+        js: { before: "const result = eval(req.body.expression);", after: "// قيّم تعبير رياضي من غير eval\nconst result = safeMath.evaluate(req.body.expression); // مكتبة بتقرا الأرقام والعمليات بس", fw: "Express: لو محتاج تحسب تعبير، استخدم <code>mathjs</code> بوضع محدود، أو اكتب parser بسيط. مفيش سبب مشروع لـ eval على input." },
+        py: { before: "eval(request.POST['expr'])", after: "import ast\nvalue = ast.literal_eval(request.POST['expr'])  # أرقام ونصوص بس، مفيش كود", fw: "Django: <code>ast.literal_eval</code> للقيم البسيطة، و<code>json.loads</code> للـ JSON. مفيش eval." },
+        any: { before: "eval(userInput)", after: "// استبدلها بمنطق صريح: قائمة عمليات مسموحة أو parser", fw: "شيل eval من المسار ده خالص، وحوّل المدخل لصيغة بيانات (JSON) بدل كود." }
+      }
+    },
+    {
+      id: "innerhtml", pb: "dom-xss", langs: ["js", "ts"],
+      rx: /\.(?:innerHTML|outerHTML)\s*=\s*[^"'`;\s]|dangerouslySetInnerHTML|document\.write\s*\(|insertAdjacentHTML\s*\(\s*['"][^'"]+['"]\s*,\s*[^"'`]/g,
+      what: "الكود بيحط نص جاي من المستخدم جوه الصفحة كـ HTML. المتصفح هيفهم أي وسم أو سكربت جوه النص وينفّذه.",
+      why: "سكربت واحد في تعليق أو اسم مستخدم بيشتغل في متصفح كل حد يفتح الصفحة: يسرق التوكن، يعمل عمليات باسم الضحية، أو يغيّر شكل الصفحة.",
+      impact: "اختطاف جلسات المستخدمين والأدمن، وتنفيذ عمليات باسمهم جوه النظام.",
+      by: {
+        js: { before: "el.innerHTML = userComment;", after: "el.textContent = userComment; // نص عادي، المتصفح مش هيفسّره", fw: "لو لازم HTML: نضّفه الأول بـ <code>DOMPurify.sanitize(html)</code>. في React استخدم <code>{text}</code> بدل dangerouslySetInnerHTML، وفي Vue <code>v-text</code> بدل <code>v-html</code>." },
+        ts: { before: "container.innerHTML = `<b>${comment}</b>`;", after: "container.textContent = comment;\n// أو: container.innerHTML = `<b>${escapeHtml(comment)}</b>`;", fw: "React/Next: اطبع القيمة كـ child <code>{comment}</code> — React بيهرّبها لوحده. ولو محتاج HTML من محرر، نضّفه بـ DOMPurify قبل العرض." },
+        any: { before: "el.innerHTML = userInput;", after: "el.textContent = userInput;", fw: "استخدم textContent، أو نضّف بـ DOMPurify لو لازم HTML." }
+      }
+    },
+    {
+      id: "tls-off", pb: "weak-tls", langs: ["php", "js", "ts", "py", "java", "cs", "go"],
+      rx: /(?:verify\s*=\s*False|CURLOPT_SSL_VERIFYPEER\s*,\s*(?:false|0)|CURLOPT_SSL_VERIFYHOST\s*,\s*0|rejectUnauthorized\s*:\s*false|NODE_TLS_REJECT_UNAUTHORIZED\s*[=:]\s*['"]?0|InsecureSkipVerify\s*:\s*true|_create_unverified_context|trustAllCerts|checkServerTrusted\s*\([^)]*\)\s*\{\s*\}|ServerCertificateValidationCallback\s*=\s*[^;]*true)/g,
+      what: "التحقق من شهادة TLS متقفل. يعني الكود بيقبل أي شهادة، حتى لو مزوّرة أو منقولة.",
+      why: "أي حد في نفس الشبكة (واي فاي مطار، شبكة شركة، مزوّد إنترنت) يقدر يعترض الاتصال ويقرا كل حاجة ماشية فيه — كلمات سر وتوكنات — من غير ما حد يحس.",
+      impact: "اعتراض بيانات الدخول والجلسات، وتعديل الردود من السيرفر التاني.",
+      by: {
+        php: { before: "$ch = curl_init($url);\ncurl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);", after: "$ch = curl_init($url);\ncurl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true);\ncurl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2);", fw: "Laravel: <code>Http::withOptions(['verify' => true])->get($url)</code> — والافتراضي أصلًا true، متغيّرهوش." },
+        js: { before: "https.request({ host, rejectUnauthorized: false });", after: "https.request({ host }); // الافتراضي بيتحقق من الشهادة", fw: "Node: لو السيرفر بشهادة داخلية، حط الـ CA بنفسك: <code>ca: fs.readFileSync('ca.pem')</code> بدل ما تقفل التحقق." },
+        py: { before: "requests.get(url, verify=False)", after: "requests.get(url)  # أو verify='/path/to/ca.pem'", fw: "Django/Flask: لو الشهادة داخلية، مرّر مسار الـ CA في verify. ومتحطّش verify=False في أي مكان." },
+        go: { before: "&http.Transport{TLSClientConfig: &tls.Config{InsecureSkipVerify: true}}", after: "&http.Transport{TLSClientConfig: &tls.Config{MinVersion: tls.VersionTLS12}}", fw: "Go: لو محتاج CA خاصة، استخدم RootCAs بدل InsecureSkipVerify." },
+        java: { before: "TrustManager[] trustAll = { new X509TrustManager() { /* يقبل أي شهادة */ } };", after: "// استخدم الـ trust store الافتراضي، ولو الشهادة داخلية ضيفها في cacerts", fw: "Java: ضيف شهادة السيرفر الداخلي في trust store بدل ما تلغي التحقق." },
+        any: { before: "verify = false", after: "verify = true", fw: "رجّع التحقق للوضع الافتراضي، ولو الشهادة داخلية ضيف الـ CA." }
+      }
+    },
+    {
+      id: "debug-on", pb: "info-disclosure", langs: ["py", "php", "js", "ts", "env", "yml", "txt"],
+      rx: /(?:^[ \t]*DEBUG[ \t]*=[ \t]*True|app\.run\([^)]*debug\s*=\s*True|APP_DEBUG\s*=\s*true|WP_DEBUG[^\n]*true|display_errors\s*=\s*(?:On|1|true)|error_reporting\s*\(\s*E_ALL\s*\)\s*;?\s*ini_set\([^)]*display_errors)/gim,
+      what: "وضع التطوير (debug) شغال. في الوضع ده التطبيق بيوري تفاصيل الأخطاء: مسارات الملفات، أسماء الجداول، وأحيانًا المتغيرات والقيم.",
+      why: "أي خطأ بسيط في الإدخال بيطلّع للمهاجم خريطة النظام: النسخ، المسارات، الاستعلامات. ده اللي بيحوّل خطأ عادي لثغرة قابلة للاستغلال.",
+      impact: "تسريب تفاصيل داخلية بتسهّل اختراق أعمق، وكشف أسرار في صفحات الأخطاء.",
+      by: {
+        py: { before: "DEBUG = True\nALLOWED_HOSTS = ['*']", after: "DEBUG = os.environ.get('DJANGO_DEBUG', '0') == '1'\nALLOWED_HOSTS = ['app.example.com']", fw: "Django: DEBUG من env وبيكون False على السيرفر. ولازم ALLOWED_HOSTS تكون محددة." },
+        php: { before: "define('WP_DEBUG', true);\nini_set('display_errors', 'On');", after: "define('WP_DEBUG', false); // أو من wp-config بره الريبو\nini_set('display_errors', 'Off');", fw: "Laravel: <code>APP_DEBUG=false</code> في .env على السيرفر. WordPress: WP_DEBUG false، و WP_DEBUG_DISPLAY false مع WP_DEBUG_LOG true." },
+        env: { before: "APP_DEBUG=true\nAPP_ENV=local", after: "APP_DEBUG=false\nAPP_ENV=production", fw: "Laravel: خلي .env على السيرفر بـ APP_DEBUG=false، وامسح الكاش بعد التغيير: <code>php artisan config:cache</code>." },
+        js: { before: "app.use(errorHandler({ dumpExceptions: true, showStack: true }));", after: "app.use(errorHandler({ dumpExceptions: false, showStack: false }));", fw: "Express: في الإنتاج ابعت رسالة عامة للمستخدم، وسجّل التفاصيل في اللوج بس." },
+        any: { before: "debug = true", after: "debug = false  # في الإنتاج", fw: "خلي وضع التطوير مقصور على جهازك، ومفعّلش على السيرفر." }
+      }
+    },
+    {
+      id: "cors-any", pb: "cors", langs: ["js", "ts", "php", "py", "java", "env", "yml"],
+      rx: /(?:origin\s*:\s*['"]\*['"][^\n]*credentials\s*:\s*true|credentials\s*:\s*true[^\n]*origin\s*:\s*['"]\*['"]|Access-Control-Allow-Origin\s*:?\s*['"]?\*['"]?[^\n]*Access-Control-Allow-Credentials\s*:?\s*true|Access-Control-Allow-Credentials\s*:?\s*true[^\n]*Access-Control-Allow-Origin\s*:?\s*['"]?\*)/g,
+      what: "إعداد CORS بيسمح لأي موقع (نجمة) يبعت طلبات ومعاه الكوكيز أو التوكن بتاع المستخدم.",
+      why: "أي موقع يفتحه المستخدم — حتى لو مالوش علاقة بيك — يقدر يقرا بياناته من الـ API بتاعك وهو مسجّل دخول، من غير ما ياخد باله.",
+      impact: "قراءة بيانات المستخدمين من متصفحاتهم، وتنفيذ عمليات باسمهم من موقع تاني.",
+      by: {
+        js: { before: "app.use(cors({ origin: '*', credentials: true }));", after: "app.use(cors({ origin: ['https://app.example.com'], credentials: true }));", fw: "Express: قائمة أصول مسموحة صريحة، ولو مش محتاج credentials خليها false — ساعتها النجمة مسموحة." },
+        php: { before: "header('Access-Control-Allow-Origin: *');\nheader('Access-Control-Allow-Credentials: true');", after: "header('Access-Control-Allow-Origin: https://app.example.com');\nheader('Vary: Origin');", fw: "Laravel: <code>config/cors.php</code> → <code>'allowed_origins' => ['https://app.example.com']</code>، و <code>supports_credentials</code> true مع أصل محدد بس." },
+        py: { before: "CORS(app, origins='*', supports_credentials=True)", after: "CORS(app, origins=['https://app.example.com'], supports_credentials=True)", fw: "Django: <code>CORS_ALLOWED_ORIGINS</code> بقائمة صريحة، و <code>CORS_ALLOW_CREDENTIALS = True</code> معاها." },
+        any: { before: "Access-Control-Allow-Origin: * + credentials", after: "Access-Control-Allow-Origin: https://app.example.com", fw: "حدد الأصول المسموحة بالاسم، متستخدمش النجمة مع credentials." }
+      }
+    },
+    {
+      id: "weak-hash", pb: "weak-hashing", langs: ["php", "js", "ts", "py", "java", "cs", "rb"],
+      rx: /\b(?:md5|sha1)\s*\(\s*(?:\$|request|req\.|password|passwd|pwd|user|params|body)|\bhashlib\.(?:md5|sha1)\s*\(|MessageDigest\.getInstance\s*\(\s*["'](?:MD5|SHA-?1)["']/gi,
+      what: "كلمة السر بتتخزن بعد تشفير سريع (MD5 أو SHA-1). الخوارزميات دي معمولة للسرعة، وده بالظبط اللي بيخلي كسرها رخيص.",
+      why: "بطاقة رسوميات واحدة بتجرّب مليارات التخمينات في الثانية. لو قاعدة البيانات اتسربت، كلمات السر بتبقى مقروءة في ساعات.",
+      impact: "تسريب كلمات سر المستخدمين، واستخدامها في حساباتهم على مواقع تانية (لأن الناس بتعيدها).",
+      by: {
+        php: { before: "$hash = md5($password);", after: "$hash = password_hash($password, PASSWORD_DEFAULT); // bcrypt\nif (password_verify($input, $hash)) { /* ok */ }", fw: "Laravel: <code>Hash::make($password)</code> و <code>Hash::check()</code> — بيستخدم bcrypt/argon لوحده." },
+        js: { before: "const hash = crypto.createHash('md5').update(password).digest('hex');", after: "const hash = await bcrypt.hash(password, 12); // bcrypt أو argon2", fw: "Express: <code>bcrypt</code> أو <code>argon2</code>. مفيش سبب تستخدم MD5 لكلمة سر." },
+        py: { before: "hashlib.md5(password.encode()).hexdigest()", after: "from django.contrib.auth.hashers import make_password\nhash = make_password(password)  # أو bcrypt.hashpw", fw: "Django: <code>make_password</code> و <code>check_password</code>. Flask: <code>werkzeug.security.generate_password_hash</code>." },
+        any: { before: "md5(password)", after: "bcrypt / argon2 (password_hash في PHP)", fw: "استخدم bcrypt أو argon2id، ومتعملش hash سريع لكلمة سر أبدًا." }
+      }
+    },
+    {
+      id: "cmd-injection", pb: "command-injection", langs: ["php", "js", "ts", "py", "rb"],
+      rx: /\b(?:exec|shell_exec|system|passthru|popen)\s*\(\s*[^)'"]*(?:\$|req\.|params|body)|child_process\.exec(?:Sync)?\s*\([^)]*\+|\bexec\s*\(\s*["'`][^"'`]*["'`]\s*\+|\bexec\s*\(\s*`[^`]*\$\{/g,
+      skip: (m, line) => /\bexecFile\b|\bspawn\s*\(/.test(line) && !/\bexec\s*\(/.test(line),
+      what: "أمر نظام بيتجمّع من نص + قيمة جاية من المستخدم. الـ shell بيفهم الرموز الخاصة (;, |, &&) وبيشغّل اللي بعدها كأمر تاني.",
+      why: "حقل واحد ممكن يتحول لتنفيذ أوامر على السيرفر: قراءة /etc/passwd، أو تحميل سكربت وتشغيله.",
+      impact: "تنفيذ أوامر على السيرفر بصلاحيات التطبيق، وممكن الوصول لسيطرة كاملة.",
+      by: {
+        php: { before: "exec(\"ping -c 1 \" . $_GET['host']);", after: "$host = escapeshellarg($_GET['host']);\nexec(\"ping -c 1 \" . $host);\n// الأفضل: proc_open مع مصفوفة معاملات بدون shell", fw: "Laravel: استخدم <code>Process::run(['ping', '-c', '1', $host])</code> — معاملات كمصفوفة، مفيش shell." },
+        js: { before: "exec(`ping -c 1 ${req.query.host}`);", after: "execFile('ping', ['-c', '1', req.query.host]);", fw: "Node: <code>execFile</code> أو <code>spawn</code> بمعاملات كمصفوفة. ولو تقدر، استبدل الأمر بمكتبة." },
+        py: { before: "os.system(\"ping -c 1 \" + host)", after: "subprocess.run([\"ping\", \"-c\", \"1\", host], shell=False, check=True)", fw: "Python: <code>subprocess.run</code> بقائمة معاملات و <code>shell=False</code>، وتحقق من شكل الـ host بـ regex." },
+        any: { before: "exec(\"cmd \" + input)", after: "execFile(\"cmd\", [input])", fw: "شيل الـ shell من المعادلة: معاملات كمصفوفة، وقائمة بيضاء للقيم المسموحة." }
+      }
+    },
+    {
+      id: "deserialize", pb: "deserialization", langs: ["php", "py", "java", "rb"],
+      rx: /\bunserialize\s*\(\s*\$|\bpickle\.loads?\s*\(|\byaml\.load\s*\([^)]*\)(?!\s*,\s*Loader)|\bObjectInputStream\b|\bMarshal\.load\s*\(/g,
+      skip: (m, line) => /SafeLoader|safe_load|Loader\s*=/.test(line),
+      what: "بيانات جاية من بره بتتحوّل لكائنات بلغة البرمجة نفسها (unserialize / pickle / yaml.load). ده مش تحويل بيانات، ده تنفيذ كود مخفي جوه البيانات.",
+      why: "المهاجم يبعت نص متسلسل مخصوص، واللغة بتبني منه كائنات — والكائنات دي بتشغّل دوال جوه الكود بتاعك من غير ما تكتبها.",
+      impact: "تنفيذ كود عن بُعد على السيرفر، بنفس صلاحيات التطبيق.",
+      by: {
+        php: { before: "$data = unserialize($_COOKIE['prefs']);", after: "$data = json_decode($_COOKIE['prefs'], true); // JSON مش كائنات PHP", fw: "Laravel: استخدم <code>json_decode</code> أو الـ session. لو لازم unserialize، حدد <code>allowed_classes => false</code>." },
+        py: { before: "obj = pickle.loads(request.body)", after: "obj = json.loads(request.body)", fw: "Django: JSON بدل pickle. ولو لازم yaml استخدم <code>yaml.safe_load</code>." },
+        java: { before: "ObjectInputStream ois = new ObjectInputStream(input);\nObject o = ois.readObject();", after: "// JSON (Jackson/Gson) بدل Java serialization\nMyDto dto = mapper.readValue(input, MyDto.class);", fw: "Java: اقفل ObjectInputStream خالص، واستخدم Jackson مع <code>enableDefaultTyping</code> مقفول." },
+        any: { before: "unserialize(userInput)", after: "json.parse(userInput)", fw: "بدّل الصيغة لـ JSON، ولو لازم yaml استخدم safe_load." }
+      }
+    },
+    {
+      id: "open-redirect", pb: "open-redirect", langs: ["php", "js", "ts", "py", "java"],
+      rx: /(?:header\s*\(\s*["']Location:\s*["']\s*\.\s*\$|res\.redirect\s*\(\s*(?:req|request)\.|redirect\s*\(\s*request\.(?:GET|args|params))/g,
+      what: "التحويل (redirect) بياخد العنوان من المستخدم من غير ما يتأكد إنه عنوان داخلي.",
+      why: "المهاجم يبعت لينك سليم على دومينك بيحوّل لموقعه: المستخدم يشوف اسمك في اللينك ويدخل بياناته هناك.",
+      impact: "حملات تصيّد باسم الدومين بتاعك، وسرقة توكنات في مسارات OAuth.",
+      by: {
+        php: { before: "header('Location: ' . $_GET['next']);", after: "$next = $_GET['next'] ?? '/';\nif (!preg_match('#^/[^/]#', $next)) $next = '/';\nheader('Location: ' . $next);", fw: "Laravel: <code>redirect()->to($path)</code> مع التحقق إن المسار نسبي، أو <code>URL::isValidUrl</code> ضد قائمة أصولك." },
+        js: { before: "res.redirect(req.query.next);", after: "const next = req.query.next || '/';\nres.redirect(next.startsWith('/') && !next.startsWith('//') ? next : '/');", fw: "Express: اقبل مسارات نسبية بس (بتبدأ بـ / ومش //)، أو طابق الدومين مع قائمة مسموحة." },
+        any: { before: "redirect(userInput)", after: "redirect(allowlistedPath(userInput))", fw: "اقبل مسار نسبي بس، أو طابق الدومين ضد قائمة أصولك." }
+      }
+    },
+    {
+      id: "auth-missing", pb: "broken-access", langs: ["js", "ts", "php", "py"],
+      perFile: true,
+      what: "المسار ده بيعمل عملية على البيانات (إضافة/تعديل/حذف) أو بيفتح صفحة إدارة، ومفيش في الملف كله أي تحقق من الصلاحية أو تسجيل الدخول.",
+      why: "المسار شغال لأي حد يعرف اللينك. مش محتاج يخمّن كلمة سر — بيكتب العنوان وياخد البيانات.",
+      impact: "أي زائر يقرا أو يعدّل أو يمسح بيانات، من غير حساب ومن غير أثر.",
+      by: {
+        js: { before: "app.get('/api/users', async (req, res) => {\n  res.json(await db.users.findMany());\n});", after: "app.get('/api/users', requireAuth, requireRole('admin'), async (req, res) => {\n  res.json(await db.users.findMany());\n});", fw: "Express: middleware للتحقق (<code>requireAuth</code>) على كل راوتر إداري، مش على الواجهة بس." },
+        php: { before: "// admin/users.php\n$users = $db->query('SELECT * FROM users')->fetchAll();", after: "// admin/users.php\nrequire __DIR__ . '/../auth.php';\nrequire_role('admin');\n$users = $db->query('SELECT * FROM users')->fetchAll();", fw: "Laravel: <code>Route::middleware(['auth','can:admin'])</code> على المجموعة كلها، مش على صفحة صفحة." },
+        py: { before: "@app.route('/api/users')\ndef users():\n    return jsonify(User.query.all())", after: "@app.route('/api/users')\n@login_required\ndef users():\n    abort_unless(current_user.is_admin, 403)\n    return jsonify(User.query.all())", fw: "Django: <code>@login_required</code> + <code>@permission_required</code>، و DRF: <code>permission_classes=[IsAdminUser]</code>." },
+        any: { before: "route('/api/users', handler)", after: "route('/api/users', requireAuth, handler)", fw: "حط التحقق في طبقة واحدة (middleware / guard) تتطبق على كل المسارات المحمية." }
+      }
+    }
+  ];
+
+  /* ---------- 3) ملفات المفروض متطلعش للسيرفر ---------- */
+  const FILE_RULES = [
+    {
+      id: "file-env", pb: "hardcoded-secrets", sev: "high", title: "ملف .env جوّه الملف المرفوع",
+      test: (n) => /(^|\/)\.env(\.|$)/i.test(n) && !/\.env\.(example|sample|template|dist)$/i.test(n),
+      what: "ملف .env فيه إعدادات المشروع وأسراره (كلمات سر قاعدة البيانات، مفاتيح API، مفاتيح تشفير) موجود جوه الملف اللي هيرفع على السيرفر.",
+      why: "لو السيرفر قدّم الملف ده لأي حد يطلب المسار، كل أسرار التطبيق بتتكشف في طلب واحد. ملف .env غالبًا مش محمي على السيرفرات اللي مش مضبوطة.",
+      impact: "تسريب كل أسرار التطبيق مرة واحدة: قاعدة البيانات، مفاتيح الدفع، ومفاتيح التشفير.",
+      fix: ["امسح الملف من الملف المرفوع نهائيًا، وخليه على السيرفر بس.",
+        "ضيف .env لـ .gitignore، واعمل .env.example فيه أسماء المتغيرات من غير قيم.",
+        "على Apache/Nginx: امنع الوصول لأي ملف يبدأ بنقطة (location ~ /\\. { deny all; }).",
+        "بدّل كل سر كان جوّه الملف ده — اعتبره مكشوف."],
+      refs: ["https://cwe.mitre.org/data/definitions/538.html"]
+    },
+    {
+      id: "file-git", pb: "info-disclosure", sev: "high", title: "مجلد .git متضمن",
+      test: (n) => /(^|\/)\.git\//i.test(n),
+      what: "مجلد .git (تاريخ الريبو بالكامل) موجود جوه الملف اللي هيرفع. المجلد ده فيه كل نسخة من كل ملف، وكل سر اتشال من الكود.",
+      why: "أدوات بتسحب .git من المواقع وبتطلّع منه الكود كامل، وأي كلمة سر أو مفتاح اتشال من الملف الحالي لكنه لسه في التاريخ.",
+      impact: "كشف الكود المصدري كامل، وأي سر كان مكتوب في أي نسخة قديمة.",
+      fix: ["امسح .git من الملف المرفوع قبل النشر.", "لو اترفع بالفعل، امسحه من السيرفر وبدّل كل سر ظهر في تاريخ الريبو."],
+      refs: ["https://cwe.mitre.org/data/definitions/527.html"]
+    },
+    {
+      id: "file-dump", pb: "info-disclosure", sev: "critical", title: "نسخة احتياطية أو ملف قاعدة بيانات",
+      test: (n) => /\.(sql|sqlite|sqlite3|db|dump|bak|backup|old|orig|swp)$/i.test(n) || /\.(tar|tar\.gz|tgz|rar|7z)$/i.test(n),
+      what: "ملف نسخة احتياطية أو تصدير قاعدة بيانات جوه الملف المرفوع. الملفات دي بتبقى غالبًا من غير أي حماية.",
+      why: "طلب واحد على المسار ده بينزّل كل بيانات الموقع: مستخدمين، إيميلات، كلمات سر مشفرة. مفيش تسجيل دخول بيحصل.",
+      impact: "تسريب قاعدة البيانات بالكامل، ومخالفة صريحة لقوانين حماية البيانات.",
+      fix: ["امسح الملفات دي من الملف المرفوع خالص.", "خزّن النسخ الاحتياطية بره مجلد الموقع (S3 خاص أو سيرفر باك أب).", "لو الملف كان متاح على النت، اعتبر البيانات مسرّبة وبدّل كلمات السر."],
+      refs: ["https://cwe.mitre.org/data/definitions/538.html"]
+    },
+    {
+      id: "file-map", pb: "info-disclosure", sev: "low", title: "Source map منشور",
+      test: (n) => /\.map$/i.test(n) && /(\.js\.map|\.css\.map)$/i.test(n),
+      what: "ملف source map بيحتوي على الكود الأصلي قبل الضغط، بأسماء الملفات والتعليقات.",
+      why: "أي حد يفتح أدوات المتصفح بيقرا كودك كامل — أسماء المسارات الداخلية، تعليقات، وأحيانًا إعدادات. ده بيسهّل عليه يدور على ثغرات.",
+      impact: "كشف منطق التطبيق وكود الواجهة كامل، وتسهيل اكتشاف نقاط ضعف.",
+      fix: ["اقفل توليد source map في نسخة الإنتاج (في webpack: devtool: false، وفي Vite: build.sourcemap = false).", "لو محتاجها لتتبع الأخطاء، ارفعها لخدمة تتبع أخطاء مش على الموقع نفسه."],
+      refs: ["https://cwe.mitre.org/data/definitions/540.html"]
+    },
+    {
+      id: "file-key", pb: "hardcoded-secrets", sev: "critical", title: "ملف مفتاح أو شهادة خاصة",
+      test: (n) => /(^|\/)(id_rsa|id_dsa|id_ecdsa|id_ed25519)$/i.test(n) || /\.(pem|key|p12|pfx|jks|keystore)$/i.test(n) || /(^|\/)\.ssh\//i.test(n),
+      what: "ملف مفتاح خاص أو شهادة معاه المفتاح، جوه الملف المرفوع.",
+      why: "المفتاح ده هو الهوية: بيدخل SSH، أو بيفك تشفير الاتصالات، أو بيوقّع توكنات. وجوده في الموقع معناه إن أي حد يقدر ينزّله.",
+      impact: "دخول غير مصرح بيه للسيرفر، أو انتحال هوية التطبيق، أو فك تشفير الاتصالات.",
+      fix: ["امسح الملفات دي من الموقع فورًا.", "اعمل مفاتيح جديدة، لأن القديمة اعتبرها مكشوفة.", "خزّن المفاتيح في secret manager أو صلاحيات ملفات 600 على السيرفر بره مجلد الموقع."],
+      refs: ["https://cwe.mitre.org/data/definitions/321.html"]
+    },
+    {
+      id: "file-admin", pb: "exposed-admin", sev: "medium", title: "لوحة إدارة أو أداة إدارة قواعد بيانات",
+      test: (n) => /(^|\/)(phpmyadmin|adminer|myadmin|pma)(\/|\.|$)/i.test(n) || /(^|\/)(admin|administrator|manage|dashboard)\.(php|asp|aspx|jsp)$/i.test(n) || /(^|\/)wp-admin\//i.test(n),
+      what: "ملف أو مجلد لوحة إدارة (زي phpMyAdmin أو admin.php) موجود جوه الموقع.",
+      why: "لوحة الإدارة على نفس الدومين معناها إن المهاجم مش محتاج يدور على لوحة التحكم — هي في اللينك، وبيبدأ يجرّب عليها كلمات سر من غير ما حد يلاحظ.",
+      impact: "نقطة دخول جاهزة للتخمين والاختراق، ولو كلمة السر ضعيفة الدنيا تخلص.",
+      fix: ["حدّد الوصول للوحة الإدارة بعنوان IP معروف أو VPN.", "فعّل تحقق ثنائي على حساب الأدمن.", "لو phpMyAdmin مش مستخدم على السيرفر، شيله — ده أسهل وأأمن حل."],
+      refs: ["https://cwe.mitre.org/data/definitions/284.html"]
+    },
+    {
+      id: "file-log", pb: "info-disclosure", sev: "medium", title: "ملف لوج منشور",
+      test: (n) => /\.(log|log\.\d+)$/i.test(n) && !/(^|\/)(node_modules|vendor)\//i.test(n),
+      what: "ملف لوج جوه الموقع. اللوجات بتحتوي على مسارات، أخطاء، وأحيانًا توكنات وإيميلات.",
+      why: "أي حد يفتح اللوج بيشوف شكل الطلبات اللي بتفشل، ومسارات داخلية، وأحيانًا كلمات سر أو توكنات اتسجلت بالغلط.",
+      impact: "تسريب معلومات داخلية بتسهّل الاختراق، واحتمال كشف بيانات شخصية في اللوج.",
+      fix: ["امسح ملفات اللوج من مجلد الموقع، وخليها في مسار بره الـ web root.", "أضف فلتر يشيل التوكنات وكلمات السر من اللوجات."],
+      refs: ["https://cwe.mitre.org/data/definitions/532.html"]
+    }
+  ];
+
+  /* ---------- الدرجات ---------- */
+  const SEV_FALLBACK = { critical: 9.1, high: 7.5, medium: 5.3, low: 3.1, info: 0 };
+  const SEV_ORDER = { critical: 5, high: 4, medium: 3, low: 2, info: 1 };
+
+  function ruleVector(pbId) {
+    const p = pbId ? PLAYBOOK.find((x) => x.id === pbId) : null;
+    return p && p.vector ? p.vector : null;
+  }
+
+  function scoreOfFinding(f) {
+    if (f.vector) {
+      const v = parseVector(f.vector);
+      if (v) return cvss(v).score;
+    }
+    return SEV_FALLBACK[f.sev] != null ? SEV_FALLBACK[f.sev] : 5.3;
+  }
+
+  function bandOfFinding(f) {
+    const s = scoreOfFinding(f);
+    return bandOf(s);
+  }
+
+  function sevKeyOf(f) {
+    const s = scoreOfFinding(f);
+    if (s >= 9) return "critical";
+    if (s >= 7) return "high";
+    if (s >= 4) return "medium";
+    if (s > 0) return "low";
+    return "info";
+  }
+
+  /* ---------- 4) عناوين القواعد ---------- */
+  const RULE_TITLE = {
+    "sql-concat": "استعلام SQL متجمّع من نص",
+    "eval-input": "تنفيذ كود من مدخل مستخدم (eval / exec)",
+    "innerhtml": "نص مستخدم بيتحط كـ HTML",
+    "tls-off": "التحقق من شهادة TLS مقفول",
+    "debug-on": "وضع التطوير (debug) شغال",
+    "cors-any": "CORS مفتوح للكل مع الكوكيز",
+    "weak-hash": "كلمة السر متشفرة بـ MD5 / SHA-1",
+    "cmd-injection": "أمر نظام متجمّع من مدخل مستخدم",
+    "deserialize": "بيانات خارجية بتتحول لكائنات (unserialize / pickle)",
+    "open-redirect": "تحويل مفتوح لعنوان من المستخدم",
+    "auth-missing": "مسار إداري من غير تحقق من الصلاحية"
+  };
+
+  /* ---------- 5) جمع النتائج ---------- */
+  function freshRun() {
+    S.findings = []; S.seen = {}; S.perRule = {}; S.deps = []; S.depState = "";
+    S.stats = { files: 0, scanned: 0, bytes: 0, enc: 0, binary: 0, big: 0, skippedDirs: 0 };
+  }
+
+  function push(f) {
+    if (S.findings.length >= MAX_FINDINGS) return;
+    const key = f.ruleId + "|" + f.file + "|" + f.line + "|" + (f.match || "");
+    if (S.seen[key]) return;
+    S.perRule[f.ruleId] = (S.perRule[f.ruleId] || 0) + 1;
+    if (S.perRule[f.ruleId] > MAX_PER_RULE) return;
+    S.seen[key] = 1;
+    S.findings.push(f);
+  }
+
+  /* تعديل ميكانيكي للسطر نفسه لما يكون آمن — عشان «بعد» يبقى السطر بتاعه هو */
+  function fixLine(ruleId, lang, line) {
+    const L = String(line || "");
+    if (!L) return null;
+    let out = L;
+    switch (ruleId) {
+      case "innerhtml":
+        out = L.replace(/\.innerHTML\s*=/, ".textContent =").replace(/\.outerHTML\s*=/, ".textContent =");
+        break;
+      case "tls-off":
+        out = L.replace(/verify\s*=\s*False/, "verify=True")
+          .replace(/CURLOPT_SSL_VERIFYPEER\s*,\s*false/i, "CURLOPT_SSL_VERIFYPEER, true")
+          .replace(/CURLOPT_SSL_VERIFYHOST\s*,\s*0/, "CURLOPT_SSL_VERIFYHOST, 2")
+          .replace(/rejectUnauthorized\s*:\s*false/, "rejectUnauthorized: true")
+          .replace(/InsecureSkipVerify\s*:\s*true/, "InsecureSkipVerify: false")
+          .replace(/NODE_TLS_REJECT_UNAUTHORIZED\s*[=:]\s*['"]?0['"]?/, 'NODE_TLS_REJECT_UNAUTHORIZED = "1"');
+        break;
+      case "debug-on":
+        out = L.replace(/DEBUG\s*=\s*True/, "DEBUG = False")
+          .replace(/APP_DEBUG\s*=\s*true/i, "APP_DEBUG=false")
+          .replace(/debug\s*=\s*True/, "debug=False")
+          .replace(/display_errors\s*=\s*(On|1|true)/i, "display_errors = Off")
+          .replace(/WP_DEBUG([^\n]*?)true/, "WP_DEBUG$1false");
+        break;
+      case "cors-any":
+        out = L.replace(/origin\s*:\s*['"]\*['"]/, "origin: ['https://your-domain.com']")
+          .replace(/(Access-Control-Allow-Origin['"]?\s*[,:]\s*)['"]?\*['"]?/, "$1https://your-domain.com");
+        break;
+    }
+    return out !== L ? out : null;
+  }
+
+  /* مفتاح/كلمة سر في سطر إحالة: نحوّلها لمتغير بيئة بنفس اسم المفتاح */
+  function envFix(lang, line) {
+    const L = String(line || "");
+    if (lang === "env") {
+      const m2 = L.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.+)$/);
+      if (m2) return m2[1] + "=  # القيمة تتقرا من إعدادات السيرفر مش من الملف";
+      return null;
+    }
+    const m = L.match(/([A-Za-z_$][A-Za-z0-9_$]*)\s*([:=])\s*["']([^"']{6,})["']/);
+    if (!m) return null;
+    if (/process\.env|os\.environ|getenv|ENV\[/.test(L)) return null;
+    const key = m[1].replace(/^\$/, "").replace(/([a-z0-9])([A-Z])/g, "$1_$2").toUpperCase();
+    const DQ = String.fromCharCode(34), SQ = String.fromCharCode(39);
+    const lit = new RegExp("[" + DQ + SQ + "]" + m[3].replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "[" + DQ + SQ + "]");
+    if (!lit.test(L)) return null;
+    if (lang === "php") return L.replace(lit, "getenv('" + key + "')");
+    if (lang === "py") return L.replace(lit, 'os.environ["' + key + '"]');
+    if (lang === "rb") return L.replace(lit, "ENV['" + key + "']");
+
+    return L.replace(lit, "process.env." + key);
+  }
+
+  function mkFinding(rule, file, line, snippet, lang, match) {
+    const pv = ruleVector(rule.pb);
+    const by = (rule.by && (rule.by[lang] || rule.by.any)) || { before: snippet, after: "", fw: "" };
+    const pb = rule.pb ? PLAYBOOK.find((p) => p.id === rule.pb) : null;
+    /* «قبل» هو السطر اللي في ملفه بالفعل؛ «بعد» تعديل عليه لو ينفع، وإلا الشكل الصح بلغة الملف */
+    const actual = String(snippet || "").trim() || by.before;
+    const shown = actual.length > 400 ? actual.slice(0, 400) + " …" : actual;
+    let fixed = fixLine(rule.id, lang, shown);
+    if (!fixed && /^secret-/.test(rule.id)) fixed = envFix(lang, shown);
+    const exactFix = !!fixed;
+    if (!fixed) fixed = by.after;
+    return {
+      ruleId: rule.id,
+      title: RULE_TITLE[rule.id] || rule.label || rule.title || rule.id,
+      file, line, lang, snippet: shown, match: match || "",
+      sev: rule.sev || (pv ? null : "high"),
+      /* القواعد اللي ليها درجة صريحة (ملفات) بتاخد درجتها، مش درجة نوع الثغرة */
+      vector: rule.sev ? null : (pv ? vectorOf(pv) : null),
+      pbId: rule.pb || null,
+      cwe: (pb && pb.cwe) || null,
+      explain: rule.what,
+      why: rule.why,
+      impact: rule.impact,
+      before: shown, after: fixed, exactFix, fw: by.fw || "",
+      refs: rule.refs || null,
+      fixSteps: rule.fix || null
+    };
+  }
+
+  /* ---------- 6) فحص نص ملف ---------- */
+  function scanText(name, text, lang) {
+    if (!text || text.length < 4) return;
+    const perFile = {};
+
+    SECRET_RULES.forEach((rule) => {
+      rule.rx.lastIndex = 0;
+      let m, n = 0;
+      while ((m = rule.rx.exec(text)) && n < MAX_SECRET_PER_FILE) {
+        const at = firstVisible(text, m.index);
+        const line = lineAt(text, at);
+        const lt = lineText(text, at);
+        if (rule.skip && rule.skip(m, lt)) continue;
+        /* الأسرار العامة: لازم القيمة نفسها تكون مش شكلها قيمة وهمية */
+        if (rule.id === "secret-generic") {
+          const v = m[2];
+          if (v.length < 10 && entropy(v) < 3.0) continue;
+        }
+        const f = mkFinding(rule, name, line, lt, lang, m[1] || m[0]);
+        push(f);
+        n++;
+      }
+    });
+
+    PATTERN_RULES.forEach((rule) => {
+      if (rule.perFile) return;
+      if (rule.langs && rule.langs.length && rule.langs.indexOf(lang) < 0) return;
+      rule.rx.lastIndex = 0;
+      let m, n = 0;
+      while ((m = rule.rx.exec(text)) && n < 6) {
+        const at = firstVisible(text, m.index);
+        const line = lineAt(text, at);
+        const lt = lineText(text, at);
+        if (rule.skip && rule.skip(m, lt)) continue;
+        const key = rule.id + line;
+        if (perFile[key]) continue;
+        perFile[key] = 1;
+        push(mkFinding(rule, name, line, lt, lang, m[0]));
+        n++;
+      }
+    });
+  }
+
+  /* مسار إداري من غير أي تحقق — القاعدة دي على مستوى الملف كله */
+  function scanAuthMissing(name, text, lang) {
+    if (!/(^|\/)(node_modules|vendor|dist|build)\//.test(name) && !/node_modules|vendor/.test(name)) { /* ok */ } else return;
+    if (["js", "ts", "php", "py"].indexOf(lang) < 0) return;
+    if (text.length > 400000) return;
+    const AUTH = /\b(requireAuth|isAuthenticated|ensureLoggedIn|ensureAuth|login_required|permission_required|IsAdminUser|IsAuthenticated|authenticate|authorize|checkAuth|requireRole|can:|is_admin|current_user|req\.user|->middleware|@PreAuthorize|jwt\.verify|passport)\b/;
+    if (AUTH.test(text)) return;
+    const ROUTE = /(?:app|router|route)\.(?:get|post|put|patch|delete|all)\s*\(\s*['"`]([^'"`]+)['"`]|Route::(?:get|post|put|delete|resource)\s*\(\s*['"]([^'"]+)['"]|@app\.route\s*\(\s*['"]([^'"]+)['"]|@router\.(?:get|post|put|delete)\s*\(\s*['"]([^'"]+)['"]/g;
+    let m, first = null;
+    while ((m = ROUTE.exec(text))) {
+      const path = m[1] || m[2] || m[3] || m[4] || "";
+      if (/\/(admin|dashboard|manage|internal|users|billing|settings)/i.test(path)) { first = m.index; break; }
+    }
+    if (first == null) return;
+    const rule = PATTERN_RULES.find((r) => r.id === "auth-missing");
+    const line = lineAt(text, first);
+    const f = mkFinding(rule, name, line, lineText(text, first), lang, "route");
+    f.explain = rule.what + " المسار اللي في السطر ده (" + (lineText(text, first).slice(0, 90)) + ") محتاج مراجعة: لو التحقق حاصل في طبقة تانية (middleware عام أو فلتر)، يبقى ده إنذار كاذب ونتجاهله.";
+    push(f);
+  }
+
+  /* ---------- 7) الاعتماديات ---------- */
+  function parseDeps(name, text) {
+    const out = [];
+    const b = BASE(name).toLowerCase();
+    const add = (n, v, eco) => {
+      if (!n || !v) return;
+      if (!/^\d+\.\d+/.test(v)) return;
+      out.push({ name: n, version: v.replace(/[^0-9A-Za-z.\-+]/g, ""), eco, file: name });
+    };
+    if (b === "package.json") {
+      try {
+        const j = JSON.parse(text);
+        ["dependencies", "devDependencies", "peerDependencies"].forEach((k) => {
+          Object.keys(j[k] || {}).forEach((n) => {
+            const v = String(j[k][n]).replace(/^[\^~>=<\s]+/, "").split(" ")[0];
+            add(n, v, "npm");
+          });
+        });
+      } catch (e) {}
+    } else if (b === "requirements.txt") {
+      text.split("\n").forEach((line) => {
+        const t = line.trim();
+        if (!t || t[0] === "#") return;
+        const m = t.match(/^([A-Za-z0-9_.\-]+)(?:\[[^\]]*\])?\s*==\s*([0-9][0-9A-Za-z.\-]*)/);
+        if (m) add(m[1], m[2], "PyPI");
+      });
+    } else if (b === "composer.json") {
+      try {
+        const j = JSON.parse(text);
+        [j.require || {}, j["require-dev"] || {}].forEach((obj) => {
+          Object.keys(obj).forEach((n) => {
+            if (n === "php" || n.indexOf("/") < 0) return;
+            add(n, String(obj[n]).replace(/^[\^~>=<\s]+/, ""), "Packagist");
+          });
+        });
+      } catch (e) {}
+    } else if (b === "gemfile") {
+      text.split("\n").forEach((line) => {
+        const m = line.match(/^\s*gem\s+['"]([^'"]+)['"]\s*,\s*['"][~><=\s]*([0-9][^'"]*)['"]/);
+        if (m) add(m[1], m[2].trim(), "RubyGems");
+      });
+    } else if (b === "go.mod") {
+      text.split("\n").forEach((line) => {
+        const m = line.match(/^\s*([a-z0-9.\-]+\/[a-z0-9.\-\/]+)\s+v([0-9][^\s]*)/i);
+        if (m) add(m[1], m[2], "Go");
+      });
+    }
+    return out;
+  }
+
+  async function osvOne(dep) {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 12000);
+    try {
+      const res = await fetch("https://api.osv.dev/v1/query", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ package: { name: dep.name, ecosystem: dep.eco }, version: dep.version }),
+        signal: ctrl.signal
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const j = await res.json();
+      return Array.isArray(j.vulns) ? j.vulns : [];
+    } finally { clearTimeout(t); }
+  }
+
+  function vulnScore(v) {
+    let best = 0;
+    const sev = (v.database_specific && v.database_specific.severity) || "";
+    const map = { CRITICAL: 9.1, HIGH: 7.5, MODERATE: 5.3, MEDIUM: 5.3, LOW: 3.1 };
+    if (map[String(sev).toUpperCase()]) best = map[String(sev).toUpperCase()];
+    (v.severity || []).forEach((s) => {
+      if (s && s.score) {
+        const parsed = parseVector(s.score);
+        if (parsed) best = Math.max(best, cvss(parsed).score);
+      }
+    });
+    return best || 7.5;
+  }
+
+  /* مقارنة نسخ بسيطة: 1.10.0 أكبر من 1.9.9، والبيتا مش نسخة مستقرة */
+  function cmpVer(a, b) {
+    const pa = String(a).split(/[.\-+]/), pb = String(b).split(/[.\-+]/);
+    for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+      const x = pa[i], y = pb[i];
+      if (x === undefined) return -1;
+      if (y === undefined) return 1;
+      if (/^\d+$/.test(x) && /^\d+$/.test(y)) { if (+x !== +y) return +x - +y; }
+      else { const s = String(x).localeCompare(String(y)); if (s) return s; }
+    }
+    return 0;
+  }
+  function pickFixed(list) {
+    const stable = list.filter((v) => !/-(alpha|beta|rc|pre|next|canary|dev)/i.test(v));
+    const pool = stable.length ? stable : list;
+    return pool.reduce((a, b) => (a && cmpVer(a, b) >= 0 ? a : b), "");
+  }
+
+  function vulnVector(v) {
+    let best = null, bestScore = -1;
+    (v.severity || []).forEach((s) => {
+      if (s && s.score) {
+        const p = parseVector(s.score);
+        if (p) { const sc = cvss(p).score; if (sc > bestScore) { bestScore = sc; best = s.score; } }
+      }
+    });
+    return best;
+  }
+
+  function fixedVersionOf(v, dep) {
+    let fixed = "";
+    (v.affected || []).forEach((a) => {
+      if (a.package && a.package.name && a.package.name.toLowerCase() !== dep.name.toLowerCase()) return;
+      (a.ranges || []).forEach((r) => {
+        (r.events || []).forEach((e) => { if (e.fixed) fixed = e.fixed; });
+      });
+    });
+    return fixed;
+  }
+
+  /* ---------- 8) تشغيل الفحص ---------- */
+  const SKIP_DIR = /(^|\/)(node_modules|vendor|\.git|dist|build|coverage|\.next|\.nuxt|bower_components|\.cache)\//i;
+
+  async function run() {
+    if (!S.file || S.busy) return;
+    if (!document.getElementById("cr-own").checked) {
+      showMsg("لازم تأكد الأول إن الموقع بتاعك أو معاك إذن بفحصه.", "warn");
+      return;
+    }
+    S.busy = true; S.cancel = false; freshRun();
+    const runBtn = document.getElementById("cr-run");
+    const pr = document.getElementById("cr-progress");
+    if (runBtn) { runBtn.disabled = true; runBtn.textContent = "بيفحص..."; }
+    if (pr) pr.hidden = false;
+    showMsg("");
+    const resBox = document.getElementById("cr-results");
+    if (resBox) resBox.hidden = true;
+    setProg(2, "بنقرا فهرس الـ zip...");
+    await tick();
+
+    try {
+      const idx = await readIndex(S.file);
+      S.entries = idx.entries;
+      S.stats.files = idx.entries.length;
+      S.stats.capped = idx.total > idx.entries.length ? idx.total : 0;
+      S.entries.forEach((e) => { if (isTextName(e.name) && !e.enc && e.uncompSize > MAX_SCAN_FILE) S.stats.big++; });
+      if (!S.entries.length) throw new Error("ZIP_EMPTY");
+      setProg(8, "اتقرا " + S.entries.length + " ملف من الفهرس");
+
+      /* ملفات المفروض متطلعش — نتيجة واحدة لكل نوع لكل مجلد */
+      const fileSeen = {};
+      S.entries.forEach((e) => {
+        FILE_RULES.forEach((r) => {
+          if (!r.test(e.name)) return;
+          if (SKIP_DIR.test(e.name) && r.id !== "file-git") return;
+          const top = r.id === "file-git" ? ".git" : e.name.split("/").slice(0, 2).join("/");
+          const k = r.id + "|" + top;
+          if (fileSeen[k]) return;
+          fileSeen[k] = 1;
+          const f = mkFinding(r, e.name, 0, "", "txt", "");
+          f.line = 0;
+          f.explain = r.what;
+          f.why = r.why;
+          f.impact = r.impact;
+          f.fixSteps = r.fix;
+          f.before = "// " + e.name + "  (" + Math.max(1, Math.round(e.uncompSize / 1024)) + " كيلو)";
+          f.after = "// الملف ده يتشال من اللي بيترفع على السيرفر";
+          f.fw = r.fix ? r.fix[0] : "";
+          f.exactFix = true;
+          f.fileRule = true;
+          push(f);
+        });
+      });
+
+      /* فحص نص الكود */
+      const list = S.entries.filter((e) => isTextName(e.name) && !e.enc && e.uncompSize > 0 && e.uncompSize <= MAX_SCAN_FILE);
+      const total = list.length;
+      let done = 0, bytes = 0;
+      const depFiles = [];
+
+      for (let i = 0; i < list.length; i++) {
+        if (S.cancel) throw new Error("CANCELLED");
+        const e = list[i];
+        if (SKIP_DIR.test(e.name)) { S.stats.skippedDirs++; done++; continue; }
+        if (bytes + e.uncompSize > MAX_SCAN_TOTAL) { S.stats.big++; done++; continue; }
+        let bytesArr;
+        try { bytesArr = await entryBytes(S.file, e); }
+        catch (err) { S.stats.binary++; done++; continue; }
+        if (looksBinary(bytesArr)) { S.stats.binary++; done++; continue; }
+        bytes += bytesArr.length;
+        S.stats.bytes = bytes;
+        S.stats.scanned++;
+        const text = new TextDecoder("utf-8", { fatal: false }).decode(bytesArr);
+        const lang = langOf(e.name);
+        scanText(e.name, text, lang);
+        scanAuthMissing(e.name, text, lang);
+        const base = BASE(e.name).toLowerCase();
+        if (base === "package.json" || base === "requirements.txt" || base === "composer.json" || base === "gemfile" || base === "go.mod") {
+          depFiles.push({ name: e.name, text });
+        }
+        done++;
+        if (i % 6 === 0) {
+          setProg(10 + (80 * done) / Math.max(1, total), "بيفحص " + done + " من " + total + " ملف");
+          await tick();
+        }
+      }
+
+      /* الاعتماديات */
+      const seenDep = {};
+      depFiles.forEach((d) => parseDeps(d.name, d.text).forEach((p) => {
+        const k = p.eco + ":" + p.name + ":" + p.version;
+        if (seenDep[k]) return;
+        seenDep[k] = 1;
+        S.deps.push(p);
+      }));
+
+      if (S.deps.length) {
+        setProg(92, "بيسأل OSV عن " + S.deps.length + " مكتبة...");
+        await tick();
+        const deps = S.deps.slice(0, OSV_MAX_PKGS);
+        let netErr = "";
+        const results = [];
+        for (let i = 0; i < deps.length; i += 3) {
+          const chunk = deps.slice(i, i + 3);
+          const got = await Promise.all(chunk.map((d) => osvOne(d).catch((err) => { netErr = String(err && err.message || err); return null; })));
+          got.forEach((v, j) => { if (v) results.push({ dep: chunk[j], vulns: v }); });
+          setProg(92 + (6 * (i + chunk.length)) / deps.length, "بيسأل OSV... " + (i + chunk.length) + "/" + deps.length);
+          await tick();
+        }
+        if (netErr && !results.length) {
+          S.depState = "net";
+          showMsg("تعذّر الوصول لـ OSV (" + esc(netErr) + "). قسم المكتبات القديمة اتخطى — الأداة مش هتخمّن ثغرات من غير مصدر. باقي الفحص اتعمل عادي.", "warn");
+        } else {
+          S.depState = "ok";
+          results.forEach((r) => {
+            if (!r.vulns.length) return;
+            let worstV = null, worst = -1;
+            r.vulns.forEach((v) => { const sc = vulnScore(v); if (sc > worst) { worst = sc; worstV = v; } });
+            if (worst < 0) worst = 7.5;
+            const worstVec = (worstV && vulnVector(worstV)) || null;
+            const ids = r.vulns.map((v) => v.id);
+            const fixed = pickFixed(r.vulns.map((v) => fixedVersionOf(v, r.dep)).filter(Boolean));
+            const f = {
+              ruleId: "dep-" + r.dep.name,
+              title: "مكتبة قديمة فيها ثغرات معروفة: " + r.dep.name + "@" + r.dep.version,
+              file: r.dep.file, line: 0, lang: "json", snippet: "",
+              sev: null,
+              vector: (worstVec && parseVector(worstVec)) ? worstVec : worst >= 9 ? "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H" : worst >= 7 ? "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N" : "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+              pbId: "unpatched-services", cwe: "CWE-1104",
+              explain: "النسخة " + r.dep.version + " من " + r.dep.name + " فيها " + r.vulns.length + " ثغرة معروفة ومعلنة: " + ids.slice(0, 6).join("، ") + (ids.length > 6 ? " وغيرها" : "") + ". الثغرات دي مش تخمين — دي قاعدة OSV الرسمية اللي بتجمع إعلانات المكتبات نفسها.",
+              why: "المكتبة القديمة معناها كود فيه ثغرة معروف للكل، ومكتوب عنه إعلان يقدر أي حد يقراه ويستغله على أي موقع شغّال بالنسخة دي.",
+              impact: "حسب نوع الثغرة: من تسريب بيانات لحد تنفيذ كود، والاستغلال مش محتاج منك حاجة غير إنك لسه على النسخة القديمة.",
+              before: "\"" + r.dep.name + "\": \"" + r.dep.version + "\"",
+              after: "\"" + r.dep.name + "\": \"" + (fixed || "أحدث نسخة") + "\"",
+              fw: "حدّث بـ <code>" + (r.dep.eco === "PyPI" ? "pip install -U " + r.dep.name : r.dep.eco === "Packagist" ? "composer update " + r.dep.name : r.dep.eco === "RubyGems" ? "bundle update " + r.dep.name : "npm install " + r.dep.name + "@latest") + "</code>، وبعدها شغّل التستات. لو التحديث بيكسر حاجة، اقرا إعلان الثغرة — غالبًا فيه نسخة مصغّرة بتقفل الثغرة بس.",
+              refs: ids.slice(0, 5).map((id) => "https://osv.dev/vulnerability/" + id),
+              fixSteps: null,
+              osv: { ids, fixed, count: r.vulns.length },
+              deps: true
+            };
+            push(f);
+          });
+        }
+      } else {
+        S.depState = "none";
+      }
+
+      S.ran = true;
+      setProg(100, "خلص الفحص");
+      render();
+      if (resBox) resBox.hidden = false;
+      const found = S.findings.length;
+      const cappedNote = S.stats.capped
+        ? " الملف فيه " + S.stats.capped + " ملف، والأداة قرت أول " + S.entries.length + " عشان ما تتقلش — قسّم المجلد لو محتاج الباقي."
+        : "";
+      showMsg((found
+        ? "خلص الفحص: " + found + " نتيجة من " + S.stats.scanned + " ملف اتفحص."
+        : "خلص الفحص: " + S.stats.scanned + " ملف اتفحص، ومفيش حاجة من القواعد اللي بنعرفها ظهرت. ده مش معناه إن الكود آمن — اقرا تحت الفحص بيمسك إيه.") + cappedNote,
+        found ? "ok" : "warn");
+      const target = document.getElementById("cr-results");
+      if (target) target.scrollIntoView({ block: "start", behavior: "smooth" });
+    } catch (err) {
+      const msg = String(err && err.message || err);
+      if (msg === "CANCELLED") showMsg("اتلغى الفحص. مفيش أي حاجة اتخزنت.", "warn");
+      else if (msg === "ZIP_EOCD" || msg === "ZIP_CD") showMsg("الملف ده مش zip صالح. اتأكد إنك ضغطت المجلد بصيغة zip (مش rar ولا 7z).", "err");
+      else if (msg === "ZIP_EMPTY") showMsg("الـ zip فاضي — مفيش ملفات جواه.", "err");
+      else if (msg === "ZIP_METHOD") showMsg("فيه ملفات مضغوطة بطريقة الأداة مش بتفكها. أعد ضغط المجلد بـ zip عادي (Deflate).", "err");
+      else showMsg("حصل خطأ أثناء الفحص: " + esc(msg), "err");
+    } finally {
+      S.busy = false;
+      if (runBtn) { runBtn.disabled = false; runBtn.textContent = "ابدأ الفحص"; }
+      const pr2 = document.getElementById("cr-progress");
+      if (pr2 && !S.ran) pr2.hidden = true;
+    }
+  }
+
+  function tick() { return new Promise((r) => setTimeout(r, 0)); }
+
+  /* ---------- 9) العرض ---------- */
+  const stripTags = (s) => String(s || "").replace(/<[^>]+>/g, "");
+
+  function sortedFindings() {
+    return S.findings.slice().sort((a, b) => {
+      const d = scoreOfFinding(b) - scoreOfFinding(a);
+      if (d) return d;
+      return String(a.file).localeCompare(String(b.file));
+    });
+  }
+
+  function card(f, i) {
+    const band = bandOfFinding(f);
+    const s = scoreOfFinding(f);
+    const sev = sevKeyOf(f);
+    const where = f.line ? f.file + ":" + f.line : f.file;
+    const pb = f.pbId ? PLAYBOOK.find((p) => p.id === f.pbId) : null;
+    const hasCode = f.before && f.after && !f.deps && !f.fileRule;
+    return `<details class="cr-item" data-idx="${i}" data-sev="${sev}">
+      <summary>
+        <span class="sev sev-${band.cls}"><span class="n">${s.toFixed(1)}</span> ${esc(band.ar)}</span>
+        <span class="cr-t">
+          <span class="cr-ttl">${esc(f.title)}</span>
+          <span class="cr-where">${esc(where)}${f.lang && f.lang !== "txt" ? " · " + esc(LANG_LABEL[f.lang] || f.lang) : ""}</span>
+        </span>
+        <span class="pb-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span>
+      </summary>
+      <div class="cr-body">
+        <div class="cr-sec"><h4>إيه المشكلة</h4><p>${esc(f.explain).replace(/\n/g, "<br>")}</p></div>
+        <div class="cr-why"><b>ليه ده خطر:</b> ${esc(f.why)}</div>
+        ${hasCode ? `<div class="cr-sec">
+          <h4>السطر الغلط، والسطر الصح</h4>
+          <div class="cr-pair">
+            <div class="cr-code bad">
+              <div class="cr-code-head"><span>قبل</span><span class="mono">${esc(LANG_LABEL[f.lang] || "")}</span><button type="button" data-copy="${i}" data-which="before">نسخ</button></div>
+              <pre dir="ltr">${highlightCode(f.before)}</pre>
+            </div>
+            <div class="cr-code good">
+              <div class="cr-code-head"><span>بعد</span><span class="mono">${esc(LANG_LABEL[f.lang] || "")}</span><button type="button" data-copy="${i}" data-which="after">نسخ</button></div>
+              <pre dir="ltr">${highlightCode(f.after)}</pre>
+            </div>
+          </div>
+          ${f.exactFix ? "" : '<p class="hint" style="margin-top:6px">«بعد» هنا هو الشكل الصح بلغة الملف — ظبّطه على السطر اللي فوق، مش نسخة حرفية منه.</p>'}
+        </div>` : ""}
+        ${f.fw ? `<div class="cr-fw"><b>الحل على الفريمورك:</b> ${f.fw}</div>` : ""}
+        <div class="cr-item-actions">
+          <button class="btn btn-sm btn-primary" type="button" data-add="${i}">أضف للتقرير</button>
+          ${pb ? `<button class="btn btn-sm" type="button" data-pb="${esc(pb.id)}">افتح النوع في دليل الثغرات</button>` : ""}
+          ${f.cwe ? `<span class="tag">${esc(f.cwe)}</span>` : ""}
+          <span class="hint">${esc(f.impact || "")}</span>
+        </div>
+      </div>
+    </details>`;
+  }
+
+  function render() {
+    const res = document.getElementById("cr-results");
+    if (!res) return;
+    const items = sortedFindings();
+    const counts = { critical: 0, high: 0, medium: 0, low: 0, info: 0 };
+    items.forEach((f) => { counts[sevKeyOf(f)]++; });
+
+    const sum = document.getElementById("cr-sum");
+    if (sum) sum.innerHTML = `
+      <div class="c-crit"><span>حرجة</span><b>${counts.critical}</b></div>
+      <div class="c-high"><span>عالية</span><b>${counts.high}</b></div>
+      <div class="c-med"><span>متوسطة</span><b>${counts.medium}</b></div>
+      <div class="c-low"><span>منخفضة</span><b>${counts.low}</b></div>
+      <div class="c-info"><span>معلوماتية</span><b>${counts.info}</b></div>`;
+
+    const chips = document.getElementById("cr-chips");
+    if (chips) {
+      const defs = [["all", "الكل", items.length], ["critical", "حرجة", counts.critical], ["high", "عالية", counts.high],
+        ["medium", "متوسطة", counts.medium], ["low", "منخفضة", counts.low], ["info", "معلوماتية", counts.info]];
+      chips.innerHTML = defs.map(([k, label, n]) =>
+        `<button class="cr-chip" type="button" data-filter="${k}" aria-pressed="${S.filter === k}">${label} (${n})</button>`).join("");
+    }
+
+    const list = document.getElementById("cr-list");
+    if (list) list.innerHTML = items.map(card).join("");
+
+    const empty = document.getElementById("cr-empty");
+    if (empty) {
+      empty.hidden = items.length > 0;
+      if (!items.length) empty.innerHTML = "مفيش نتائج من القواعد اللي الأداة بتعرفها. ده مش تقييم أمان — الكود ممكن يكون فيه ثغرات محتاجة تشغيل الموقع وتجربته.";
+    }
+
+    applyFilter();
+
+    const meta = document.getElementById("cr-meta");
+    if (meta && S.stats) {
+      meta.textContent = S.file ? (S.file.name + " · " + S.stats.scanned + " ملف اتفحص · " + (S.stats.bytes / 1048576).toFixed(1) + " ميجا") : "";
+    }
+
+    renderDeps();
+    renderScope();
+
+    const hint = document.getElementById("cr-add-hint");
+    if (hint) hint.textContent = items.length ? "النتايج بتتحول لثغرات جاهزة في التقرير، بمكانها في الكود وكودها الصح." : "";
+    const addAll = document.getElementById("cr-add-all");
+    if (addAll) addAll.disabled = !items.length;
+  }
+
+  function applyFilter() {
+    const list = document.getElementById("cr-list");
+    if (!list) return;
+    list.querySelectorAll(".cr-item").forEach((el) => {
+      el.hidden = S.filter !== "all" && el.dataset.sev !== S.filter;
+    });
+  }
+
+  function renderDeps() {
+    const box = document.getElementById("cr-deps-card");
+    const body = document.getElementById("cr-deps-body");
+    const state = document.getElementById("cr-deps-state");
+    if (!box || !body) return;
+    if (!S.deps.length) { box.hidden = true; return; }
+    box.hidden = false;
+    if (state) {
+      state.textContent = S.depState === "ok" ? S.deps.length + " مكتبة · OSV اتسأل"
+        : S.depState === "net" ? "OSV مش متاح — القسم ده اتخطى"
+          : "مستني الفحص";
+    }
+    const rows = S.deps.map((d) => {
+      const f = S.findings.find((x) => x.deps && x.title.indexOf(d.name + "@" + d.version) >= 0);
+      if (!f) return `<tr><td class="ltr">${esc(d.name)}</td><td class="ltr">${esc(d.version)}</td><td>—</td><td>—</td></tr>`;
+      const ids = f.osv.ids;
+      return `<tr>
+        <td class="ltr">${esc(d.name)}</td>
+        <td class="ltr">${esc(d.version)}</td>
+        <td>${ids.slice(0, 4).map((id) => `<a href="https://osv.dev/vulnerability/${esc(id)}" target="_blank" rel="noopener">${esc(id)}</a>`).join("<br>")}${ids.length > 4 ? "<br>+" + (ids.length - 4) : ""}</td>
+        <td class="ltr">${esc(f.osv.fixed || "—")}</td>
+      </tr>`;
+    }).join("");
+    body.innerHTML = `<table class="cr-dep-table">
+      <thead><tr><th>المكتبة</th><th>النسخة عندك</th><th>ثغرات معروفة</th><th>أقل نسخة آمنة</th></tr></thead>
+      <tbody>${rows}</tbody></table>`;
+  }
+
+  function renderScope() {
+    const looked = document.getElementById("cr-looked");
+    if (looked && S.stats) {
+      looked.textContent = "اتفحص " + S.stats.scanned + " ملف نصي (" + (S.stats.bytes / 1048576).toFixed(1) + " ميجا) من أصل " + S.stats.files + " ملف في الـ zip. "
+        + (S.stats.skippedDirs ? "اتخطى " + S.stats.skippedDirs + " ملف في node_modules/vendor/dist. " : "")
+        + (S.stats.binary ? "اتخطى " + S.stats.binary + " ملف مش نصي. " : "")
+        + (S.stats.big ? "اتخطى " + S.stats.big + " ملف أكبر من 2 ميجا. " : "")
+        + (S.stats.capped ? "الملف فيه " + S.stats.capped + " ملف، واتقرا أول " + S.stats.files + " بس. " : "");
+    }
+    const miss = document.getElementById("cr-miss");
+    if (miss) {
+      miss.innerHTML = [
+        "ثغرات محتاجة تشغيل الموقع: صلاحيات مكسورة في API شغال (IDOR)، منطق أعمال قابل للتحايل، وتجاوز حدود الدفع.",
+        "ثغرات في إعدادات السيرفر نفسه (Nginx/Apache/IIS) لو مش موجودة في الملف.",
+        "ثغرات في الكود المولّد أو المضغوط (bundles) — الفحص بيقرا الكود المصدري.",
+        "أي حاجة محتاجة تجربة فعلية بطلب HTTP: حقن على بارامتر، رفع ملف، أو تجاوز تسجيل دخول.",
+        "ثغرات المكتبات اللي مش مسجلة في package.json / requirements.txt / composer.json / Gemfile."
+      ].map((x) => "<li>" + esc(x) + "</li>").join("");
+    }
+  }
+
+  /* ---------- 10) التحويل للتقرير ---------- */
+  function toReport(f) {
+    const band = bandOfFinding(f);
+    const fix = [];
+    if (f.fw) fix.push("الحل على الفريمورك: " + stripTags(f.fw));
+    (f.fixSteps || []).forEach((x) => fix.push(x));
+    if (f.deps) fix.push("حدّث المكتبة للنسخة " + (f.osv.fixed || "الأحدث") + " وشغّل التستات.");
+    const desc = [f.explain, "المكان في الكود: " + f.file + (f.line ? " — السطر " + f.line : ""), "ليه ده خطر: " + f.why].join("\n\n");
+    const refs = [];
+    if (f.cwe) refs.push("https://cwe.mitre.org/data/definitions/" + String(f.cwe).replace("CWE-", "") + ".html");
+    (f.refs || []).forEach((r) => refs.push(r));
+    return {
+      title: f.title,
+      asset: f.file + (f.line ? ":" + f.line : ""),
+      desc,
+      impact: f.impact,
+      fix: fix.join("\n"),
+      refs: refs.join("\n"),
+      vector: f.vector || "",
+      pbId: f.pbId,
+      cwe: f.cwe,
+      fixedScore: f.vector ? null : scoreOfFinding(f),
+      source: {
+        kind: "code", tool: "فحص الكود",
+        label: f.ruleId, conf: "exact",
+        file: S.file ? S.file.name : "", at: Date.now()
+      },
+      cr: f.fileRule ? null : {
+        file: f.file, line: f.line, lang: f.lang || "",
+        before: f.before || "", after: f.after || "",
+        fw: f.fw || "", why: f.why || "", exact: !!f.exactFix
+      }
+    };
+  }
+
+  function addFindings(list, msg) {
+    if (!list.length) return;
+    const made = HISN_FINDINGS.addMany(list.map(toReport));
+    toast("اتضافت " + made.length + " ثغرة من فحص الكود للتقرير");
+    switchTab("findings");
+  }
+
+  function addAll() {
+    const items = sortedFindings();
+    if (!items.length) return;
+    if (items.length > 60 && !confirm("هتضيف " + items.length + " ثغرة للتقرير. ده هيكبّر التقرير. نكمل؟")) return;
+    addFindings(items);
+  }
+
+  function addOpen() {
+    const list = document.getElementById("cr-list");
+    if (!list) return;
+    const items = sortedFindings();
+    const picked = [];
+    list.querySelectorAll(".cr-item").forEach((el) => {
+      if (el.open) picked.push(items[+el.dataset.idx]);
+    });
+    if (!picked.length) { toast("افتح النتيجة اللي عايزها الأول (اضغط عليها)"); return; }
+    addFindings(picked);
+  }
+
+  /* ---------- 11) اختيار الملف والأحداث ---------- */
+  function setFile(file) {
+    if (!file) return;
+    if (!/\.zip$/i.test(file.name)) {
+      showMsg("الملف لازم يكون zip. لو عندك المجلد، اضغطه بصيغة zip الأول (على ويندوز: كليك يمين → Send to → Compressed folder).", "err");
+      return;
+    }
+    if (file.size > MAX_ZIP_MB * 1048576) {
+      showMsg("الملف " + (file.size / 1048576).toFixed(0) + " ميجا، والحد " + MAX_ZIP_MB + " ميجا. شيل node_modules و vendor من الـ zip وجرب تاني.", "err");
+      return;
+    }
+    S.file = file; S.ran = false; freshRun();
+    const lab = document.getElementById("cr-file-label");
+    if (lab) lab.textContent = file.name + " · " + (file.size / 1048576).toFixed(2) + " ميجا";
+    const res = document.getElementById("cr-results");
+    if (res) res.hidden = true;
+    const pr = document.getElementById("cr-progress");
+    if (pr) pr.hidden = true;
+    const rst = document.getElementById("cr-reset");
+    if (rst) rst.hidden = false;
+    showMsg("");
+    syncRun();
+  }
+
+  function syncRun() {
+    const own = document.getElementById("cr-own");
+    const btn = document.getElementById("cr-run");
+    if (btn) btn.disabled = !(S.file && own && own.checked) || S.busy;
+  }
+
+  function resetAll() {
+    S.file = null; S.ran = false; S.entries = []; freshRun();
+    const inp = document.getElementById("cr-file-input");
+    if (inp) inp.value = "";
+    const lab = document.getElementById("cr-file-label");
+    if (lab) lab.textContent = "مفيش ملف مختار";
+    const res = document.getElementById("cr-results");
+    if (res) res.hidden = true;
+    const pr = document.getElementById("cr-progress");
+    if (pr) pr.hidden = true;
+    const rst = document.getElementById("cr-reset");
+    if (rst) rst.hidden = true;
+    showMsg("");
+    syncRun();
+  }
+
+  function openPlaybook(id) {
+    if (!id) return;
+    switchTab("playbook");
+    const all = document.querySelector('#pb-filters [data-cat="all"]');
+    if (all) all.click();
+    const s = document.getElementById("pb-search");
+    if (s) { s.value = ""; s.dispatchEvent(new Event("input")); }
+    const el = document.querySelector('.pb-item[data-id="' + id + '"]');
+    if (el) {
+      el.hidden = false;
+      el.open = true;
+      el.scrollIntoView({ block: "start", behavior: "smooth" });
+    }
+  }
+
+  function init() {
+    const zone = document.getElementById("cr-zone");
+    const input = document.getElementById("cr-file-input");
+    if (!zone || !input) return;
+
+    zone.addEventListener("click", () => input.click());
+    zone.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); input.click(); }
+    });
+    input.addEventListener("change", () => { if (input.files && input.files[0]) setFile(input.files[0]); });
+
+    ["dragenter", "dragover"].forEach((ev) => zone.addEventListener(ev, (e) => { e.preventDefault(); zone.classList.add("over"); }));
+    ["dragleave", "drop"].forEach((ev) => zone.addEventListener(ev, (e) => { e.preventDefault(); zone.classList.remove("over"); }));
+    zone.addEventListener("drop", (e) => {
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) setFile(f);
+    });
+
+    const own = document.getElementById("cr-own");
+    if (own) own.addEventListener("change", syncRun);
+
+    const runBtn = document.getElementById("cr-run");
+    if (runBtn) runBtn.addEventListener("click", run);
+
+    const cancel = document.getElementById("cr-cancel");
+    if (cancel) cancel.addEventListener("click", () => { S.cancel = true; });
+
+    const reset = document.getElementById("cr-reset");
+    if (reset) reset.addEventListener("click", resetAll);
+
+    const chips = document.getElementById("cr-chips");
+    if (chips) chips.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-filter]");
+      if (!b) return;
+      S.filter = b.dataset.filter;
+      chips.querySelectorAll("[data-filter]").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.filter === S.filter)));
+      applyFilter();
+    });
+
+    const list = document.getElementById("cr-list");
+    if (list) list.addEventListener("click", (e) => {
+      const cp = e.target.closest("[data-copy]");
+      if (cp) {
+        const f = sortedFindings()[+cp.dataset.copy];
+        if (f) copyText(cp.dataset.which === "before" ? f.before : f.after, "اتنسخ");
+        return;
+      }
+      const add = e.target.closest("[data-add]");
+      if (add) {
+        const f = sortedFindings()[+add.dataset.add];
+        if (f) addFindings([f]);
+        return;
+      }
+      const pb = e.target.closest("[data-pb]");
+      if (pb) { openPlaybook(pb.dataset.pb); return; }
+    });
+
+    const addAllBtn = document.getElementById("cr-add-all");
+    if (addAllBtn) addAllBtn.addEventListener("click", addAll);
+    const addSelBtn = document.getElementById("cr-add-sel");
+    if (addSelBtn) addSelBtn.addEventListener("click", addOpen);
+
+    syncRun();
+  }
+
+  return { init, run, render, state: () => S };
+})();
+
+/* تصدير الموديول عشان أي جزء تاني في الملف يلاقيه */
+window.HISN_CODE = HISN_CODE;
+
+
 
 /* ============================================================================
    التقرير النهائي
@@ -6466,6 +8082,10 @@ const HISN_REPORT = (function () {
         <p>${esc(f.impact || (s == null ? "مش متحدد لحد ما تتفرز الثغرة وتتقيّم." : impactText(parseVector(f.vector) || DEFAULT_VECTOR, band))).replace(/\n/g, "<br>")}</p>
         <p class="p-lbl">الإصلاح</p>
         ${fixItems.length ? `<ol>${fixItems.map((x) => `<li>${esc(x.replace(/^[-•\d.\s]+/, ""))}</li>`).join("")}</ol>` : "<p>—</p>"}
+        ${f.cr && f.cr.before ? `<p class="p-lbl">الكود الغلط — ${esc(f.cr.file)}${f.cr.line ? ":" + f.cr.line : ""}</p>
+          <div class="p-code bad">${esc(f.cr.before)}</div>
+          <p class="p-lbl">الكود الصح${f.cr.exact ? "" : " — الشكل الصح بلغة الملف"}</p>
+          <div class="p-code good">${esc(f.cr.after)}</div>` : ""}
         ${atk.length ? `<p class="p-lbl">تقنيات ATT&amp;CK المتوقعة</p>
           <ul class="p-atk">${atk.map((t) => `<li><span class="ltr mono">${esc(t.id)}</span> ${esc(t.name)} — ${esc(t.ar)}</li>`).join("")}</ul>` : ""}
         ${refItems.length ? `<p class="p-lbl">مراجع</p><ul class="p-refs">${refItems.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>` : ""}
