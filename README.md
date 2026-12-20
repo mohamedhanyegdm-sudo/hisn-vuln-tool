@@ -1,4 +1,10 @@
-# حِصن — أداة تقييم الثغرات وشرح الإصلاح
+# حِصن (HISN) — Arabic vulnerability assessment & reporting tool
+
+**HISN** is a single-file, offline-first web app for penetration testers and security teams who work in Arabic: score findings with **CVSS v3.1**, look up any of the **60 vulnerability types** with detection steps and fixes, enrich CVEs with **NVD, EPSS and CISA KEV**, import **Nmap / ZAP / Nessus** results, and generate a client-ready report. No server, no account, no build step.
+
+**[Live tool →](https://mohamedhanyegdm-sudo.github.io/hisn-vuln-tool/)** · **[Admin console](https://mohamedhanyegdm-sudo.github.io/hisn-vuln-tool/admin.html)** · **[Architecture](docs/ARCHITECTURE.md)**
+
+---
 
 أداة عربية في ملف واحد: بتقيّم خطورة الثغرة بدرجة **CVSS v3.1**، وبتشرح نوعها وإزاي تصلحها،
 وبتقرا سكرين شوت أو وصف بالعربي وتقولك نوع الثغرة، وبتجمع كذا ثغرة في **تقرير واحد** جاهز للتسليم.
