@@ -88,7 +88,7 @@ CVSS، الثغرة بتتحفظ «بانتظار الفرز» من غير در�
 </tr>
 <tr>
 <td width="50%" align="center" valign="top"><a href="docs/screenshots/06-report-preview.png"><img src="docs/screenshots/06-report-preview.png" width="240" alt="معاينة التقرير"></a><br><sub><b>التقرير</b> — <a href="docs/screenshots/06b-report-full.png">التقرير كامل</a></sub></td>
-<td width="50%" align="center" valign="top"><a href="docs/screenshots/08-admin-token-gate.png"><img src="docs/screenshots/08-admin-token-gate.png" width="370" alt="لوحة التحكم مقفولة"></a><br><sub><b>لوحة التحكم</b> — <a href="docs/screenshots/09-admin-editor-texts.png">محرر النصوص</a> · <a href="docs/screenshots/10-admin-editor-playbook.png">محرر الثغرات</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/screenshots/08-admin-token-gate.png"><img src="docs/screenshots/08-admin-token-gate.png" width="370" alt="لوحة التحكم مقفولة"></a><br><sub><b>لوحة التحكم</b> — <a href="docs/screenshots/09-admin-editor-texts.png">محرر النصوص</a> · <a href="docs/screenshots/10-admin-editor-playbook.png">محرر الثغرات</a> (لقطات قديمة)</sub></td>
 </tr>
 </table>
 
