@@ -150,6 +150,16 @@ ul.plain{list-style:disc}
 .sev-triage{color:#6d5bd0}
 .p-chart-note{font-size:8.5pt;margin:1.2mm 0 0}
 .dot{display:inline-block;width:2.2mm;height:2.2mm;border-radius:50%;margin-inline-end:1.6mm;vertical-align:middle}
+.codeblk{margin:0 0 3.2mm;break-inside:avoid;page-break-inside:avoid}
+.code-lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2mm;font-size:8.7pt;font-weight:700;margin:0 0 1.2mm;line-height:1.4}
+.code-lbl.bad{color:var(--crit)}
+.code-lbl.good{color:#15803d}
+.code-lbl .path{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:8pt;font-weight:600;color:#4b5563;direction:ltr;unicode-bidi:isolate;text-align:left}
+.code-lbl .note{font-weight:400;font-size:8.2pt;color:#5b6572}
+pre.code{margin:0;padding:2.2mm 2.6mm;border:.6pt solid var(--line);border-radius:1.2mm;background:#f7f9fb;font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:8.2pt;line-height:1.55;color:#10161c;direction:ltr;unicode-bidi:isolate;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+pre.code.bad{background:#fdf3f1;border-color:#e7bdb6;border-inline-start:1.4mm solid var(--crit)}
+pre.code.good{background:#f3faf5;border-color:#bfe0c8;border-inline-start:1.4mm solid #15803d}
+html[lang="ar"] pre.code{font-size:8.4pt;line-height:1.6}
 .empty-note{max-width:210mm;margin:40px auto;background:#fff;border:1px solid #dfe4ea;border-radius:12px;padding:22px;text-align:center;color:#3d4652;font-size:14px;line-height:1.8}
 @page{size:A4;margin:0}
 @media print{
@@ -321,6 +331,11 @@ const STR = {
     finding: (n) => "الثغرة " + n,
     impactH: "الأثر",
     fixH: "الإصلاح",
+    codeH: "الكود: قبل وبعد",
+    codeBad: "الكود الغلط",
+    codeGood: "الكود الصح",
+    codeCanon: "الشكل الصح بلغة الملف",
+    codeCont: "(تكملة)",
     catLabel: "التصنيف",
     page: (i, n) => "صفحة " + i + " من " + n,
     footL: "تقرير تقييم ثغرات أمنية",
@@ -373,6 +388,11 @@ const STR = {
     finding: (n) => "Finding " + n,
     impactH: "Impact",
     fixH: "Remediation",
+    codeH: "Code: before and after",
+    codeBad: "Vulnerable code",
+    codeGood: "Fixed code",
+    codeCanon: "canonical form in the file's language",
+    codeCont: "(continued)",
     catLabel: "Category",
     page: (i, n) => "Page " + i + " of " + n,
     footL: "Security Assessment Report",
@@ -1264,6 +1284,14 @@ function buildBlocks() {
       B.push({ t: "h3", text: S.fixH });
       B.push({ t: "ol", items: fixes.map((x) => esc(x)) });
     }
+    const code = n.f.cr;
+    if (code && (code.before || code.after)) {
+      B.push({ t: "h3", text: S.codeH });
+      B.push({ t: "code", items: [
+        { label: S.codeBad, tone: "bad", path: code.file ? code.file + (code.line ? ":" + code.line : "") : "", code: code.before || "—" },
+        { label: S.codeGood, tone: "good", note: code.exact ? "" : S.codeCanon, code: code.after || "—" }
+      ] });
+    }
   });
 
   /* ---- 3) الخلاصة ---- */
@@ -1513,6 +1541,56 @@ function addList(b) {
   });
 }
 
+/* الكود قبل/بعد: كل بلوك ليه عنوان ومسار، والكود بيتقسم على الصفحات سطر سطر
+   عشان مايتقطعش ولا يتقص منه حاجة في الطباعة */
+function addCode(b) {
+  const S = STR[cr.lang];
+  (b.items || []).forEach((it) => {
+    const flat = [];
+    String(it.code == null ? "" : it.code).split("\n").forEach((ln) => {
+      if (ln.length > 160) { for (let i = 0; i < ln.length; i += 120) flat.push(ln.slice(i, i + 120)); }
+      else flat.push(ln);
+    });
+    const rest = flat.slice();
+    let first = true;
+    let guard = 0;
+    while (rest.length && guard++ < 400) {
+      const wrap = document.createElement("div");
+      wrap.className = "codeblk";
+      const lab = document.createElement("div");
+      lab.className = "code-lbl " + (it.tone || "");
+      lab.innerHTML = "<span>" + esc(first ? it.label : it.label + " " + S.codeCont) + "</span>" +
+        (it.path ? '<span class="path">' + esc(it.path) + "</span>" : "") +
+        (first && it.note ? '<span class="note">' + esc(it.note) + "</span>" : "");
+      const pre = document.createElement("pre");
+      pre.className = "code " + (it.tone || "");
+      wrap.appendChild(lab);
+      wrap.appendChild(pre);
+      cur.body.appendChild(wrap);
+      if (cur.body.children.length > 1 && !fits()) {
+        cur.body.removeChild(wrap);
+        const moved = pullPending();
+        cur = newSheet();
+        placeMoved(moved);
+        cur.body.appendChild(wrap);
+      }
+      let took = 0;
+      while (rest.length) {
+        pre.appendChild(document.createTextNode((pre.childNodes.length ? "\n" : "") + rest[0]));
+        if (!fits()) {
+          if (took === 0) { rest.shift(); took++; }
+          else { pre.removeChild(pre.lastChild); }
+          break;
+        }
+        rest.shift();
+        took++;
+      }
+      pending = null;
+      if (rest.length) { cur = newSheet(); first = false; }
+    }
+  });
+}
+
 function paginate(blocks) {
   docEl.innerHTML = "";
   const cov = sheetShell("cover");
@@ -1533,6 +1611,8 @@ function paginate(blocks) {
       addTable(b);
     } else if (b.t === "ol" || b.t === "ul") {
       addList(b);
+    } else if (b.t === "code") {
+      addCode(b);
     }
   });
 
