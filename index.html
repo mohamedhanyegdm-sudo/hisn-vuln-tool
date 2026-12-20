@@ -651,6 +651,8 @@ main{padding-block:26px 70px}
 .p-tier-tag.t1{color:#9a4a12;border-color:#efc0a0;background:#fdf4ee}
 .p-tier-tag.t2{color:#8a6a10;border-color:#e6d09a;background:#fdfaef}
 .p-tier-tag.t3{color:#2b6a3a;border-color:#a9d6b6;background:#f1faf3}
+.p-tier-tag.t4{color:#4b3fa0;border-color:#c3baf0;background:#f5f3ff}
+.p-chart-note{font-size:.78rem;margin-top:8px}
 .p-tier-list{padding-inline-start:18px;display:grid;gap:3px;font-size:11.5px}
 .p-chain-sec{break-inside:avoid}
 .p-chain-verdict{font-size:12px;margin-top:6px}
@@ -721,6 +723,53 @@ main{padding-block:26px 70px}
 /* أزرار الأمثلة تبان أزرار */
 #cl-samples .qbtn,#cve-samples .qbtn{border-color:var(--line-3);background:var(--panel-2);color:#cfe0ee}
 
+/* ============================================================================
+   استيراد نتيجة فحص (Nmap / ZAP / Nessus)
+   ============================================================================ */
+.imp-fmt{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.imp-fmt span{font-family:var(--mono);font-size:.7rem;color:var(--muted);border:1px solid var(--line-2);border-radius:999px;padding:3px 10px}
+.imp-bar{height:8px;border-radius:99px;background:var(--panel-3);border:1px solid var(--line);overflow:hidden;margin-top:12px}
+.imp-bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand-2),var(--brand));transition:width .18s ease}
+.imp-prog{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.78rem;color:var(--muted);margin-top:8px}
+.imp-prog b{color:var(--text);font-family:var(--mono)}
+.imp-file{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel-2)}
+.imp-file .nm{font-weight:700;font-size:.88rem;overflow-wrap:anywhere}
+.imp-file .mt{font-family:var(--mono);font-size:.72rem;color:var(--muted);direction:ltr}
+.imp-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 6px}
+.imp-sum>div{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:2px}
+.imp-sum b{font-size:1.3rem;font-family:var(--mono);line-height:1.1}
+.imp-sum span{font-size:.72rem;color:var(--muted)}
+.imp-sum .k-map b{color:var(--brand)}
+.imp-sum .k-tri b{color:#c9bdff}
+.imp-chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 6px}
+.imp-chip{cursor:pointer;border:1px solid var(--line-2);background:var(--panel-2);color:var(--muted);border-radius:999px;padding:5px 11px;font-size:.78rem;font-family:inherit}
+.imp-chip:hover{border-color:var(--line-3);color:var(--text)}
+.imp-chip[aria-pressed="true"]{background:rgba(46,230,168,.12);border-color:rgba(46,230,168,.45);color:var(--brand)}
+.imp-list{display:grid;gap:8px;max-height:min(60vh,600px);overflow:auto;padding-inline-end:4px;margin-top:8px}
+.imp-row{display:grid;grid-template-columns:24px 1fr;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel-2)}
+.imp-row[hidden]{display:none}
+.imp-row[data-conf="none"]{border-color:rgba(157,140,255,.32);background:rgba(157,140,255,.05)}
+.imp-row>input[type=checkbox]{width:17px;height:17px;margin-top:3px;accent-color:var(--brand);cursor:pointer}
+.imp-main{min-width:0;display:grid;gap:5px}
+.imp-t{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-weight:700;font-size:.9rem}
+.imp-src{font-family:var(--mono);font-size:.74rem;color:var(--muted);direction:ltr;text-align:right;overflow-wrap:anywhere}
+.imp-why{font-size:.78rem;color:var(--muted);line-height:1.7}
+.imp-map{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.78rem}
+.imp-score{font-family:var(--mono);font-weight:700;font-size:.8rem}
+.imp-tri{color:#c9bdff;border:1px solid rgba(157,140,255,.45);background:rgba(157,140,255,.1);border-radius:999px;padding:1px 8px;font-size:.72rem;white-space:nowrap}
+.imp-tag{font-size:.7rem;border:1px solid var(--line-2);border-radius:999px;padding:1px 8px;color:var(--muted);white-space:nowrap}
+.imp-tag.ok{color:var(--brand);border-color:rgba(46,230,168,.4)}
+.imp-foot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.imp-empty{padding:18px;text-align:center;color:var(--muted);border:1px dashed var(--line-2);border-radius:12px}
+@media(max-width:760px){
+  .imp-sum{grid-template-columns:1fr 1fr}
+  .imp-list{max-height:50vh}
+  .imp-row{grid-template-columns:22px 1fr}
+}
+/* شارة «بانتظار الفرز» — ثغرة مستوردة من فحص بدون درجة */
+.sev-triage{color:#c9bdff;border-color:rgba(157,140,255,.45);background:rgba(157,140,255,.13)}
+.fcard[data-sev="triage"]{border-inline-start:3px solid var(--violet)}
+
 </style>
 </head>
 <body>
@@ -770,6 +819,10 @@ main{padding-block:26px 70px}
     <button class="tab" role="tab" id="tab-classify" aria-controls="view-classify" aria-selected="false" tabindex="-1">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h6"/><path d="M17 15l3 3-3 3"/></svg>
       <span>وصف بكلامك</span>
+    </button>
+    <button class="tab" role="tab" id="tab-import" aria-controls="view-import" aria-selected="false" tabindex="-1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a2 2 0 012-2h3l2 2h7a2 2 0 012 2v3"/><path d="M12 20V10m0 0l-3.5 3.5M12 10l3.5 3.5"/><path d="M20 14v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5"/></svg>
+      <span>استيراد فحص</span>
     </button>
     <button class="tab" role="tab" id="tab-findings" aria-controls="view-findings" aria-selected="false" tabindex="-1">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
@@ -1012,7 +1065,88 @@ main{padding-block:26px 70px}
     </section>
 
     <!-- ====================================================================
-         قسم 5: قائمة الثغرات + التقرير النهائي
+         قسم 5: استيراد نتيجة فحص (Nmap / ZAP / Nessus)
+         ==================================================================== -->
+    <section class="panel-view" id="view-import" role="tabpanel" aria-labelledby="tab-import" tabindex="-1" hidden>
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">من نتيجة الفحص للتقرير</span>
+          <h1 class="sec-title" style="margin-top:8px">ارفع نتيجة الفحص، والأداة تفهمها</h1>
+          <p class="sec-sub">لو الفحص طلع نتيجة Nmap أو OWASP ZAP أو Nessus، ارفع الملف هنا. الملف بيتقرا جوه المتصفح بس — مفيش رفع لأي سيرفر، ومفيش حاجة بتتحفظ غير لما توافق. الأداة تربط كل نتيجة بنوع من دليل الثغرات، وتوريك المطابقة قبل ما تضيفها للثغرات.</p>
+        </div>
+      </div>
+
+      <div class="card card-pad">
+        <h2 class="shot-h">ملف الفحص</h2>
+        <p class="hint">الصيغة بتتعرّف من محتوى الملف نفسه، مش من امتداده. الملفات الكبيرة بتتقرا على قطع والصفحة بتفضل شغالة.</p>
+
+        <div class="shot-zone" id="imp-zone" tabindex="0" role="button" aria-label="ارفع ملف نتيجة فحص">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5a2 2 0 012-2h3l2 2h7a2 2 0 012 2v3"/><path d="M12 20V10m0 0l-3.5 3.5M12 10l3.5 3.5"/><path d="M20 14v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5"/></svg>
+          <span class="shot-zone-t"><b>اسحب ملف الفحص هنا أو اضغط للاختيار</b><span>Nmap XML · ZAP JSON · Nessus .nessus — لحد 80 ميجا</span></span>
+        </div>
+        <input type="file" id="imp-file-input" accept=".xml,.json,.nessus,application/xml,application/json,text/xml" class="sr-only">
+
+        <div class="imp-fmt" aria-hidden="true">
+          <span>nmap -oX scan.xml</span>
+          <span>ZAP — Report → JSON</span>
+          <span>Nessus — Export → .nessus</span>
+        </div>
+
+        <div id="imp-progress" hidden>
+          <div class="imp-bar"><i id="imp-bar-fill"></i></div>
+          <div class="imp-prog">
+            <span id="imp-prog-pct">0%</span>
+            <span id="imp-prog-count">—</span>
+            <span id="imp-prog-size">—</span>
+            <button class="btn btn-xs btn-ghost" type="button" id="imp-cancel">إلغاء</button>
+          </div>
+        </div>
+
+        <div id="imp-msg" aria-live="polite"></div>
+      </div>
+
+      <div class="card card-pad" id="imp-preview" hidden style="margin-top:16px">
+        <div class="row" style="justify-content:space-between;align-items:flex-start">
+          <h2 class="shot-h" style="margin:0">معاينة قبل الإضافة</h2>
+          <span class="hint" id="imp-preview-hint"></span>
+        </div>
+
+        <div class="imp-file">
+          <span class="nm" id="imp-file-name">—</span>
+          <span class="mt" id="imp-file-meta"></span>
+        </div>
+
+        <div class="imp-sum">
+          <div><span>نتائج في الملف</span><b id="imp-total">0</b></div>
+          <div class="k-map"><span>مطابقة مؤكدة</span><b id="imp-mapped">0</b></div>
+          <div><span>مطابقة تقريبية</span><b id="imp-close">0</b></div>
+          <div class="k-tri"><span>محتاجة فرز</span><b id="imp-triage">0</b></div>
+        </div>
+
+        <div class="imp-chips" id="imp-chips" role="group" aria-label="تصفية النتائج">
+          <button class="imp-chip" type="button" data-filter="all" aria-pressed="true">الكل</button>
+          <button class="imp-chip" type="button" data-filter="exact" aria-pressed="false">مطابقة مؤكدة</button>
+          <button class="imp-chip" type="button" data-filter="close" aria-pressed="false">مطابقة تقريبية</button>
+          <button class="imp-chip" type="button" data-filter="none" aria-pressed="false">محتاجة فرز</button>
+        </div>
+
+        <div class="imp-list" id="imp-list" role="group" aria-label="نتائج الفحص"></div>
+
+        <div class="imp-foot">
+          <button class="btn btn-primary" type="button" id="imp-add" disabled>أضف المحدد للثغرات</button>
+          <button class="btn btn-sm" type="button" id="imp-sel-mapped">حدد المطابقات فقط</button>
+          <button class="btn btn-sm btn-ghost" type="button" id="imp-sel-all">حدد الكل</button>
+          <button class="btn btn-sm btn-ghost" type="button" id="imp-sel-none">إلغاء التحديد</button>
+          <button class="btn btn-sm btn-ghost" type="button" id="imp-reset">ملف تاني</button>
+          <span class="hint" id="imp-sel-count">محدد: 0</span>
+        </div>
+      </div>
+
+      <div id="imp-out" aria-live="polite"></div>
+    </section>
+
+    <!-- ====================================================================
+         قسم 6: قائمة الثغرات + التقرير النهائي
          ==================================================================== -->
     <section class="panel-view" id="view-findings" role="tabpanel" aria-labelledby="tab-findings" tabindex="-1" hidden>
       <div class="sec-head">
@@ -1028,10 +1162,16 @@ main{padding-block:26px 70px}
           <div class="card card-pad">
             <div class="row" style="justify-content:space-between;align-items:center">
               <h2 class="col-h">الثغرات (<span id="fl-count">0</span>)</h2>
+              <div class="row" style="gap:6px">
+              <button class="btn btn-sm" type="button" id="fl-import">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a2 2 0 012-2h3l2 2h7a2 2 0 012 2v3"/><path d="M12 20V10m0 0l-3.5 3.5M12 10l3.5 3.5"/></svg>
+                استيراد من فحص
+              </button>
               <button class="btn btn-sm" type="button" id="fl-add-manual">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
                 ثغرة يدويًا
               </button>
+              </div>
             </div>
             <div id="fl-list" class="fl-list"></div>
             <div class="empty" id="fl-empty" hidden>
@@ -1374,6 +1514,11 @@ const BANDS = [
 ];
 
 const DEFAULT_VECTOR = { AV: "N", AC: "L", PR: "N", UI: "N", S: "U", C: "H", I: "H", A: "H" };
+
+/* ثغرة مستوردة من فحص بدون مطابقة في الدليل وبدون درجة من الأداة:
+   مفيش درجة أصلًا — بنقول «بانتظار الفرز» بدل ما نخترع رقم. */
+const TRIAGE_BAND = { min: -1, max: -1, ar: "بانتظار الفرز", en: "Pending triage", cls: "triage", color: "#9d8cff",
+  help: "الثغرة دي اتستوردت من فحص آلي، ومفيش نوع مطابق في الدليل ولا درجة CVSS من الأداة. محتاجة فرز يدوي." };
 
 const QUICK_PRESETS = [
   { label: "SQL Injection", vector: { AV: "N", AC: "L", PR: "N", UI: "N", S: "U", C: "H", I: "H", A: "H" } },
@@ -2970,7 +3115,7 @@ function renderQuick() {
 }
 
 /* ===== التبويبات ===== */
-const TABS = ["calc", "playbook", "cve", "classify", "findings", "chain"];
+const TABS = ["calc", "playbook", "cve", "classify", "import", "findings", "chain"];
 function switchTab(name) {
   TABS.forEach((t) => {
     const tab = $("#tab-" + t);
@@ -3590,6 +3735,7 @@ function bootApp() {
   HISN_CHAIN.init();
   HISN_CLASSIFY.init();
   HISN_VISION.init();
+  HISN_IMPORT.init();
   HISN_RISK.init();
   updateNet();
   window.addEventListener("online", updateNet);
@@ -4941,24 +5087,51 @@ const HISN_FINDINGS = (function () {
 
   function nextId() { return "f" + Date.now().toString(36) + Math.floor(Math.random() * 100); }
 
+  /* الدرجة: من المتجه لو موجود، وإلا من درجة الأداة نفسها (fixedScore)،
+     وإلا null — والـnull معناها «مفيش تقييم»، مش صفر. */
   function scoreOf(f) {
-    const v = parseVector(f.vector) || DEFAULT_VECTOR;
-    return cvss(v).score;
+    if (f.triage) return null;
+    const v = parseVector(f.vector);
+    if (v) return cvss(v).score;
+    if (typeof f.fixedScore === "number" && f.fixedScore >= 0 && f.fixedScore <= 10) return f.fixedScore;
+    if (f.vector) return null;
+    return cvss(DEFAULT_VECTOR).score;
   }
-  function bandOfFinding(f) { return bandOf(scoreOf(f)); }
+  function bandOfFinding(f) {
+    const s = scoreOf(f);
+    return s == null ? TRIAGE_BAND : bandOf(s);
+  }
+  function scoreText(f) {
+    const s = scoreOf(f);
+    return s == null ? "—" : s.toFixed(1);
+  }
 
   /* ---------- إضافة ---------- */
-  function add(f) {
-    const item = Object.assign({
+  function mk(f) {
+    return Object.assign({
       id: nextId(), n: seq++, title: "", asset: "", desc: "", impact: "",
       fix: "", refs: "", vector: vectorOf(DEFAULT_VECTOR), pbId: null,
       cveId: null, cwe: null, epss: null, kev: null, addedAt: Date.now()
     }, f);
+  }
+
+  function add(f) {
+    const item = mk(f);
     items.push(item);
     save();
     render();
     afterChange("اتضافت للتقرير");
     return item;
+  }
+
+  /* إضافة مجموعة مرة واحدة (استيراد فحص) — رسم وتخزين مرة واحدة بس */
+  function addMany(list) {
+    const made = (list || []).map((f) => { const it = mk(f); items.push(it); return it; });
+    if (!made.length) return made;
+    save();
+    render();
+    afterChange();
+    return made;
   }
 
   function update(id, patch) {
@@ -5098,16 +5271,21 @@ const HISN_FINDINGS = (function () {
   /* ---------- العرض ---------- */
   function badge(f) {
     const s = scoreOf(f);
-    const b = bandOf(s);
+    const b = bandOfFinding(f);
     const kev = f.kev && f.kev.inKev;
-    return `<span class="sev sev-${b.cls}"><span class="n">${s.toFixed(1)}</span> ${esc(b.ar)}</span>
+    const sev = s == null
+      ? `<span class="sev sev-triage">${esc(b.ar)}</span>`
+      : `<span class="sev sev-${b.cls}"><span class="n">${s.toFixed(1)}</span> ${esc(b.ar)}</span>`;
+    return `${sev}
+      ${f.source ? `<span class="tag">${esc(f.source.tool || "")}</span>` : ""}
+      ${f.source && f.source.conf === "close" ? '<span class="tag">مطابقة تقريبية</span>' : ""}
       ${kev ? '<span class="tag tag-bad">KEV</span>' : ""}
       ${f.epss ? `<span class="tag">EPSS ${(f.epss.p * 100).toFixed(0)}%</span>` : ""}`;
   }
 
   function card(f, i) {
     const s = scoreOf(f);
-    const b = bandOf(s);
+    const b = bandOfFinding(f);
     return `<details class="fcard" data-fid="${f.id}" data-sev="${b.cls}">
       <summary>
         <span class="fnum">${i + 1}</span>
@@ -5137,6 +5315,7 @@ const HISN_FINDINGS = (function () {
           <button class="btn btn-xs" type="button" data-act="down">تحريك لتحت</button>
           <button class="btn btn-xs btn-ghost" type="button" data-act="del">حذف</button>
           <span class="hint">${f.pbId ? "النوع: " + esc((PLAYBOOK.find((p) => p.id === f.pbId) || {}).ar || f.pbId) : ""}</span>
+          ${f.source ? `<span class="hint">المصدر: ${esc(f.source.tool || "فحص")}${f.source.file ? " — " + esc(f.source.file) : ""}${f.source.conf === "close" ? " · مطابقة تقريبية" : ""}${f.triage ? " · بانتظار الفرز" : ""}</span>` : ""}
         </div>
       </div>
     </details>`;
@@ -5162,13 +5341,16 @@ const HISN_FINDINGS = (function () {
           const f = items.find((x) => x.id === id);
           if (!f) return;
           Object.assign(f, patch);
+          /* كتب متجه صحيح بنفسه؟ يبقى الثغرة اتقيّمت — نشيل «بانتظار الفرز» */
+          if (inp.dataset.f === "vector" && parseVector(inp.value)) f.triage = false;
           save();
           /* تحديث البادج بدون إعادة رسم القائمة كلها (عشان ما يفقدش التركيز) */
           const sum = el.querySelector("summary .sev");
           if (sum && (inp.dataset.f === "vector" || inp.dataset.f === "title")) {
-            const s = scoreOf(f), b = bandOf(s);
+            const s = scoreOf(f), b = bandOfFinding(f);
+            el.dataset.sev = b.cls;
             sum.className = "sev sev-" + b.cls;
-            sum.innerHTML = `<span class="n">${s.toFixed(1)}</span> ${esc(b.ar)}`;
+            sum.innerHTML = s == null ? esc(b.ar) : `<span class="n">${s.toFixed(1)}</span> ${esc(b.ar)}`;
           }
           const nm = el.querySelector(".fname");
           if (nm && inp.dataset.f === "title") nm.textContent = inp.value || "بدون عنوان";
@@ -5206,12 +5388,911 @@ const HISN_FINDINGS = (function () {
   return {
     init, render, add, update, remove, clear, move,
     fromCalc, fromPlaybook, fromCve, manual, demo,
-    all: () => items, scoreOf, bandOfFinding
+    all: () => items, scoreOf, bandOfFinding, scoreText, addMany
   };
 })();
 
 /* تصدير الموديول عشان أي جزء تاني في الملف يلاقيه */
 window.HISN_FINDINGS = HISN_FINDINGS;
+
+/* ============================================================================
+   استيراد نتيجة فحص — Nmap XML · ZAP JSON · Nessus XML
+   ============================================================================
+   الملف بيتقرا جوه المتصفح على قطع (chunk) عشان الصفحة ما تتجمّدش، وكل سجل
+   (host / alert / ReportItem) بيتحوّل لمرشح ثغرة. المطابقة على دليل الثغرات
+   بقواعد مكتوبة تحت (SCAN_*). مفيش درجة CVSS ولا CWE بنخترعها: لو مفيش
+   مطابقة في الدليل ولا درجة من الأداة نفسها، الثغرة بتتحفظ «بانتظار الفرز»
+   من غير درجة، ومعاها نص الأداة زي ما هو.
+   ============================================================================ */
+const HISN_IMPORT = (function () {
+  "use strict";
+
+  const MAX_BYTES = 80 * 1024 * 1024;    /* أقصى حجم بنقراه من الملف */
+  const MAX_CANDIDATES = 2500;           /* أقصى عدد نتائج بنعرضها */
+  const CHUNK = 1024 * 1024;             /* حجم القطعة في القراءة */
+  const MAX_RECORD = 6 * 1024 * 1024;    /* سجل واحد أكبر من كده = ملف مش متوقع */
+
+  /* ---------- قواعد مطابقة ZAP (اسم التنبيه) ---------- */
+  /* conf: exact = نفس النوع بالمعنى؛ close = أقرب نوع لكن مش مطابقة حرفية */
+  const ZAP_RULES = [
+    { re: /sql injection/i, pb: "sqli", why: "اسم التنبيه بيقول حقن SQL." },
+    { re: /bola|object level authorization/i, pb: "bola", why: "اسم التنبيه بيقول كسر صلاحية الوصول للكائن." },
+    { re: /bfla|function level authorization/i, pb: "bfla", why: "اسم التنبيه بيقول كسر صلاحية الوظيفة." },
+    { re: /mass assignment|auto.?binding/i, pb: "mass-assignment", why: "اسم التنبيه عن تعيين حقول زيادة." },
+    { re: /\bjwt\b|json web token/i, pb: "jwt", why: "اسم التنبيه عن توكن JWT." },
+    { re: /oauth|redirect_uri/i, pb: "oauth", conf: "close", why: "اسم التنبيه عن إعداد OAuth — أقرب نوع هو إعداد OAuth غير آمن." },
+    { re: /session fixation/i, pb: "session-fixation", why: "اسم التنبيه بيقول تثبيت جلسة." },
+    { re: /credential stuffing/i, pb: "credential-stuffing", why: "اسم التنبيه عن حشو بيانات دخول." },
+    { re: /\bmfa\b|two.?factor|\b2fa\b/i, pb: "mfa-bypass", conf: "close", why: "اسم التنبيه عن التحقق متعدد العوامل." },
+    { re: /server.?side template|\bssti\b|template injection/i, pb: "ssti", why: "اسم التنبيه بيقول حقن قوالب." },
+    { re: /request smuggling|http desync/i, pb: "request-smuggling", why: "اسم التنبيه بيقول تهريب طلبات." },
+    { re: /host header/i, pb: "host-header", why: "اسم التنبيه عن حقن هيدر Host." },
+    { re: /race condition/i, pb: "race-condition", why: "اسم التنبيه بيقول حالة تسابق." },
+    { re: /cross site scripting \(persistent\)|stored xss|persistent xss/i, pb: "xss-stored", why: "ZAP صنّفه XSS مخزّن." },
+    { re: /cross site scripting \(dom|dom.?based|dom xss/i, pb: "dom-xss", why: "اسم التنبيه بيقول XSS في الـDOM." },
+    { re: /cross site scripting|reflected xss/i, pb: "xss-reflected", why: "اسم التنبيه بيقول XSS." },
+    { re: /insecure direct object|idor/i, pb: "idor", why: "اسم التنبيه بيقول IDOR." },
+    { re: /remote os command injection|os command injection|command injection/i, pb: "command-injection", why: "اسم التنبيه بيقول حقن أوامر." },
+    { re: /path traversal|directory traversal/i, pb: "path-traversal", why: "اسم التنبيه بيقول تجاوز مسار." },
+    { re: /external entity|xxe/i, pb: "xxe", why: "اسم التنبيه بيقول XXE." },
+    { re: /server ?side request forgery|ssrf/i, pb: "ssrf", why: "اسم التنبيه بيقول SSRF." },
+    { re: /open redirect/i, pb: "open-redirect", why: "اسم التنبيه بيقول إعادة توجيه مفتوحة." },
+    { re: /csrf|anti-csrf token/i, pb: "csrf", why: "اسم التنبيه بيقول CSRF." },
+    { re: /file upload|unrestricted file/i, pb: "file-upload", why: "اسم التنبيه بيقول رفع ملفات." },
+    { re: /deseriali/i, pb: "deserialization", why: "اسم التنبيه بيقول فك تسلسل غير آمن." },
+    { re: /graphql/i, pb: "graphql", why: "اسم التنبيه عن GraphQL." },
+    { re: /default (password|credential)|default login/i, pb: "default-creds", why: "اسم التنبيه بيقول بيانات دخول افتراضية." },
+    { re: /(admin|management) (panel|console|interface).*(expos|access)|exposed admin/i, pb: "exposed-admin", why: "اسم التنبيه بيقول لوحة إدارة مكشوفة." },
+    { re: /subdomain takeover/i, pb: "subdomain-takeover", why: "اسم التنبيه بيقول استيلاء على سب دومين." },
+    { re: /weak (ssl|tls)|insecure ssl|ssl (v2|v3)|tls 1\.(0|1)|weak cipher|weak protocol/i, pb: "weak-tls", why: "اسم التنبيه عن إعداد TLS ضعيف." },
+    { re: /(certificate|cert).*(expired|not trusted|self.signed|untrusted)|ssl certificate/i, pb: "weak-tls", conf: "close", why: "مشكلة في شهادة TLS — أقرب نوع في الدليل هو إعداد TLS ضعيف." },
+    { re: /cookie.*(httponly|secure|samesite)|session (id|token) in url|weak session/i, pb: "session", why: "اسم التنبيه عن إدارة جلسات/كوكيز." },
+    { re: /brute force|rate limit/i, pb: "rate-limit", why: "اسم التنبيه عن محاولات متكررة بدون حد." },
+    { re: /clickjacking|x-frame-options|frame-ancestors/i, pb: "clickjacking", why: "اسم التنبيه عن اختطاف النقر (هيدر الحماية ناقص)." },
+    { re: /postmessage|window message/i, pb: "postmessage", why: "اسم التنبيه عن رسائل بين الأطر." },
+    { re: /prototype pollution|__proto__/i, pb: "prototype-pollution", why: "اسم التنبيه بيقول تلويث الـPrototype." },
+    { re: /\bcors\b|access-control-allow-origin/i, pb: "cors", why: "اسم التنبيه عن إعداد CORS." },
+    { re: /outdated|vulnerable (js )?library|unpatched/i, pb: "unpatched-services", conf: "close", why: "اسم التنبيه عن مكوّن/مكتبة قديمة." },
+    { re: /hardcoded|api key.*(expos|found)|exposed.*(api )?key/i, pb: "hardcoded-secrets", why: "اسم التنبيه عن مفتاح/سر مكشوف." },
+    { re: /cloud metadata|169\.254\.169\.254|metadata service/i, pb: "cloud-metadata", why: "اسم التنبيه عن خدمة البيانات الوصفية." },
+    { re: /prompt injection/i, pb: "prompt-injection", why: "اسم التنبيه بيقول حقن أوامر في تطبيق ذكاء اصطناعي." },
+    { re: /directory browsing|directory listing|backup file|source code disclosure|information disclosure|private ip|server leaks|version.*disclos|application error disclosure|stack trace/i, pb: "info-disclosure", why: "اسم التنبيه بيقول كشف معلومات." },
+    { re: /authentication bypass|broken authentication|weak authentication/i, pb: "auth-bypass", why: "اسم التنبيه بيقول تجاوز مصادقة." },
+    { re: /(s3|bucket|cloud storage).*(public|open|expos)/i, pb: "s3-bucket", why: "اسم التنبيه عن تخزين سحابي مفتوح." },
+    { re: /password.*(hash|hashing)|weak hashing/i, pb: "weak-hashing", why: "اسم التنبيه عن تخزين كلمات سر ضعيف." },
+    { re: /access control|authorization|permission/i, pb: "broken-access", conf: "close", why: "اسم التنبيه عن تحكم في الصلاحيات — أقرب نوع هو كسر التحكم في الصلاحيات." }
+  ];
+
+  /* ---------- قواعد مطابقة Nessus (اسم الفحص/الإضافة) ---------- */
+  const NESSUS_RULES = [
+    { re: /sql injection/i, pb: "sqli", why: "اسم الفحص بيقول حقن SQL." },
+    { re: /persistent.*(xss|cross site)/i, pb: "xss-stored", why: "اسم الفحص بيقول XSS مخزّن." },
+    { re: /cross site scripting|xss/i, pb: "xss-reflected", why: "اسم الفحص بيقول XSS." },
+    { re: /remote code execution|arbitrary code execution|\brce\b|code execution/i, pb: "rce", why: "اسم الفحص بيقول تنفيذ كود." },
+    { re: /command injection/i, pb: "command-injection", why: "اسم الفحص بيقول حقن أوامر." },
+    { re: /path traversal|directory traversal/i, pb: "path-traversal", why: "اسم الفحص بيقول تجاوز مسار." },
+    { re: /xml external entity|\bxxe\b/i, pb: "xxe", why: "اسم الفحص بيقول XXE." },
+    { re: /server ?side request forgery|\bssrf\b/i, pb: "ssrf", why: "اسم الفحص بيقول SSRF." },
+    { re: /open redirect/i, pb: "open-redirect", why: "اسم الفحص بيقول إعادة توجيه مفتوحة." },
+    { re: /cross.site request forgery|\bcsrf\b/i, pb: "csrf", why: "اسم الفحص بيقول CSRF." },
+    { re: /arbitrary file (upload|write)|unrestricted file upload/i, pb: "file-upload", why: "اسم الفحص بيقول رفع ملفات." },
+    { re: /deseriali/i, pb: "deserialization", why: "اسم الفحص بيقول فك تسلسل غير آمن." },
+    { re: /graphql/i, pb: "graphql", why: "اسم الفحص عن GraphQL." },
+    { re: /default (password|credential|account)|default login|default account/i, pb: "default-creds", why: "اسم الفحص بيقول بيانات دخول افتراضية." },
+    { re: /(admin|management).*(interface|panel|console).*(expos|access|detect)|webmin|phpmyadmin/i, pb: "exposed-admin", conf: "close", why: "اسم الفحص بيقول لوحة/واجهة إدارة متاحة — أقرب نوع هو لوحة إدارة مكشوفة." },
+    { re: /(ssl|tls).*(weak|obsolete|deprecated|1\.0|1\.1|v2|v3|cipher|rc4|3des|export|renegotiation)|sweet32|poodle|logjam|freak|heartbleed/i, pb: "weak-tls", why: "اسم الفحص عن إعداد TLS/SSL ضعيف." },
+    { re: /(certificate|cert).*(expired|not trusted|self.signed|untrusted|invalid)|ssl certificate/i, pb: "weak-tls", conf: "close", why: "مشكلة في شهادة TLS — أقرب نوع هو إعداد TLS ضعيف." },
+    { re: /cookie.*(httponly|secure|samesite)|session (id|token|fixation)/i, pb: "session", why: "اسم الفحص عن إدارة جلسات/كوكيز." },
+    { re: /brute force|rate limit|password guessing/i, pb: "rate-limit", conf: "close", why: "اسم الفحص عن محاولات دخول متكررة — أقرب نوع هو غياب تحديد المعدل." },
+    { re: /kerberoast|spn.*(service|account)|service principal name/i, pb: "kerberoasting", why: "اسم الفحص عن حسابات خدمة قابلة للكسر (Kerberoasting)." },
+    { re: /as-rep|pre.?auth.*(disabled|not required)|no pre.?authentication/i, pb: "asrep-roasting", why: "اسم الفحص عن AS-REP roasting." },
+    { re: /password spraying|account lockout|password guessing/i, pb: "password-spraying", conf: "close", why: "اسم الفحص عن محاولات كلمات سر متكررة." },
+    { re: /llmnr|nbt-ns|responder/i, pb: "llmnr-poisoning", why: "اسم الفحص عن LLMNR/NBT-NS." },
+    { re: /smb signing|smb.*signature|signing.*not (required|enabled)/i, pb: "smb-signing", why: "اسم الفحص بيقول توقيع SMB مش إجباري." },
+    { re: /unconstrained delegation/i, pb: "unconstrained-delegation", why: "اسم الفحص عن تفويض Kerberos غير مقيّد." },
+    { re: /zone transfer|\baxfr\b/i, pb: "dns-zone-transfer", why: "اسم الفحص عن نقل منطقة DNS." },
+    { re: /(unsupported|unpatched|outdated|end of life|end-of-life|no longer supported).*(version|software|os|service|release|host)/i, pb: "unpatched-services", conf: "close", why: "اسم الفحص عن خدمة/نظام مش مدعوم أو قديم." },
+    { re: /\bjwt\b|json web token/i, pb: "jwt", why: "اسم الفحص عن توكن JWT." },
+    { re: /\bcors\b|access-control-allow-origin/i, pb: "cors", why: "اسم الفحص عن إعداد CORS." },
+    { re: /clickjack/i, pb: "clickjacking", why: "اسم الفحص عن اختطاف النقر." },
+    { re: /\bssti\b|template injection/i, pb: "ssti", why: "اسم الفحص عن حقن قوالب." },
+    { re: /request smuggling/i, pb: "request-smuggling", why: "اسم الفحص عن تهريب طلبات." },
+    { re: /host header/i, pb: "host-header", why: "اسم الفحص عن حقن هيدر Host." },
+    { re: /prototype pollution/i, pb: "prototype-pollution", why: "اسم الفحص عن تلويث الـPrototype." },
+    { re: /prompt injection/i, pb: "prompt-injection", why: "اسم الفحص عن حقن أوامر في تطبيق ذكاء اصطناعي." },
+    { re: /hardcoded|embedded (credential|key|secret)/i, pb: "hardcoded-secrets", why: "اسم الفحص عن سر مكتوب في الكود." },
+    { re: /directory (listing|browsing)|information disclosure|information leak|version disclosure|banner grabbing|software version|backup file/i, pb: "info-disclosure", conf: "close", why: "اسم الفحص عن كشف معلومات/نسخة." },
+    { re: /(s3|bucket|cloud storage).*(public|open|expos)/i, pb: "s3-bucket", why: "اسم الفحص عن تخزين سحابي مفتوح." },
+    { re: /password.*(hash|hashing)|weak hashing/i, pb: "weak-hashing", why: "اسم الفحص عن تخزين كلمات سر ضعيف." }
+  ];
+
+  /* ---------- قواعد مطابقة Nmap: المنفذ الأول، وبعده اسم الخدمة ---------- */
+  const NMAP_PORTS = {
+    "23":    { pb: "exposed-admin", conf: "close", why: "Telnet مفتوح — إدارة بنص مكشوف من غير تشفير." },
+    "512":   { pb: "exposed-admin", conf: "close", why: "rexec (r-services) مفتوح — تنفيذ أوامر بدون تشفير." },
+    "513":   { pb: "exposed-admin", conf: "close", why: "rlogin (r-services) مفتوح — دخول بدون تشفير." },
+    "514":   { pb: "exposed-admin", conf: "close", why: "rsh (r-services) مفتوح — تنفيذ أوامر بدون تشفير." },
+    "2375":  { pb: "exposed-admin", conf: "close", why: "Docker API بدون TLS — أي حد يقدر يشغّل حاوية على السيرفر." },
+    "2376":  { pb: "exposed-admin", conf: "close", why: "Docker API مفتوح على الشبكة." },
+    "3389":  { pb: "exposed-admin", conf: "close", why: "سطح المكتب البعيد (RDP) متاح من الشبكة — مدخل إدارة كامل." },
+    "5900":  { pb: "exposed-admin", conf: "close", why: "VNC مفتوح — غالبًا بكلمة سر ضعيفة أو بدونها." },
+    "5985":  { pb: "exposed-admin", conf: "close", why: "WinRM (إدارة ويندوز عن بُعد) مفتوح." },
+    "5986":  { pb: "exposed-admin", conf: "close", why: "WinRM عبر HTTPS مفتوح." },
+    "10000": { pb: "exposed-admin", conf: "close", why: "Webmin — لوحة إدارة سيرفر مكشوفة." },
+    "21":    { pb: "info-disclosure", conf: "close", why: "FTP مفتوح — أقرب نوع في الدليل هو كشف معلومات؛ راجع لو بيسمح بدخول مجهول." },
+    "69":    { pb: "info-disclosure", conf: "close", why: "TFTP مفتوح — نقل ملفات بدون مصادقة." },
+    "1433":  { pb: "info-disclosure", conf: "close", why: "SQL Server متاح من الشبكة — أقرب نوع هو كشف معلومات؛ راجع المصادقة." },
+    "1521":  { pb: "info-disclosure", conf: "close", why: "Oracle DB متاح من الشبكة — أقرب نوع هو كشف معلومات." },
+    "3306":  { pb: "info-disclosure", conf: "close", why: "MySQL متاح من الشبكة — أقرب نوع هو كشف معلومات؛ راجع المصادقة." },
+    "5432":  { pb: "info-disclosure", conf: "close", why: "PostgreSQL متاح من الشبكة — أقرب نوع هو كشف معلومات؛ راجع المصادقة." },
+    "5984":  { pb: "info-disclosure", conf: "close", why: "CouchDB متاح من الشبكة — أقرب نوع هو كشف معلومات." },
+    "6379":  { pb: "info-disclosure", conf: "close", why: "Redis متاح من الشبكة (غالبًا بدون مصادقة) — أقرب نوع هو كشف معلومات." },
+    "8086":  { pb: "info-disclosure", conf: "close", why: "InfluxDB متاح من الشبكة — أقرب نوع هو كشف معلومات." },
+    "9042":  { pb: "info-disclosure", conf: "close", why: "Cassandra متاح من الشبكة — أقرب نوع هو كشف معلومات." },
+    "9200":  { pb: "info-disclosure", conf: "close", why: "Elasticsearch متاح من الشبكة — أقرب نوع هو كشف معلومات." },
+    "11211": { pb: "info-disclosure", conf: "close", why: "Memcached متاح من الشبكة — أقرب نوع هو كشف معلومات." },
+    "27017": { pb: "info-disclosure", conf: "close", why: "MongoDB متاح من الشبكة — أقرب نوع هو كشف معلومات؛ راجع المصادقة." }
+  };
+
+  const NMAP_SERVICES = {
+    "telnet": { pb: "exposed-admin", conf: "close", why: "خدمة Telnet — إدارة بنص مكشوف." },
+    "vnc": { pb: "exposed-admin", conf: "close", why: "VNC مفتوح — مدخل تحكم كامل في الشاشة." },
+    "ms-wbt-server": { pb: "exposed-admin", conf: "close", why: "RDP متاح من الشبكة." },
+    "docker": { pb: "exposed-admin", conf: "close", why: "Docker API مفتوح." },
+    "webmin": { pb: "exposed-admin", conf: "close", why: "لوحة إدارة Webmin مكشوفة." },
+    "ftp": { pb: "info-disclosure", conf: "close", why: "FTP مفتوح — أقرب نوع هو كشف معلومات؛ راجع لو بيسمح بدخول مجهول." },
+    "tftp": { pb: "info-disclosure", conf: "close", why: "TFTP مفتوح — نقل ملفات بدون مصادقة." },
+    "mysql": { pb: "info-disclosure", conf: "close", why: "MySQL متاح من الشبكة — أقرب نوع هو كشف معلومات." },
+    "postgresql": { pb: "info-disclosure", conf: "close", why: "PostgreSQL متاح من الشبكة — أقرب نوع هو كشف معلومات." },
+    "ms-sql-s": { pb: "info-disclosure", conf: "close", why: "SQL Server متاح من الشبكة — أقرب نوع هو كشف معلومات." },
+    "mongodb": { pb: "info-disclosure", conf: "close", why: "MongoDB متاح من الشبكة — أقرب نوع هو كشف معلومات." },
+    "redis": { pb: "info-disclosure", conf: "close", why: "Redis متاح من الشبكة — أقرب نوع هو كشف معلومات." },
+    "elasticsearch": { pb: "info-disclosure", conf: "close", why: "Elasticsearch متاح من الشبكة — أقرب نوع هو كشف معلومات." },
+    "memcached": { pb: "info-disclosure", conf: "close", why: "Memcached متاح من الشبكة — أقرب نوع هو كشف معلومات." },
+    "couchdb": { pb: "info-disclosure", conf: "close", why: "CouchDB متاح من الشبكة — أقرب نوع هو كشف معلومات." },
+    "oracle": { pb: "info-disclosure", conf: "close", why: "Oracle DB متاح من الشبكة — أقرب نوع هو كشف معلومات." }
+  };
+
+  /* ---------- أدوات نصية ---------- */
+  const ENT = { "&nbsp;": " ", "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'", "&apos;": "'" };
+  function clean(s) {
+    return String(s == null ? "" : s)
+      .replace(/<\s*(br|\/p|\/li|\/div|\/tr)[^>]*>/gi, "\n")
+      .replace(/<[^>]*>/g, " ")
+      .replace(/&(nbsp|amp|lt|gt|quot|#39|apos);/g, (m) => ENT[m] || " ")
+      .replace(/[ \t\u00a0]+/g, " ")
+      .replace(/\s*\n\s*/g, "\n")
+      .trim();
+  }
+  function clip(s, n) {
+    s = String(s == null ? "" : s).trim();
+    return s.length > n ? s.slice(0, n) + "…" : s;
+  }
+  function num(v) {
+    const n = parseFloat(String(v == null ? "" : v).replace(",", "."));
+    return isFinite(n) ? n : null;
+  }
+  function pbOf(id) {
+    if (!id) return null;
+    return PLAYBOOK.find((p) => p.id === id) || null;
+  }
+  /* اسم النوع للعرض — من غير ما نكرر الإنجليزي لو الاسم العربي فيه أصلًا */
+  function pbTitle(pb) {
+    if (!pb) return "";
+    if (/\([^)]*[A-Za-z][^)]*\)/.test(pb.ar)) return pb.ar;
+    return pb.ar + " (" + pb.en + ")";
+  }
+  function vectorOk(str) {
+    if (!str) return null;
+    const v = parseVector(String(str).replace(/^CVSS:[0-9.]+\//i, "CVSS:3.1/"));
+    return v ? vectorOf(v) : null;
+  }
+  function cweOf(raw) {
+    const s = String(raw == null ? "" : raw).trim();
+    if (!s) return null;
+    const m = s.match(/(\d{1,4})/);
+    return m ? "CWE-" + m[1] : null;
+  }
+
+  /* ---------- بناء المرشح ---------- */
+  function makeCandidate(o) {
+    const pb = pbOf(o.pb);
+    const v = o.vector ? vectorOk(o.vector) : null;
+    let score = null, scoreFrom = "";
+    if (pb) { score = cvss(pb.vector).score; scoreFrom = "library"; }
+    else if (v) { score = cvss(parseVector(v)).score; scoreFrom = "scanner"; }
+    else if (o.fixedScore != null && o.fixedScore >= 0 && o.fixedScore <= 10) { score = o.fixedScore; scoreFrom = "scanner"; }
+
+    const conf = pb ? (o.conf || "exact") : score != null ? "scored" : "none";
+    return {
+      id: "c" + Math.random().toString(36).slice(2, 9),
+      kind: o.kind,
+      label: o.label || "",
+      pb: pb ? pb.id : null,
+      conf,
+      why: o.why || (pb ? "مطابقة على نوع في الدليل." : score != null ? "الأداة أعطت درجة، بس مفيش نوع مطابق في الدليل." : "مفيش مطابقة في الدليل والأداة مدّتش درجة — محتاجة فرز يدوي."),
+      score, scoreFrom,
+      vector: pb ? vectorOf(pb.vector) : v,
+      fixedScore: pb || v ? null : (o.fixedScore != null ? o.fixedScore : null),
+      cwe: pb ? pb.cwe : (o.cwe || null),
+      asset: o.asset || "",
+      detail: clip(o.detail || "", 900),
+      refs: (o.refs || []).filter(Boolean).slice(0, 4),
+      rawRisk: o.rawRisk || "",
+      title: pb ? pbTitle(pb) : (o.title || "نتيجة بدون نوع مطابق"),
+      /* الافتراضي: المطابقات واللي لها درجة. اللي محتاج فرز بيظهر بس مش محدد. */
+      picked: score != null
+    };
+  }
+
+  /* ---------- مطابقة ZAP ---------- */
+  function zapCandidates(al) {
+    const name = al.name || al.alert || "";
+    if (!name) return [];
+    const risk = al.riskdesc || (al.riskcode != null ? "risk " + al.riskcode : "");
+    const inst = Array.isArray(al.instances) ? al.instances : [];
+    const first = inst[0] || {};
+    const site = al.__site || "";
+    const asset = first.uri || site || "";
+    let hit = null;
+    for (const r of ZAP_RULES) { if (r.re.test(name)) { hit = r; break; } }
+    let pb = hit ? hit.pb : null;
+    let why = hit ? hit.why : "";
+    let conf = hit ? (hit.conf || "exact") : null;
+    let cwe = cweOf(al.cweid);
+    /* لو الاسم مش مطابق، جرّب CWE اللي ZAP كتبه */
+    if (!pb && cwe) {
+      const mapped = CWE_MAP[String(cwe).replace("CWE-", "")];
+      if (mapped) { pb = mapped; conf = "close"; why = "ZAP كتب " + cwe + "، والدليل بيربط الرقم ده بالنوع ده."; }
+    }
+    const detail = [
+      "ZAP: " + name + (risk ? " — تقييم الأداة: " + risk : ""),
+      inst.length ? "عدد المواضع: " + inst.length : "",
+      asset ? "الرابط: " + asset : "",
+      first.param ? "المعامل: " + first.param + (first.method ? " (" + first.method + ")" : "") : "",
+      first.evidence ? "الدليل: " + clip(first.evidence, 200) : "",
+      al.desc ? "وصف الأداة: " + clip(clean(al.desc), 400) : ""
+    ].filter(Boolean).join("\n");
+    const refs = [];
+    if (cwe) refs.push("https://cwe.mitre.org/data/definitions/" + cwe.replace("CWE-", "") + ".html");
+    return [makeCandidate({
+      kind: "zap", label: name, title: name, pb, conf, why, cwe,
+      asset, detail, refs, rawRisk: risk
+    })];
+  }
+
+  /* ---------- مطابقة Nessus ---------- */
+  function nessusCandidate(el, hostName) {
+    const attr = (n) => (el.getAttribute(n) || "").trim();
+    const txt = (n) => {
+      const x = el.getElementsByTagName(n)[0];
+      return x ? clean(x.textContent) : "";
+    };
+    const name = attr("pluginName") || txt("plugin_name") || "إضافة بدون اسم";
+    const sev = attr("severity");
+    if (sev === "0") return null;                    /* معلوماتي — مش ثغرة */
+    const port = attr("port"), proto = attr("protocol"), svc = attr("svc_name");
+    const risk = txt("risk_factor") || (sev === "4" ? "Critical" : sev === "3" ? "High" : sev === "2" ? "Medium" : sev === "1" ? "Low" : "");
+    const cvss3v = attr("cvss3_vector") || txt("cvss3_vector");
+    const cvss2v = attr("cvss_vector") || txt("cvss_vector");
+    const sc3 = num(attr("cvss3_base_score") || txt("cvss3_base_score"));
+    const sc2 = num(attr("cvss_base_score") || txt("cvss_base_score"));
+    const cves = Array.from(el.getElementsByTagName("cve")).map((c) => clean(c.textContent)).filter(Boolean);
+    const cwes = Array.from(el.getElementsByTagName("cwe")).map((c) => clean(c.textContent)).filter(Boolean);
+    const cwe = cweOf(cwes[0] || "");
+
+    let hit = null;
+    for (const r of NESSUS_RULES) { if (r.re.test(name)) { hit = r; break; } }
+    let pb = hit ? hit.pb : null;
+    let why = hit ? hit.why : "";
+    let conf = hit ? (hit.conf || "exact") : null;
+    if (!pb && cwe) {
+      const mapped = CWE_MAP[String(cwe).replace("CWE-", "")];
+      if (mapped) { pb = mapped; conf = "close"; why = "الأداة كتبت " + cwe + "، والدليل بيربط الرقم ده بالنوع ده."; }
+    }
+    /* لو مفيش مطابقة: بنستخدم متجه/درجة الأداة نفسها لو موجودة، ومش بنخترع حاجة */
+    const vector = cvss3v || cvss2v || "";
+    const fixedScore = sc3 != null ? sc3 : sc2;
+
+    const asset = (hostName || "") + (port ? ":" + port + (proto ? "/" + proto : "") : "");
+    const detail = [
+      "Nessus: " + name + " (plugin " + attr("pluginID") + ")",
+      risk ? "تقييم الأداة: " + risk : "",
+      hostName ? "الجهاز: " + hostName : "",
+      port ? "المنفذ: " + port + "/" + proto + (svc ? " (" + svc + ")" : "") : "",
+      txt("synopsis") ? "الملخص: " + clip(txt("synopsis"), 220) : "",
+      txt("description") ? "الوصف: " + clip(txt("description"), 420) : "",
+      cves.length ? "CVE: " + cves.join(", ") : "",
+      txt("plugin_output") ? "مخرجات الفحص: " + clip(txt("plugin_output"), 300) : ""
+    ].filter(Boolean).join("\n");
+    const refs = [];
+    if (cwe) refs.push("https://cwe.mitre.org/data/definitions/" + cwe.replace("CWE-", "") + ".html");
+    cves.slice(0, 2).forEach((c) => refs.push("https://nvd.nist.gov/vuln/detail/" + c));
+
+    return makeCandidate({
+      kind: "nessus", label: name, title: name, pb, conf, why, cwe,
+      vector, fixedScore, asset, detail, refs, rawRisk: risk
+    });
+  }
+
+  /* ---------- مطابقة Nmap ---------- */
+  function nmapCandidate(p, hostName) {
+    const portid = p.getAttribute("portid") || "";
+    const proto = p.getAttribute("protocol") || "tcp";
+    const st = p.getElementsByTagName("state")[0];
+    const state = st ? st.getAttribute("state") : "";
+    if (state !== "open" && state !== "open|filtered") return null;
+
+    const svc = p.getElementsByTagName("service")[0];
+    const sname = svc ? (svc.getAttribute("name") || "") : "";
+    const product = svc ? (svc.getAttribute("product") || "") : "";
+    const version = svc ? (svc.getAttribute("version") || "") : "";
+    const extra = svc ? (svc.getAttribute("extrainfo") || "") : "";
+    const tunnel = svc ? (svc.getAttribute("tunnel") || "") : "";
+    const scripts = Array.from(p.getElementsByTagName("script")).map((s) => ({
+      id: s.getAttribute("id") || "", out: clean(s.getAttribute("output") || "")
+    }));
+    const vulnScript = scripts.find((s) => /vuln|dos|exploit/i.test(s.id) && /vulnerable|VULNERABLE/i.test(s.out));
+    const cveInScript = (scripts.map((s) => (s.id + " " + s.out).match(/CVE-\d{4}-\d{3,7}/i) || [])[0] || [])[0] || "";
+    const cveInId = (vulnScript && (vulnScript.id.match(/cve(\d{4})(\d{3,7})/i) || [])) || null;
+
+    let hit = NMAP_PORTS[portid] || NMAP_SERVICES[sname] || null;
+    /* منفذ TLS: لو nmap شاف SSL/TLS قديم في سكربت التشفير */
+    if (!hit) {
+      const tlsOut = scripts.filter((s) => /ssl|tls/i.test(s.id)).map((s) => s.out).join(" ");
+      if (tlsOut && /(SSLv[23]|TLSv1\.0|TLSv1\.1)/i.test(tlsOut)) {
+        hit = { pb: "weak-tls", conf: "exact", why: "سكربت nmap شاف إصدار TLS قديم (SSLv3/TLS 1.0/1.1) على المنفذ ده — النوع ده مطابق للدليل." };
+      }
+    }
+    /* سكربتات nmap اللي بتثبت حالة معينة بنفسها */
+    if (!hit) {
+      const smb = scripts.find((s) => /smb-security-mode|smb2-security-mode/i.test(s.id));
+      if (smb && /message_signing:\s*disabled|signing:\s*disabled/i.test(smb.out)) {
+        hit = { pb: "smb-signing", conf: "exact", why: "سكربت nmap قال إن توقيع SMB مش إجباري على الجهاز ده." };
+      }
+    }
+    if (!hit) {
+      const dns = scripts.find((s) => /dns-zone-transfer/i.test(s.id));
+      if (dns && /AXFR|zone transfer/i.test(dns.out) && !/failed/i.test(dns.out)) {
+        hit = { pb: "dns-zone-transfer", conf: "exact", why: "سكربت nmap قدر ينقل منطقة DNS (AXFR)." };
+      }
+    }
+
+    let pb = hit ? hit.pb : null;
+    let why = hit ? hit.why : "";
+    let conf = hit ? (hit.conf || "exact") : null;
+
+    /* سكربت قال إن الخدمة مصابة: بنسيبها محتاجة فرز إلا لو المنفذ نفسه مطابق */
+    if (!pb && vulnScript) {
+      why = "سكربت nmap (" + vulnScript.id + ") قال إن الخدمة مصابة — محتاج فرز وربط بالـCVE.";
+    } else if (!pb) {
+      why = "منفذ مفتوح بدون نوع مطابق في الدليل — محتاج فرز: إيه الخدمة وإيه اللي مكشوف منها.";
+    }
+
+    const cve = cveInScript || (cveInId ? "CVE-" + cveInId[1] + "-" + cveInId[2] : "");
+    const svcLine = [sname, product, version, extra].filter(Boolean).join(" ");
+    const asset = (hostName || "") + ":" + portid + "/" + proto;
+    const detail = [
+      "nmap: " + asset + (state !== "open" ? " (" + state + ")" : ""),
+      svcLine ? "الخدمة: " + svcLine : "",
+      tunnel ? "النفق: " + tunnel : "",
+      cve ? "CVE: " + cve : "",
+      vulnScript ? "سكربت: " + vulnScript.id + " — " + clip(vulnScript.out, 260) : "",
+      scripts.filter((s) => s.out && !(vulnScript && s.id === vulnScript.id)).slice(0, 2)
+        .map((s) => s.id + ": " + clip(s.out, 120)).join("\n")
+    ].filter(Boolean).join("\n");
+    const refs = [];
+    if (cve) refs.push("https://nvd.nist.gov/vuln/detail/" + cve);
+
+    const label = (sname ? sname : "منفذ " + portid) + " · " + portid + "/" + proto + (svcLine ? " — " + svcLine : "");
+    return makeCandidate({
+      kind: "nmap", label, title: (sname ? sname.toUpperCase() : "منفذ") + " " + portid + "/" + proto, pb, conf, why,
+      asset, detail, refs, rawRisk: state
+    });
+  }
+
+  /* ---------- حالة الاستيراد ---------- */
+  const S = {
+    cands: [], filter: "all", file: null, cancel: false, busy: false,
+    format: "", truncated: false, truncReason: "", errors: 0, skipped: 0
+  };
+
+  /* نسيب الصفحة تتنفس كل شوية — ده اللي بيمنع التجميد في الملفات الكبيرة */
+  let lastYield = Date.now();
+  async function maybeYield() {
+    if (Date.now() - lastYield > 35) {
+      lastYield = Date.now();
+      await new Promise((r) => setTimeout(r, 0));
+    }
+  }
+
+  /* ---------- قراءة الملف على قطع ---------- */
+  async function readChunks(file, onChunk) {
+    const dec = new TextDecoder("utf-8");
+    let off = 0;
+    const size = file.size;
+    while (off < size) {
+      if (S.cancel) throw new Error("__cancel__");
+      const end = Math.min(off + CHUNK, size);
+      const buf = await file.slice(off, end).arrayBuffer();
+      off = end;
+      const text = dec.decode(buf, { stream: off < size });
+      await onChunk(text, off, size);
+      /* نسيب المتصفح يرسم شريط التقدم — أهم سطر في الموضوع ده */
+      await new Promise((r) => setTimeout(r, 0));
+      if (off >= MAX_BYTES && off < size) { S.truncated = true; S.truncReason = "bytes"; return; }
+    }
+  }
+
+  function findTag(buf, tag) {
+    const low = buf.toLowerCase(), t = tag.toLowerCase();
+    let i = 0;
+    for (;;) {
+      const p = low.indexOf("<" + t, i);
+      if (p < 0) return -1;
+      const ch = buf.charAt(p + 1 + t.length);
+      if (ch === " " || ch === ">" || ch === "\n" || ch === "\r" || ch === "\t" || ch === "/") return p;
+      i = p + 1;
+    }
+  }
+
+  async function streamXml(file, tag, onRec) {
+    let buf = "";
+    const closeTag = "</" + tag.toLowerCase() + ">";
+    await readChunks(file, async (text, off, size) => {
+      buf += text;
+      for (;;) {
+        const p = findTag(buf, tag);
+        if (p < 0) break;
+        const q = buf.toLowerCase().indexOf(closeTag, p);
+        if (q < 0) break;
+        const block = buf.slice(p, q + closeTag.length);
+        buf = buf.slice(q + closeTag.length);
+        await onRec(block);
+        await maybeYield();
+      }
+      if (buf.length > MAX_RECORD) throw new Error("__record__");
+      onProg(off, size);
+    });
+  }
+
+  function matchBrace(s, start) {
+    let d = 0, inStr = false, esc2 = false;
+    for (let i = start; i < s.length; i++) {
+      const c = s[i];
+      if (inStr) {
+        if (esc2) esc2 = false;
+        else if (c === "\\") esc2 = true;
+        else if (c === '"') inStr = false;
+        continue;
+      }
+      if (c === '"') inStr = true;
+      else if (c === "{") d++;
+      else if (c === "}") { d--; if (!d) return i; }
+    }
+    return -1;
+  }
+
+  async function streamZap(file, onAlert) {
+    let buf = "", pos = 0, inAlerts = false, site = "";
+    await readChunks(file, async (text, off, size) => {
+      buf += text;
+      for (;;) {
+        if (!inAlerts) {
+          const k = buf.indexOf('"alerts"', pos);
+          if (k < 0) { pos = Math.max(pos, buf.length - 16); break; }
+          const before = buf.slice(0, k);
+          const m = before.match(/"@name"\s*:\s*"((?:[^"\\]|\\.)*)"/g);
+          if (m && m.length) {
+            const last = m[m.length - 1].replace(/^"@name"\s*:\s*"/, "").replace(/"$/, "");
+            try { site = JSON.parse('"' + last + '"'); } catch (e) { site = last; }
+          }
+          let i = k + 8;
+          while (i < buf.length && /\s/.test(buf[i])) i++;
+          if (i >= buf.length) { pos = k; break; }
+          if (buf[i] !== ":") { pos = k + 8; continue; }
+          i++;
+          while (i < buf.length && /\s/.test(buf[i])) i++;
+          if (i >= buf.length) { pos = k; break; }
+          if (buf[i] !== "[") { pos = i; continue; }
+          pos = i + 1;
+          inAlerts = true;
+          continue;
+        }
+        while (pos < buf.length && /[\s,]/.test(buf[pos])) pos++;
+        if (pos >= buf.length) break;
+        if (buf[pos] === "]") { inAlerts = false; pos++; continue; }
+        if (buf[pos] !== "{") { pos++; continue; }
+        const j = matchBrace(buf, pos);
+        if (j < 0) break;                       /* السجل لسه ما كملش — نستنى قطعة كمان */
+        let obj = null;
+        try { obj = JSON.parse(buf.slice(pos, j + 1)); } catch (e) { obj = null; }
+        pos = j + 1;
+        if (obj) { obj.__site = site; await onAlert(obj); await maybeYield(); }
+        else S.errors++;
+      }
+      /* تقليم البافر عشان الذاكرة ما تكبرش */
+      if (pos > 4 * 1024 * 1024) { buf = buf.slice(pos); pos = 0; }
+      onProg(off, size);
+    });
+  }
+
+  /* ---------- كشف الصيغة من المحتوى ---------- */
+  function detectFormat(head) {
+    const h = head.replace(/^\uFEFF/, "");
+    if (/<nmaprun[\s>]/i.test(h)) return "nmap";
+    if (/<NessusClientData_v2/i.test(h)) return "nessus";
+    if (/<ReportHost[\s>]/i.test(h) && /<ReportItem[\s>]/i.test(h)) return "nessus";
+    if (/<OWASPZAPReport/i.test(h) || /<alertitem[\s>]/i.test(h)) return "zapxml";
+    if (/"@programName"\s*:\s*"ZAP"/i.test(h)) return "zap";
+    if (/"alerts"\s*:/.test(h)) return "zap";
+    if (/<report[\s>]/i.test(h) && /<Issues[\s>]/i.test(h)) return "genericxml";
+    const t = h.trim();
+    if (t.startsWith("{") || t.startsWith("[")) return "json";
+    return "unknown";
+  }
+
+  /* ---------- قراءة سجل XML ---------- */
+  function xmlDoc(block) {
+    try {
+      const d = new DOMParser().parseFromString(block, "application/xml");
+      if (d.getElementsByTagName("parsererror").length) return null;
+      return d;
+    } catch (e) { return null; }
+  }
+
+  function nmapHost(block) {
+    const d = xmlDoc(block);
+    if (!d) { S.errors++; return; }
+    let addr = "", hostname = "";
+    const addrs = d.getElementsByTagName("address");
+    for (let i = 0; i < addrs.length; i++) {
+      const t = addrs[i].getAttribute("addrtype");
+      if (!addr && (t === "ipv4" || t === "ipv6")) addr = addrs[i].getAttribute("addr") || "";
+    }
+    const hn = d.getElementsByTagName("hostname")[0];
+    if (hn) hostname = hn.getAttribute("name") || "";
+    const name = hostname || addr || "host";
+    const ports = d.getElementsByTagName("port");
+    for (let i = 0; i < ports.length; i++) {
+      const c = nmapCandidate(ports[i], name);
+      if (c) push(c);
+    }
+  }
+
+  function nessusHost(block) {
+    const d = xmlDoc(block);
+    if (!d) { S.errors++; return; }
+    const rh = d.getElementsByTagName("ReportHost")[0];
+    if (!rh) return;
+    let hostName = rh.getAttribute("name") || "";
+    const tags = d.getElementsByTagName("tag");
+    for (let i = 0; i < tags.length; i++) {
+      if (tags[i].getAttribute("name") === "host-ip") { hostName = hostName || (tags[i].textContent || ""); break; }
+    }
+    const items = d.getElementsByTagName("ReportItem");
+    for (let i = 0; i < items.length; i++) {
+      const c = nessusCandidate(items[i], hostName);
+      if (c) push(c);
+      else S.skipped++;
+    }
+  }
+
+  function push(c) {
+    if (S.cands.length >= MAX_CANDIDATES) { S.truncated = true; S.truncReason = "count"; return; }
+    S.cands.push(c);
+  }
+
+  /* ---------- القراءة الكاملة ---------- */
+  async function parseFile(file) {
+    S.cancel = false; S.cands = []; S.truncated = false; S.truncReason = ""; S.errors = 0; S.skipped = 0;
+    const head = await file.slice(0, Math.min(file.size, 262144)).text();
+    const fmt = detectFormat(head);
+    S.format = fmt;
+
+    if (fmt === "nmap") await streamXml(file, "host", async (b) => nmapHost(b));
+    else if (fmt === "nessus") await streamXml(file, "ReportHost", async (b) => nessusHost(b));
+    else if (fmt === "zap") await streamZap(file, async (al) => { zapCandidates(al).forEach(push); });
+    else if (fmt === "zapxml") throw new Error("__zapxml__");
+    else if (fmt === "json") throw new Error("__notzap__");
+    else if (fmt === "genericxml") throw new Error("__notscan__");
+    else throw new Error("__unknown__");
+    return fmt;
+  }
+
+  /* ---------- واجهة: التقدم ---------- */
+  let lastPaint = 0;
+  function onProg(off, size) {
+    const now = Date.now();
+    if (now - lastPaint < 80 && off < size) return;
+    lastPaint = now;
+    const pct = Math.min(100, Math.round((off / size) * 100));
+    const fill = document.getElementById("imp-bar-fill");
+    if (fill) fill.style.width = pct + "%";
+    const p = document.getElementById("imp-prog-pct");
+    if (p) p.textContent = pct + "%";
+    const c = document.getElementById("imp-prog-count");
+    if (c) c.textContent = "اتقرأ " + S.cands.length + " نتيجة";
+    const s = document.getElementById("imp-prog-size");
+    if (s) s.textContent = (off / 1048576).toFixed(1) + " / " + (size / 1048576).toFixed(1) + " ميجا";
+  }
+
+  function showMsg(html, kind) {
+    const el = document.getElementById("imp-msg");
+    if (!el) return;
+    if (!html) { el.innerHTML = ""; return; }
+    el.innerHTML = `<div class="empty" style="margin-top:14px;padding:14px;text-align:start;${kind === "err" ? "border-color:rgba(248,81,73,.45);color:#ffb4b0" : kind === "warn" ? "border-color:rgba(227,179,65,.4);color:#f0d28a" : ""}">${html}</div>`;
+  }
+
+  /* ---------- واجهة: المعاينة ---------- */
+  const CONF_LABEL = {
+    exact: { t: "مطابقة مؤكدة", cls: "ok" },
+    close: { t: "مطابقة تقريبية", cls: "" },
+    scored: { t: "بدرجة الأداة", cls: "" },
+    none: { t: "بانتظار الفرز", cls: "" }
+  };
+
+  function rowHtml(c, i) {
+    const pb = c.pb ? PLAYBOOK.find((p) => p.id === c.pb) : null;
+    const lab = CONF_LABEL[c.conf] || CONF_LABEL.none;
+    const tool = c.kind === "nmap" ? "Nmap" : c.kind === "zap" ? "ZAP" : "Nessus";
+    const scoreHtml = c.score != null
+      ? `<span class="imp-score" style="color:${bandOf(c.score).color}">${c.score.toFixed(1)}</span><span class="imp-tag">${c.scoreFrom === "scanner" ? "درجة الأداة" : "درجة النوع في الدليل"}</span>`
+      : `<span class="imp-tri">بدون درجة CVSS</span>`;
+    const mapHtml = pb
+      ? `<span class="imp-tag ok">${esc(pb.ar)} · ${esc(pb.en)}</span>${pb.cwe ? `<span class="imp-tag ltr">${esc(pb.cwe)}</span>` : ""}`
+      : (c.cwe ? `<span class="imp-tag ltr">${esc(c.cwe)}</span>` : "");
+    return `<div class="imp-row" data-conf="${c.conf}" data-i="${i}">
+      <input type="checkbox" data-pick="${i}" ${c.picked ? "checked" : ""} aria-label="اختيار ${esc(c.title)}">
+      <div class="imp-main">
+        <div class="imp-t">
+          <span>${esc(c.title)}</span>
+          <span class="imp-tag ${lab.cls}">${lab.t}</span>
+          <span class="imp-tag ltr">${tool}</span>
+          ${scoreHtml}
+        </div>
+        ${c.asset ? `<div class="imp-src">${esc(c.asset)}</div>` : ""}
+        <div class="imp-why">${esc(c.why)}</div>
+        ${mapHtml ? `<div class="imp-map">${mapHtml}</div>` : ""}
+      </div>
+    </div>`;
+  }
+
+  async function renderPreview() {
+    const box = document.getElementById("imp-preview");
+    const list = document.getElementById("imp-list");
+    if (!box || !list) return;
+    box.hidden = false;
+    list.dataset.done = "";
+
+    const n = (k) => S.cands.filter((c) => c.conf === k).length;
+    document.getElementById("imp-total").textContent = String(S.cands.length);
+    document.getElementById("imp-mapped").textContent = String(n("exact"));
+    document.getElementById("imp-close").textContent = String(n("close") + n("scored"));
+    document.getElementById("imp-triage").textContent = String(n("none"));
+
+    document.getElementById("imp-file-name").textContent = S.file ? S.file.name : "—";
+    const fmtName = S.format === "nmap" ? "Nmap XML" : S.format === "nessus" ? "Nessus XML" : "ZAP JSON";
+    document.getElementById("imp-file-meta").textContent =
+      fmtName + (S.file ? " · " + (S.file.size / 1024).toFixed(0) + " KB" : "") + (S.truncated ? " · اتقرأ جزء من الملف" : "");
+
+    document.getElementById("imp-chips").querySelectorAll(".imp-chip").forEach((b) => {
+      const f = b.dataset.filter;
+      const count = f === "all" ? S.cands.length : f === "close" ? n("close") + n("scored") : n(f);
+      b.textContent = (f === "all" ? "الكل" : f === "exact" ? "مطابقة مؤكدة" : f === "close" ? "تقريبية/بدرجة الأداة" : "محتاجة فرز") + " (" + count + ")";
+      b.setAttribute("aria-pressed", f === S.filter ? "true" : "false");
+    });
+
+    if (!S.cands.length) {
+      list.innerHTML = `<div class="imp-empty">الملف اتقرا بس مفيش نتائج قابلة للاستيراد.${S.skipped ? " (اتجاهل " + S.skipped + " نتيجة معلوماتية بدون خطورة.)" : ""}</div>`;
+    } else {
+      /* بنرسم على دفعات — 2500 صف مرة واحدة بيجمّد الصفحة */
+      list.innerHTML = "";
+      const BATCH = 150;
+      for (let i = 0; i < S.cands.length; i += BATCH) {
+        const holder = document.createElement("div");
+        holder.innerHTML = S.cands.slice(i, i + BATCH).map((c, k) => rowHtml(c, i + k)).join("");
+        while (holder.firstChild) list.appendChild(holder.firstChild);
+        await new Promise((r) => setTimeout(r, 0));
+      }
+    }
+    applyFilter();
+    updateSelCount();
+    list.dataset.done = "1";
+  }
+
+  function applyFilter() {
+    const list = document.getElementById("imp-list");
+    if (!list) return;
+    list.querySelectorAll(".imp-row").forEach((r) => {
+      const f = S.filter;
+      const conf = r.dataset.conf;
+      const show = f === "all" || conf === f || (f === "close" && conf === "scored");
+      r.hidden = !show;
+    });
+  }
+
+  function updateSelCount() {
+    const sel = S.cands.filter((c) => c.picked).length;
+    const btn = document.getElementById("imp-add");
+    const lab = document.getElementById("imp-sel-count");
+    if (btn) { btn.disabled = sel === 0; btn.textContent = sel ? "أضف المحدد للثغرات (" + sel + ")" : "أضف المحدد للثغرات"; }
+    if (lab) lab.textContent = "محدد: " + sel + " من " + S.cands.length;
+  }
+
+  /* ---------- الإضافة ---------- */
+  function toFinding(c) {
+    const pb = c.pb ? PLAYBOOK.find((p) => p.id === c.pb) : null;
+    const tool = c.kind === "nmap" ? "Nmap" : c.kind === "zap" ? "ZAP" : "Nessus";
+    const parts = [];
+    if (pb) parts.push(pb.what);
+    parts.push("المصدر: فحص " + tool + (S.file ? " (" + S.file.name + ")" : "") + "\n" + c.detail);
+    if (!pb) parts.push("مفيش نوع مطابق في دليل الثغرات، والأداة مدّتش درجة CVSS كاملة — الثغرة محتاجة فرز يدوي قبل التقييم. مفيش درجة محسوبة لها في التقرير.");
+    const v = pb ? pb.vector : (c.vector ? parseVector(c.vector) : null);
+    return {
+      title: pb ? pbTitle(pb) : c.title,
+      asset: c.asset || "",
+      desc: parts.join("\n\n"),
+      impact: pb && window.HISN_REPORT ? HISN_REPORT.impactText(pb.vector, bandOf(cvss(pb.vector).score)) : "",
+      fix: pb ? (pb.fix || []).join("\n") : "",
+      refs: (c.refs || []).join("\n"),
+      vector: v ? vectorOf(v) : "",
+      pbId: pb ? pb.id : null,
+      cwe: pb ? pb.cwe : c.cwe,
+      fixedScore: pb || v ? null : (c.fixedScore != null ? c.fixedScore : null),
+      triage: !pb && !v && c.fixedScore == null,
+      source: {
+        kind: c.kind, tool, label: c.label, conf: c.conf, why: c.why,
+        risk: c.rawRisk || "", file: S.file ? S.file.name : "", at: Date.now()
+      }
+    };
+  }
+
+  function addSelected() {
+    const picked = S.cands.filter((c) => c.picked);
+    if (!picked.length) return;
+    if (picked.length > 400 && !confirm("هتضيف " + picked.length + " ثغرة للقائمة. ده هيكبّر التقرير ويبطّأ المتصفح شوية. نكمل؟")) return;
+    const made = picked.map(toFinding);
+    HISN_FINDINGS.addMany(made);
+    const tri = made.filter((f) => f.triage).length;
+    toast("اتضافت " + made.length + " ثغرة من الفحص" + (tri ? " — منها " + tri + " محتاجة فرز" : ""));
+    S.cands.forEach((c) => { c.picked = false; });
+    resetAll();
+    switchTab("findings");
+  }
+
+  /* ---------- دورة الملف ---------- */
+  function resetAll() {
+    S.cands = []; S.filter = "all"; S.file = null; S.format = ""; S.truncated = false; S.truncReason = "";
+    S.errors = 0; S.skipped = 0;
+    const box = document.getElementById("imp-preview");
+    if (box) box.hidden = true;
+    const inp = document.getElementById("imp-file-input");
+    if (inp) inp.value = "";
+    const pr = document.getElementById("imp-progress");
+    if (pr) pr.hidden = true;
+    showMsg("");
+  }
+
+  async function handleFile(file) {
+    if (!file || S.busy) return;
+    resetAll();
+    S.file = file; S.busy = true;
+    const pr = document.getElementById("imp-progress");
+    if (pr) pr.hidden = false;
+    onProg(0, file.size || 1);
+    showMsg("");
+    try {
+      if (file.size > MAX_BYTES) {
+        showMsg("الملف " + (file.size / 1048576).toFixed(0) + " ميجا، وأقصى حجم بنقراه " + (MAX_BYTES / 1048576) + " ميجا. قسّم الفحص لملفات أصغر، أو استورد الجزء اللي يهمك.", "warn");
+      }
+      const fmt = await parseFile(file);
+      if (!S.cands.length) {
+        showMsg("الملف اتقرا (" + (fmt === "nmap" ? "Nmap" : fmt === "nessus" ? "Nessus" : "ZAP") + ") بس مفيش نتائج قابلة للاستيراد." + (S.skipped ? " اتجاهل " + S.skipped + " نتيجة معلوماتية." : ""), "warn");
+      } else {
+        await renderPreview();
+        const box = document.getElementById("imp-preview");
+        if (box) box.scrollIntoView({ block: "start", behavior: "smooth" });
+        if (S.truncated) showMsg(S.truncReason === "count"
+          ? "الملف فيه أكتر من " + MAX_CANDIDATES + " نتيجة — عرضنا أول " + S.cands.length + ". صغّر نطاق الفحص، أو قسّم الملف، أو استورد الجزء اللي يهمك."
+          : "الملف أكبر من " + (MAX_BYTES / 1048576) + " ميجا — قرينا أول جزء وعرضنا " + S.cands.length + " نتيجة. قسّم الملف لو محتاج الباقي.", "warn");
+        else if (S.errors) showMsg("اتخطينا " + S.errors + " سجل مش مقروء في الملف (XML/JSON مقطوع غالبًا). الباقي اتقرا عادي.", "warn");
+        else if (S.skipped) showMsg("اتجاهل " + S.skipped + " نتيجة معلوماتية (severity 0) لأنها مش ثغرات.", "");
+      }
+    } catch (e) {
+      const k = e && e.message;
+      if (k === "__cancel__") showMsg("اتلغى الاستيراد.", "");
+      else if (k === "__zapxml__") showMsg("ده تقرير ZAP بصيغة XML. الأداة بتقرا ZAP بصيغة JSON — من ZAP: <b>Report → Generate Report</b> واختار <b>JSON</b>.", "err");
+      else if (k === "__notzap__") showMsg("الملف JSON بس مش تقرير ZAP — مفيش فيه <code>alerts</code>.", "err");
+      else if (k === "__notscan__") showMsg("الملف XML بس مش من Nmap ولا Nessus.", "err");
+      else if (k === "__record__") showMsg("فيه سجل واحد في الملف أكبر من 6 ميجا — الملف مش بالشكل المتوقع.", "err");
+      else showMsg("مش عارفين نوع الملف. المدعوم: <b>Nmap XML</b> (nmap -oX)، <b>ZAP JSON</b>، <b>Nessus</b> (.nessus).", "err");
+    } finally {
+      S.busy = false;
+      const pr2 = document.getElementById("imp-progress");
+      if (pr2) pr2.hidden = true;
+    }
+  }
+
+  /* ---------- الربط ---------- */
+  function init() {
+    const zone = document.getElementById("imp-zone");
+    const input = document.getElementById("imp-file-input");
+    if (!zone || !input) return;
+
+    const open = () => input.click();
+    zone.addEventListener("click", open);
+    zone.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+    });
+    ["dragenter", "dragover"].forEach((ev) => zone.addEventListener(ev, (e) => {
+      e.preventDefault(); zone.classList.add("over");
+    }));
+    ["dragleave", "drop"].forEach((ev) => zone.addEventListener(ev, (e) => {
+      e.preventDefault(); zone.classList.remove("over");
+    }));
+    zone.addEventListener("drop", (e) => {
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) handleFile(f);
+    });
+    input.addEventListener("change", () => {
+      if (input.files && input.files[0]) handleFile(input.files[0]);
+    });
+
+    const cancel = document.getElementById("imp-cancel");
+    if (cancel) cancel.addEventListener("click", () => { S.cancel = true; });
+
+    const chips = document.getElementById("imp-chips");
+    if (chips) chips.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-filter]");
+      if (!b) return;
+      S.filter = b.dataset.filter;
+      chips.querySelectorAll(".imp-chip").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+      applyFilter();
+    });
+
+    const list = document.getElementById("imp-list");
+    if (list) list.addEventListener("change", (e) => {
+      const cb = e.target.closest("[data-pick]");
+      if (!cb) return;
+      const c = S.cands[+cb.dataset.pick];
+      if (c) c.picked = cb.checked;
+      updateSelCount();
+    });
+
+    const sel = (mode) => {
+      S.cands.forEach((c) => {
+        if (mode === "all") c.picked = true;
+        else if (mode === "none") c.picked = false;
+        else c.picked = c.score != null;      /* المطابقات واللي له درجة */
+      });
+      const list2 = document.getElementById("imp-list");
+      if (list2) list2.querySelectorAll("[data-pick]").forEach((cb) => {
+        const c = S.cands[+cb.dataset.pick];
+        if (c) cb.checked = c.picked;
+      });
+      updateSelCount();
+    };
+    const bm = document.getElementById("imp-sel-mapped");
+    if (bm) bm.addEventListener("click", () => sel("mapped"));
+    const ba = document.getElementById("imp-sel-all");
+    if (ba) ba.addEventListener("click", () => sel("all"));
+    const bn = document.getElementById("imp-sel-none");
+    if (bn) bn.addEventListener("click", () => sel("none"));
+    const add = document.getElementById("imp-add");
+    if (add) add.addEventListener("click", addSelected);
+    const rs = document.getElementById("imp-reset");
+    if (rs) rs.addEventListener("click", () => { resetAll(); showMsg(""); });
+
+    /* زر في تبويب الثغرات يوديك للاستيراد */
+    const jump = document.getElementById("fl-import");
+    if (jump) jump.addEventListener("click", () => switchTab("import"));
+  }
+
+  return { init, handleFile, all: () => S.cands };
+})();
+window.HISN_IMPORT = HISN_IMPORT;
+
 
 /* ============================================================================
    التقرير النهائي
@@ -5288,6 +6369,10 @@ const HISN_REPORT = (function () {
   /* ---------- أولوية كل ثغرة (تستخدمها خطة الإصلاح) ---------- */
   function priorityOf(f) {
     const s = HISN_FINDINGS.scoreOf(f);
+    if (s == null) {
+      /* مفيش درجة: مينفعش نحطها في خطة إصلاح بترتيب درجة — تروح لصندوق الفرز */
+      return { tier: 4, verdict: { title: "فرز يدوي أولًا", action: "راجعها وحدد نوعها ودرجتها قبل ما تدخل خطة الإصلاح." }, score: 0, kev: false, epss: null };
+    }
     const epss = f.epss ? f.epss.p : null;
     const kev = !!(f.kev && f.kev.inKev);
     const v = HISN_RISK.verdict(s, epss === null ? null : { p: epss }, { inKev: kev });
@@ -5299,7 +6384,7 @@ const HISN_REPORT = (function () {
   }
 
   function tierLabel(t) {
-    return t === 0 ? "فورًا (استغلال مؤكد)" : t === 1 ? "خلال 48 ساعة" : t === 2 ? "خلال أسبوع" : "خلال شهر";
+    return t === 0 ? "فورًا (استغلال مؤكد)" : t === 1 ? "خلال 48 ساعة" : t === 2 ? "خلال أسبوع" : t === 4 ? "محتاجة فرز يدوي" : "خلال شهر";
   }
 
   /* ---------- الرسم: توزيع الخطورة ---------- */
@@ -5308,7 +6393,12 @@ const HISN_REPORT = (function () {
     const names = { critical: "حرجة", high: "مرتفعة", medium: "متوسطة", low: "منخفضة", none: "لا شيء" };
     const colors = { critical: "#f85149", high: "#f0883e", medium: "#e3b341", low: "#3fb950", none: "#7d8b99" };
     const counts = { critical: 0, high: 0, medium: 0, low: 0, none: 0 };
-    findings.forEach((f) => { counts[HISN_FINDINGS.bandOfFinding(f).cls]++; });
+    let triageN = 0;
+    findings.forEach((f) => {
+      const b = HISN_FINDINGS.bandOfFinding(f);
+      if (b.cls === "triage") triageN++;
+      else counts[b.cls]++;
+    });
     const total = findings.length || 1;
     const max = Math.max(1, ...order.map((k) => counts[k]));
 
@@ -5334,15 +6424,17 @@ const HISN_REPORT = (function () {
         <text x="8" y="${y + 19}" text-anchor="start" direction="ltr" class="ch-val">${counts[k]}${counts[k] ? " · " + pctv + "%" : ""}</text>`;
     }).join("");
 
+    const triageRow = triageN ? `<p class="p-chart-note muted">+ ${triageN} ثغرة مستوردة من فحص لسه بانتظار الفرز — من غير درجة CVSS لحد ما تتقيّم.</p>` : "";
     return `<svg class="p-chart" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="توزيع الثغرات حسب الخطورة" xmlns="http://www.w3.org/2000/svg">
       ${rows}
-    </svg>`;
+    </svg>${triageRow}`;
   }
 
   /* ---------- تفاصيل ثغرة (تقني) ---------- */
   function findingBlock(f, idx) {
     const s = HISN_FINDINGS.scoreOf(f);
     const band = HISN_FINDINGS.bandOfFinding(f);
+    const sTxt = s == null ? "بدون درجة" : s.toFixed(1);
     const pb = f.pbId ? PLAYBOOK.find((p) => p.id === f.pbId) : null;
     const fixItems = lines(f.fix);
     const refItems = lines(f.refs);
@@ -5352,6 +6444,7 @@ const HISN_REPORT = (function () {
     if (f.epss) extra.push(`<span class="p-badge"><b>EPSS</b> ${(f.epss.p * 100).toFixed(1)}%</span>`);
     if (kev) extra.push(`<span class="p-badge p-badge-bad"><b>CISA KEV</b> مستغلة فعليًا${f.kev.due ? " · " + esc(f.kev.due) : ""}</span>`);
     if (f.cwe) extra.push(`<span class="p-badge ltr">${esc(f.cwe)}</span>`);
+    if (f.source) extra.push(`<span class="p-badge">فحص آلي · ${esc(f.source.tool || "")}</span>`);
     const atk = (pb && ATTACK_MAP[pb.id]) || [];
     if (atk.length) extra.push(`<span class="p-badge ltr">${atk.map((t) => esc(t.id)).join(" · ")}</span>`);
 
@@ -5359,7 +6452,7 @@ const HISN_REPORT = (function () {
       <div class="p-find-head">
         <span class="p-find-n">F${idx + 1}</span>
         <h5>${esc(f.title || "ثغرة")}</h5>
-        <span class="p-sev" style="color:${band.color};border-color:${band.color}">${esc(band.ar)} · ${s.toFixed(1)}</span>
+        <span class="p-sev" style="color:${band.color};border-color:${band.color}">${esc(band.ar)}${s == null ? "" : " · " + s.toFixed(1)}</span>
       </div>
       <div class="p-find-meta">
         <span><b>الأصل:</b> ${esc(f.asset || "—")}</span>
@@ -5370,7 +6463,7 @@ const HISN_REPORT = (function () {
         <p class="p-lbl">الوصف</p>
         <p>${esc(f.desc || "—").replace(/\n/g, "<br>")}</p>
         <p class="p-lbl">الأثر على الأعمال</p>
-        <p>${esc(f.impact || impactText(parseVector(f.vector) || DEFAULT_VECTOR, band)).replace(/\n/g, "<br>")}</p>
+        <p>${esc(f.impact || (s == null ? "مش متحدد لحد ما تتفرز الثغرة وتتقيّم." : impactText(parseVector(f.vector) || DEFAULT_VECTOR, band))).replace(/\n/g, "<br>")}</p>
         <p class="p-lbl">الإصلاح</p>
         ${fixItems.length ? `<ol>${fixItems.map((x) => `<li>${esc(x.replace(/^[-•\d.\s]+/, ""))}</li>`).join("")}</ol>` : "<p>—</p>"}
         ${atk.length ? `<p class="p-lbl">تقنيات ATT&amp;CK المتوقعة</p>
@@ -5388,14 +6481,14 @@ const HISN_REPORT = (function () {
     const fixItems = lines(f.fix);
 
     const what = plain ? plain.what : (f.desc || "—");
-    const impact = plain ? plain.impact : (f.impact || impactText(parseVector(f.vector) || DEFAULT_VECTOR, band));
+    const impact = plain ? plain.impact : (f.impact || (s == null ? "الثغرة دي لسه محتاجة فرز، وبعدها نقدر نقول إيه اللي ممكن يحصل للشركة." : impactText(parseVector(f.vector) || DEFAULT_VECTOR, band)));
     const fix = plain ? plain.fix : (fixItems.length ? fixItems[0] : "راجع فريق التطوير للإصلاح.");
 
     return `<section class="p-find p-find-plain">
       <div class="p-find-head">
         <span class="p-find-n">F${idx + 1}</span>
         <h5>${esc(f.title || "مشكلة")}</h5>
-        <span class="p-sev" style="color:${band.color};border-color:${band.color}">خطورة ${esc(band.ar)}</span>
+        <span class="p-sev" style="color:${band.color};border-color:${band.color}">${s == null ? esc(band.ar) : "خطورة " + esc(band.ar)}</span>
       </div>
       <div class="p-find-body">
         <p class="p-lbl">المشكلة بكلام بسيط</p>
@@ -5412,7 +6505,7 @@ const HISN_REPORT = (function () {
   /* ---------- خطة الإصلاح ---------- */
   function planBlock(findings) {
     const rows = findings.map((f) => ({ f, p: priorityOf(f) }));
-    const tiers = [0, 1, 2, 3];
+    const tiers = [0, 1, 2, 3, 4];
     const out = tiers.map((t) => {
       const group = rows.filter((r) => r.p.tier === t).sort((a, b) => b.p.score - a.p.score);
       if (!group.length) return "";
@@ -5420,7 +6513,7 @@ const HISN_REPORT = (function () {
         <div class="p-tier-h"><span class="p-tier-tag t${t}">${esc(tierLabel(t))}</span><span class="muted">${group.length} ثغرة</span></div>
         <ol class="p-tier-list">
           ${group.map((r) => {
-            const first = lines(r.f.fix)[0] || "راجع تفاصيل الإصلاح في القسم الخاص بالثغرة.";
+            const first = lines(r.f.fix)[0] || (r.p.tier === 4 ? "حدد نوعها ودرجتها الأول، وبعدها اكتب خطوات الإصلاح." : "راجع تفاصيل الإصلاح في القسم الخاص بالثغرة.");
             return `<li><b>${esc(r.f.title || "ثغرة")}</b> — ${esc(first.replace(/^[-•\d.\s]+/, ""))}</li>`;
           }).join("")}
         </ol>
@@ -5446,11 +6539,16 @@ const HISN_REPORT = (function () {
   /* ---------- الملخص التنفيذي ---------- */
   function execSummary(findings) {
     const counts = { critical: 0, high: 0, medium: 0, low: 0, none: 0 };
-    findings.forEach((f) => { counts[HISN_FINDINGS.bandOfFinding(f).cls]++; });
+    let triageN = 0;
+    findings.forEach((f) => {
+      const b = HISN_FINDINGS.bandOfFinding(f);
+      if (b.cls === "triage") triageN++;
+      else counts[b.cls]++;
+    });
     const kevCount = findings.filter((f) => f.kev && f.kev.inKev).length;
-    const scores = findings.map((f) => HISN_FINDINGS.scoreOf(f));
-    const max = Math.max(...scores);
-    const avg = scores.reduce((a, b) => a + b, 0) / scores.length;
+    const scores = findings.map((f) => HISN_FINDINGS.scoreOf(f)).filter((x) => x != null);
+    const max = scores.length ? Math.max(...scores) : null;
+    const avg = scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : null;
     const urgent = findings
       .map((f) => ({ f, p: priorityOf(f) }))
       .sort((a, b) => a.p.tier - b.p.tier || b.p.score - a.p.score)
@@ -5463,6 +6561,7 @@ const HISN_REPORT = (function () {
         <p>اتفحص <b>${esc(rep.scope || "الموقع")}</b>${rep.date ? " بتاريخ " + esc(arabicDate(rep.date)) : ""}، واتلقى <b>${findings.length}</b> ${pl(findings.length, "مشكلة أمنية", "مشاكل أمنية")}.</p>
         <p>${worst ? `منها <b>${worst}</b> ${pl(worst, "مشكلة خطيرة", "مشاكل خطيرة")} لازم تتصلح بسرعة،` : "مفيش مشاكل خطيرة،"}${counts.medium ? ` و<b>${counts.medium}</b> متوسطة تتحل في خطة الصيانة،` : ""} والباقي تحسينات.</p>
         ${kevCount ? `<p>وفيه <b>${kevCount}</b> ${pl(kevCount, "مشكلة معروفة", "مشاكل معروفة")} إن المهاجمين بيستغلوها فعليًا في العالم الحقيقي — دي أولوية قصوى.</p>` : ""}
+        ${triageN ? `<p>وفيه <b>${triageN}</b> ${pl(triageN, "نتيجة", "نتائج")} من الفحص الآلي لسه بانتظار الفرز، من غير درجة — متحسبتش في الأرقام فوق.</p>` : ""}
         <p class="p-exec-do"><b>ابدأ بإيه:</b></p>
         <ol>${urgent.map((u) => `<li>${esc(u.f.title || "مشكلة")} — ${esc(u.p.verdict.title)}</li>`).join("")}</ol>
       </section>`;
@@ -5472,9 +6571,10 @@ const HISN_REPORT = (function () {
       <h4>الملخص التنفيذي</h4>
       <p>اتفحص <b>${esc(rep.scope || "النطاق المتفق عليه")}</b>${rep.date ? " بتاريخ " + esc(arabicDate(rep.date)) : ""}. إجمالي الثغرات: <b>${findings.length}</b>
         (حرجة ${counts.critical} · مرتفعة ${counts.high} · متوسطة ${counts.medium} · منخفضة ${counts.low}).</p>
-      <p>أعلى درجة CVSS: <b>${max.toFixed(1)}</b> — متوسط الدرجات <b>${avg.toFixed(1)}</b>.${kevCount ? ` وفيه <b>${kevCount}</b> ثغرة مدرجة في كتالوج CISA للمستغل فعليًا.` : ""}</p>
+      <p>${max == null ? "مفيش درجة CVSS لأي ثغرة لحد دلوقتي." : `أعلى درجة CVSS: <b>${max.toFixed(1)}</b> — متوسط الدرجات <b>${avg.toFixed(1)}</b>.`}${kevCount ? ` وفيه <b>${kevCount}</b> ثغرة مدرجة في كتالوج CISA للمستغل فعليًا.` : ""}</p>
+      ${triageN ? `<p>وفيه <b>${triageN}</b> ثغرة مستوردة من فحص آلي لسه بانتظار الفرز، من غير درجة CVSS — متحسبتش في التوزيع ولا في المتوسط.</p>` : ""}
       <p class="p-exec-do"><b>أول 3 حاجات تتعمل:</b></p>
-      <ol>${urgent.map((u) => `<li><b>${esc(u.f.title || "ثغرة")}</b> (${HISN_FINDINGS.scoreOf(u.f).toFixed(1)}) — ${esc(u.p.verdict.title)}: ${esc(u.p.verdict.action)}</li>`).join("")}</ol>
+      <ol>${urgent.map((u) => `<li><b>${esc(u.f.title || "ثغرة")}</b> (${HISN_FINDINGS.scoreText(u.f)}) — ${esc(u.p.verdict.title)}: ${esc(u.p.verdict.action)}</li>`).join("")}</ol>
     </section>`;
   }
 
@@ -5491,13 +6591,12 @@ const HISN_REPORT = (function () {
 
     const rows = findings.map((f, i) => {
       const b = HISN_FINDINGS.bandOfFinding(f);
-      const s = HISN_FINDINGS.scoreOf(f);
       return `<tr>
         <td class="ltr">F${i + 1}</td>
         <td>${esc(f.title || "—")}</td>
         <td>${esc(f.asset || "—")}</td>
         <td><span class="p-dot" style="background:${b.color}"></span> ${esc(b.ar)}</td>
-        <td class="ltr">${rep.plain ? "—" : s.toFixed(1)}</td>
+        <td class="ltr">${rep.plain ? "—" : HISN_FINDINGS.scoreText(f)}</td>
       </tr>`;
     }).join("");
 
@@ -5570,14 +6669,14 @@ const HISN_REPORT = (function () {
       const b = HISN_FINDINGS.bandOfFinding(f);
       const s = HISN_FINDINGS.scoreOf(f);
       const kev = f.kev && f.kev.inKev ? " [KEV]" : "";
-      out.push(`  F${i + 1} — ${f.title || "ثغرة"} — ${b.ar} (${s.toFixed(1)})${kev}`);
+      out.push(`  F${i + 1} — ${f.title || "ثغرة"} — ${b.ar}${s == null ? " (بدون درجة)" : " (" + s.toFixed(1) + ")"}${kev}`);
     });
     out.push("");
     findings.forEach((f, i) => {
       const b = HISN_FINDINGS.bandOfFinding(f);
       const plain = f.pbId && PLAIN_MAP[f.pbId] ? PLAIN_MAP[f.pbId] : null;
       out.push(`F${i + 1}: ${f.title || "ثغرة"}`);
-      out.push(`  الخطورة: ${b.ar} — ${HISN_FINDINGS.scoreOf(f).toFixed(1)}/10`);
+      out.push(`  الخطورة: ${b.ar}${HISN_FINDINGS.scoreOf(f) == null ? " — بدون درجة (بانتظار الفرز)" : " — " + HISN_FINDINGS.scoreOf(f).toFixed(1) + "/10"}`);
       if (f.asset) out.push(`  الأصل: ${f.asset}`);
       if (!rep.plain && f.vector) out.push(`  المتجه: ${f.vector}`);
       out.push(`  الوصف: ${rep.plain && plain ? plain.what : (f.desc || "—")}`);
@@ -5709,7 +6808,7 @@ const HISN_CHAIN = (function () {
   }
 
   /* الترتيب الآلي: المرحلة الأول، وبعدين الأعلى خطورة */
-  const byStage = (a, b) => stageOf(a) - stageOf(b) || HISN_FINDINGS.scoreOf(b) - HISN_FINDINGS.scoreOf(a);
+  const byStage = (a, b) => stageOf(a) - stageOf(b) || (HISN_FINDINGS.scoreOf(b) || 0) - (HISN_FINDINGS.scoreOf(a) || 0);
 
   /* يختار كل الثغرات ويرتبها — بيستخدمه الوضع الافتراضي وزر «إعادة الترتيب» */
   function selectAll() {
@@ -5727,7 +6826,7 @@ const HISN_CHAIN = (function () {
   /* خطورة السلسلة: أعلى ثغرة + دفعة لكل خطوة إضافية، بحد أقصى 10 */
   function chainScore(items) {
     if (!items.length) return 0;
-    const scores = items.map((f) => HISN_FINDINGS.scoreOf(f));
+    const scores = items.map((f) => HISN_FINDINGS.scoreOf(f) || 0);
     const max = Math.max(...scores);
     if (items.length === 1) return max;
     const bonus = 0.7 * (items.length - 1);
@@ -5736,7 +6835,7 @@ const HISN_CHAIN = (function () {
 
   function explain(items) {
     if (items.length < 2) return "اختار ثغرتين على الأقل عشان تتكوّن سلسلة.";
-    const max = Math.max(...items.map((f) => HISN_FINDINGS.scoreOf(f)));
+    const max = Math.max(...items.map((f) => HISN_FINDINGS.scoreOf(f) || 0));
     const total = chainScore(items);
     const kev = items.some((f) => f.kev && f.kev.inKev);
     return `أعلى ثغرة في السلسلة درجتها ${max.toFixed(1)}، و${items.length} خطوات مترابطة بتوصل المهاجم لهدف أبعد من أي ثغرة لوحدها، فالخطورة المجمّعة ${total.toFixed(1)}.` +
@@ -5780,7 +6879,7 @@ const HISN_CHAIN = (function () {
             <text x="${x + bw - 12}" y="${y + 22}" text-anchor="start" direction="rtl" font-size="10.5" fill="${color}">${esc(stageName(f))}</text>
             <text x="${x + bw - 12}" y="${y + 45}" text-anchor="start" direction="rtl" font-size="12.5" fill="#e9eff5">${esc(title)}</text>
           </g>
-          <text x="${x + 12}" y="${y + bh - 12}" text-anchor="start" direction="ltr" font-size="12" fill="${color}" font-weight="700">${sc.toFixed(1)}</text>
+          <text x="${x + 12}" y="${y + bh - 12}" text-anchor="start" direction="ltr" font-size="12" fill="${color}" font-weight="700">${sc == null ? "—" : sc.toFixed(1)}</text>
           <text x="${x + 12}" y="${y + 22}" text-anchor="start" direction="ltr" font-size="10" fill="#6d7f91">${i + 1}</text>
         </g>`);
       if (i < n - 1) {
@@ -5826,7 +6925,7 @@ const HISN_CHAIN = (function () {
         <input type="checkbox" data-cid="${f.id}" ${on ? "checked" : ""}>
         <span class="ch-dot" style="background:${stageColor(f)}" aria-hidden="true"></span>
         <span class="ch-info"><span class="ch-name">${esc(f.title || "ثغرة")}</span><span class="ch-stage">${esc(stageName(f))}</span></span>
-        <span class="sev sev-${b.cls}"><span class="n">${HISN_FINDINGS.scoreOf(f).toFixed(1)}</span></span>
+        <span class="sev sev-${b.cls}">${HISN_FINDINGS.scoreOf(f) == null ? "بانتظار الفرز" : '<span class="n">' + HISN_FINDINGS.scoreOf(f).toFixed(1) + "</span>"}</span>
         ${on ? `<span class="ch-order">${order}</span>` : ""}
       </label>`;
     }).join("");

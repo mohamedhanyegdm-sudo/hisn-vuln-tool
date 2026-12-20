@@ -147,6 +147,8 @@ ul.plain{list-style:disc}
 .sev-medium{color:var(--med)}
 .sev-low{color:var(--low)}
 .sev-none{color:var(--none)}
+.sev-triage{color:#6d5bd0}
+.p-chart-note{font-size:8.5pt;margin:1.2mm 0 0}
 .dot{display:inline-block;width:2.2mm;height:2.2mm;border-radius:50%;margin-inline-end:1.6mm;vertical-align:middle}
 .empty-note{max-width:210mm;margin:40px auto;background:#fff;border:1px solid #dfe4ea;border-radius:12px;padding:22px;text-align:center;color:#3d4652;font-size:14px;line-height:1.8}
 @page{size:A4;margin:0}
@@ -273,6 +275,8 @@ const BANDS = [
   { min: 7.0, max: 8.9, ar: "مرتفعة", en: "High", cls: "high", color: "#c2410c" },
   { min: 9.0, max: 10.0, ar: "حرجة", en: "Critical", cls: "critical", color: "#b42318" }
 ];
+/* ثغرة من فحص آلي بدون مطابقة وبدون درجة: مفيش درجة أصلًا — «بانتظار الفرز» */
+const TRIAGE_BAND = { min: -1, max: -1, ar: "بانتظار الفرز", en: "Pending triage", cls: "triage", color: "#6d5bd0" };
 const DEFAULT_VECTOR = { AV: "N", AC: "L", PR: "N", UI: "N", S: "U", C: "H", I: "H", A: "H" };
 function bandOf(score) { return BANDS.find((b) => score >= b.min && score <= b.max) || BANDS[0]; }
 function parseVector(str) {
@@ -986,20 +990,30 @@ function findingId(i) {
   return "VULN-" + y + "-" + refNum() + "-" + pad2(i + 1);
 }
 function norm(f, i) {
-  const v = parseVector(f.vector) || DEFAULT_VECTOR;
-  const score = cvss(v).score;
-  const band = bandOf(score);
+  const pv = parseVector(f.vector);
+  let v = pv, score = null;
+  if (pv) score = cvss(pv).score;
+  else if (typeof f.fixedScore === "number" && f.fixedScore >= 0 && f.fixedScore <= 10) score = f.fixedScore;
+  const unscored = f.triage || score == null;
+  const band = unscored ? TRIAGE_BAND : bandOf(score);
   const p = f.pbId ? PB.find((x) => x.id === f.pbId) || null : null;
-  return { f, i, v, score, band, p, id: findingId(i) };
+  return { f, i, v, score, band, p, unscored, id: findingId(i) };
+}
+/* رقم الدرجة كنص — «بدون درجة» بدل صفر مخترع */
+function scoreStr(n, lang) {
+  if (n.score == null) return lang === "en" ? "Not scored" : "بدون درجة";
+  return n.score.toFixed(1);
 }
 function firstPara(t) { return lines(t)[0] || ""; }
+/* الاسم العربي فيه إنجليزي بين قوسين؟ يبقى مش هنضيفه تاني */
+function arHasEn(ar) { return /\([^)]*[A-Za-z][^)]*\)/.test(String(ar || "")); }
 function nameOf(n, lang) {
-  if (n.p) return lang === "en" ? n.p.en : n.p.ar + " (" + n.p.en + ")";
+  if (n.p) return lang === "en" ? n.p.en : (arHasEn(n.p.ar) ? n.p.ar : n.p.ar + " (" + n.p.en + ")");
   return n.f.title || (lang === "en" ? "Unnamed finding" : "ثغرة بدون عنوان");
 }
 /* نفس الاسم بس بعلامة bdi حول الجزء اللاتيني، عشان ترتيب الاتجاهين ما يقلبهوش */
 function nameHtml(n, lang) {
-  if (n.p) return lang === "en" ? bdi(n.p.en) : esc(n.p.ar) + " <bdi dir=\"ltr\">(" + esc(n.p.en) + ")</bdi>";
+  if (n.p) return lang === "en" ? bdi(n.p.en) : (arHasEn(n.p.ar) ? esc(n.p.ar) : esc(n.p.ar) + " <bdi dir=\"ltr\">(" + esc(n.p.en) + ")</bdi>");
   return '<span dir="auto">' + esc(n.f.title || (lang === "en" ? "Unnamed finding" : "ثغرة بدون عنوان")) + "</span>";
 }
 /* جمع عربي بسيط لعدد الثغرات */
@@ -1010,6 +1024,7 @@ function arFindings(n) {
   return n + " ثغرة";
 }
 function mechOf(n, lang) {
+  if (n.unscored) return n.f.desc || "";
   const en = n.p && EN_TEXT[n.p.id];
   if (lang === "en") return (en && en.w) || (n.p && n.p.what) || n.f.desc || "";
   return (n.p && n.p.what) || n.f.desc || "";
@@ -1027,6 +1042,8 @@ function fixOf(n, lang) {
   return ((n.p && n.p.fix) || []).map(stripBullet);
 }
 function descOf(n) {
+  /* مفيش نوع من الدليل؟ النص الخام ظهر خلاص في صف «آلية الثغرة» — مش هنكرره */
+  if (!n.p) return "";
   const d = String(n.f.desc || "").trim();
   if (!d) return "";
   if (n.p && n.p.what && d.indexOf(n.p.what.trim()) === 0) {
@@ -1142,14 +1159,16 @@ function coverHTML() {
   const list = FINDINGS.map(norm);
   let stats = "";
   if (list.length) {
-    const scores = list.map((n) => n.score);
-    const max = Math.max.apply(null, scores);
-    const top = list.find((n) => n.score === max);
+    const scores = list.map((n) => n.score).filter((x) => x != null);
+    const max = scores.length ? Math.max.apply(null, scores) : null;
+    const top = max == null ? null : list.find((n) => n.score === max);
+    const triN = list.filter((n) => n.score == null).length;
     const kevN = list.filter((n) => n.f.kev && n.f.kev.inKev).length;
     stats = '<div class="cover-stats">' +
       '<div><span class="k">' + esc(en ? "Findings" : "عدد الثغرات") + "</span><b>" + list.length + "</b></div>" +
-      '<div><span class="k">' + esc(en ? "Highest CVSS v3.1" : "أعلى درجة CVSS v3.1") + "</span><b>" + max.toFixed(1) +
-        " <small>" + esc(top.band[cr.lang]) + "</small></b></div>" +
+      '<div><span class="k">' + esc(en ? "Highest CVSS v3.1" : "أعلى درجة CVSS v3.1") + "</span><b>" +
+        (max == null ? (en ? "—" : "—") : max.toFixed(1) + " <small>" + esc(top.band[cr.lang]) + "</small>") + "</b></div>" +
+      (triN ? '<div><span class="k">' + esc(en ? "Pending triage" : "بانتظار الفرز") + "</span><b>" + triN + "</b></div>" : "") +
       '<div><span class="k">' + (en ? esc("Exploited in the wild (KEV)") : esc("مستغلة فعليًا ") + bdi("(KEV)")) + "</span><b>" + kevN + "</b></div>" +
       "</div>";
   }
@@ -1202,7 +1221,7 @@ function buildBlocks() {
     vLtr(n.id),
     nameHtml(n, lang),
     '<span class="tag sev-' + n.band.cls + '">' + esc(n.band[lang]) + "</span>",
-    String(n.score.toFixed(1))
+    esc(scoreStr(n, lang))
   ]);
   B.push({ t: "grid", head: S.sumHead, rows: sumRows });
 
@@ -1214,14 +1233,22 @@ function buildBlocks() {
     rows.push([S.f.id, vLtr(n.id)]);
     rows.push([S.f.name, nameHtml(n, lang)]);
     if (n.f.asset) rows.push([S.f.url, vUrl(n.f.asset)]);
-    rows.push([S.f.sev, '<span class="tag sev-' + n.band.cls + '">' + esc(n.band[lang]) + " · " + n.score.toFixed(1) + "</span>", { sev: true, cls: "sevval" }]);
+    rows.push([S.f.sev, '<span class="tag sev-' + n.band.cls + '">' + esc(n.band[lang]) + (n.score == null ? "" : " · " + n.score.toFixed(1)) + "</span>", { sev: true, cls: "sevval" }]);
     const weak = weaknessOf(n, lang);
     if (weak) rows.push([S.f.weak, vText(weak)]);
     rows.push([S.f.mech, vText(mechOf(n, lang))]);
-    rows.push([S.f.cvss, n.score.toFixed(1) + " (" + esc(n.band[lang]) + ') — <span class="ltr mono">' + esc(n.f.vector || "") + "</span>"]);
+    rows.push([S.f.cvss, n.score == null
+      ? (lang === "en"
+        ? "Not scored — no matching library entry and the scanner gave no CVSS. Needs manual triage."
+        : "بدون درجة — مفيش نوع مطابق في الدليل والأداة مدّتش درجة CVSS. محتاجة فرز يدوي.")
+      : n.score.toFixed(1) + " (" + esc(n.band[lang]) + ') — <span class="ltr mono">' + esc(n.f.vector || "") + "</span>"]);
     const d = descOf(n);
     if (d) rows.push([S.f.desc, vText(d)]);
-    rows.push([S.f.why, vText(rationale(n.v, n.band, n.score, lang))]);
+    if (n.v) rows.push([S.f.why, vText(rationale(n.v, n.band, n.score, lang))]);
+    else if (n.score == null) rows.push([S.f.why, vText(lang === "en"
+      ? "Not scored: the scanner result has no matching entry in the finding library and the tool provided no CVSS score. This needs manual triage before it can be rated or put into the remediation plan."
+      : "بدون درجة: النتيجة دي جاية من فحص آلي، ومفيش نوع مطابق في دليل الثغرات، والأداة مدّتش درجة CVSS. محتاجة فرز يدوي قبل ما تتقيّم أو تدخل خطة الإصلاح.")]);
+    else rows.push([S.f.why, vText(lang === "en" ? "The score comes from the scanner itself; no full CVSS vector was provided, so no per-metric rationale is available." : "الدرجة دي جاية من الأداة نفسها، ومفيش متجه CVSS كامل، فمفيش شرح لكل مقياس.")]);
     const refs = lines(n.f.refs);
     if (refs.length) rows.push([S.f.refs, refs.map((r) => '<div class="ltr" style="word-break:break-all">' + esc(r) + "</div>").join("")]);
     rows.push([S.f.status, vText(S.statusVal)]);
@@ -1243,9 +1270,10 @@ function buildBlocks() {
   B.push({ t: "h2", text: S.s3 });
   const counts = { critical: 0, high: 0, medium: 0, low: 0, none: 0 };
   list.forEach((n) => { counts[n.band.cls]++; });
-  const scores = list.map((n) => n.score);
-  const max = Math.max.apply(null, scores);
-  const top = list.find((n) => n.score === max);
+  const scores = list.map((n) => n.score).filter((x) => x != null);
+  const max = scores.length ? Math.max.apply(null, scores) : null;
+  const top = max == null ? null : list.find((n) => n.score === max);
+  const triN = list.filter((n) => n.score == null).length;
   const kevN = list.filter((n) => n.f.kev && n.f.kev.inKev).length;
   const where = cr.scope || cr.client || (lang === "en" ? "the agreed scope" : "النطاق المتفق عليه");
   const when = cr.date ? (lang === "en" ? " on " + arabicDate(cr.date, lang) : " بتاريخ " + arabicDate(cr.date, lang)) : "";
@@ -1253,13 +1281,15 @@ function buildBlocks() {
   if (lang === "en") {
     concl = "The assessment covered " + where + when + " and identified " + list.length +
       (list.length === 1 ? " finding" : " findings") + ": critical " + counts.critical + ", high " + counts.high +
-      ", medium " + counts.medium + ", low " + counts.low + ". The highest CVSS v3.1 score is " + max.toFixed(1) +
-      " — " + nameOf(top, lang) + "." +
+      ", medium " + counts.medium + ", low " + counts.low + "." +
+      (max == null ? "" : " The highest CVSS v3.1 score is " + max.toFixed(1) + " — " + nameOf(top, lang) + ".") +
+      (triN ? " " + triN + (triN === 1 ? " finding is" : " findings are") + " still pending manual triage and carry no CVSS score yet." : "") +
       (kevN ? " " + kevN + (kevN === 1 ? " finding is" : " findings are") + " listed in the CISA KEV catalogue, meaning exploitation has been observed in the wild." : "");
   } else {
     concl = "اتفحص " + where + when + "، واتلقى " + arFindings(list.length) + ": حرجة " + counts.critical + "، مرتفعة " + counts.high +
-      "، متوسطة " + counts.medium + "، منخفضة " + counts.low + ". أعلى درجة CVSS v3.1 هي " + max.toFixed(1) +
-      " — " + nameOf(top, lang) + "." +
+      "، متوسطة " + counts.medium + "، منخفضة " + counts.low + "." +
+      (max == null ? "" : " أعلى درجة CVSS v3.1 هي " + max.toFixed(1) + " — " + nameOf(top, lang) + ".") +
+      (triN ? " وفيه " + triN + " نتيجة لسه بانتظار الفرز اليدوي، من غير درجة CVSS." : "") +
       (kevN ? " وفيه " + kevN + " ثغرة مدرجة في كتالوج CISA للمستغل فعليًا في هجمات حقيقية." : "");
   }
   B.push({ t: "p", html: '<p class="p" dir="auto">' + esc(concl) + "</p>" });
