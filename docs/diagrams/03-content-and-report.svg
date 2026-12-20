@@ -4,7 +4,7 @@
 <rect width="1840" height="1250" fill="#f7f9fb"/>
 <rect x="0" y="0" width="1840" height="104" fill="#ffffff"/>
 <rect x="0" y="104" width="1840" height="2" fill="#0f766e"/>
-<text x="1784" y="52" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="29" font-weight="700" fill="#0f172a" direction="rtl">المحتوى والتقرير — من الـ٢٥ نوع للتقرير اللي بيتسلّم</text>
+<text x="1784" y="52" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="29" font-weight="700" fill="#0f172a" direction="rtl">المحتوى والتقرير — من الـ٦٠ نوع للتقرير اللي بيتسلّم</text>
 <text x="1784" y="84" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="14.5" fill="#64748b" direction="rtl">content.json هو اللي بيتعدّل، والتقرير بيتبني من قائمة الثغرات — مفيش قاعدة بيانات ومفيش سيرفر</text>
 <rect x="56" y="40" width="70.187" height="28" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
 <text x="91.0935" y="59" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="13" fill="#64748b" text-anchor="middle">03 / 05</text>
@@ -70,7 +70,7 @@
 <circle cx="1770" cy="749.4" r="2.4" fill="#64748b" opacity="0.85"/>
 <text x="1756" y="754" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">كتالوج KEV المضمّن ومفاتيح التخزين</text>
 <text x="1180" y="146" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="17" font-weight="700" fill="#1d4ed8" direction="rtl">٢ · الدليل فين بيستخدم</text>
-<text x="1180" y="168" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#64748b" direction="rtl">نفس الـ٢٥ نوع في كل المسارات</text>
+<text x="1180" y="168" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#64748b" direction="rtl">نفس الـ٦٠ نوع في كل المسارات</text>
 <rect x="640" y="180" width="540" height="140" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
 <rect x="1174" y="192" width="6" height="116" rx="3" fill="#1d4ed8"/>
 <text x="1160" y="205" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="16.5" font-weight="700" fill="#0f172a" direction="rtl">حاسبة CVSS</text>
@@ -91,7 +91,7 @@
 <rect x="1174" y="512" width="6" height="116" rx="3" fill="#1d4ed8"/>
 <text x="1160" y="525" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="16.5" font-weight="700" fill="#0f172a" direction="rtl">تحليل الصورة</text>
 <circle cx="1166" cy="541.4" r="2.4" fill="#1d4ed8" opacity="0.85"/>
-<text x="1152" y="546" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">Gemini بيرجّع id من الـ٢٥</text>
+<text x="1152" y="546" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">Gemini بيرجّع id من الـ٦٠</text>
 <circle cx="1166" cy="562.4" r="2.4" fill="#1d4ed8" opacity="0.85"/>
 <text x="1152" y="567" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">الأداة بتجيب المتجه والشرح من الدليل</text>
 <path d="M 1220,570 L 1180,570" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m64748b)"/>
@@ -99,7 +99,7 @@
 <rect x="1174" y="672" width="6" height="116" rx="3" fill="#1d4ed8"/>
 <text x="1160" y="685" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="16.5" font-weight="700" fill="#0f172a" direction="rtl">تصنيف الوصف</text>
 <circle cx="1166" cy="701.4" r="2.4" fill="#1d4ed8" opacity="0.85"/>
-<text x="1152" y="706" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">نفس الـ٢٥ نوع، بس بقواعد كلمات</text>
+<text x="1152" y="706" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">نفس الـ٦٠ نوع، بس بقواعد كلمات</text>
 <circle cx="1166" cy="722.4" r="2.4" fill="#1d4ed8" opacity="0.85"/>
 <text x="1152" y="727" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">لو النوع مش في الدليل: بيقول كده صريح</text>
 <path d="M 1220,730 L 1180,730" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m64748b)"/>

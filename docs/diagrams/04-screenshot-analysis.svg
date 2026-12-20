@@ -71,7 +71,7 @@
 <circle cx="410" cy="383.4" r="2.4" fill="#6d28d9" opacity="0.85"/>
 <text x="396" y="388" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">see · why · evidence[] · fix_ar</text>
 <circle cx="410" cy="404.4" r="2.4" fill="#6d28d9" opacity="0.85"/>
-<text x="396" y="409" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">type_id بيتطابق مع الـ25</text>
+<text x="396" y="409" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">type_id بيتطابق مع الـ60</text>
 <circle cx="410" cy="425.4" r="2.4" fill="#6d28d9" opacity="0.85"/>
 <text x="396" y="430" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">3 أزرار: حاسبة · تقرير · شرح</text>
 <path d="M 1456,400 L 1444,400" fill="none" stroke="#64748b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m64748b)"/>
@@ -82,7 +82,7 @@
 <rect x="1200.6" y="253.5" width="107.919" height="22.5" rx="4" fill="#f7f9fb"/>
 <text x="1254.56" y="267" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12.5" fill="#6d28d9" text-anchor="middle" direction="rtl">الطلب بيخرج هنا</text>
 <text x="1784" y="560" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="15" font-weight="700" fill="#0f172a" direction="rtl">شكل الرد اللي الأداة بتطلبه</text>
-<text x="1784" y="582" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12" fill="#64748b" direction="rtl">البرومبت بيمنع أي كلام بره الـJSON، وبيدّي الموديل قائمة الـ25 نوع بالـid.</text>
+<text x="1784" y="582" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="12" fill="#64748b" direction="rtl">البرومبت بيمنع أي كلام بره الـJSON، وبيدّي الموديل قائمة الـ60 نوع بالـid.</text>
 <rect x="1076" y="598" width="708" height="149.5" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.1"/>
 <text x="1090" y="626.375" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="12.5" fill="#0f766e">{"verdict": "vuln | not_vuln | unclear",</text>
 <text x="1090" y="646.625" font-family="'JetBrains Mono','Consolas','Courier New',monospace" font-size="12.5" fill="#0f766e"> "type_id": "sql-injection",  "title_ar": "حقن SQL",</text>
@@ -94,9 +94,9 @@
 <rect x="1030" y="610" width="6" height="176" rx="3" fill="#15803d"/>
 <text x="1016" y="623" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="16.5" font-weight="700" fill="#0f172a" direction="rtl">الأداة بعد ما الرد يوصل</text>
 <circle cx="1022" cy="639.4" r="2.4" fill="#15803d" opacity="0.85"/>
-<text x="1008" y="644" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">لو verdict = vuln و type_id موجود في الـ25: بتعرض النوع والمتجه ودرجته من الدليل</text>
+<text x="1008" y="644" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">لو verdict = vuln و type_id موجود في الـ60: بتعرض النوع والمتجه ودرجته من الدليل</text>
 <circle cx="1022" cy="660.4" r="2.4" fill="#15803d" opacity="0.85"/>
-<text x="1008" y="665" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">لو الثغرة مش في الـ25: بتقول كده وتحوّلك لدليل الثغرات أو الحاسبة</text>
+<text x="1008" y="665" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">لو الثغرة مش في الـ60: بتقول كده وتحوّلك لدليل الثغرات أو الحاسبة</text>
 <circle cx="1022" cy="681.4" r="2.4" fill="#15803d" opacity="0.85"/>
 <text x="1008" y="686" font-family="'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="13" fill="#334155" direction="rtl">لو verdict = not_vuln: بتقول مفيش دليل واضح، وبتقترح صورة أوضح أو الوصف بالكلام</text>
 <circle cx="1022" cy="702.4" r="2.4" fill="#15803d" opacity="0.85"/>
