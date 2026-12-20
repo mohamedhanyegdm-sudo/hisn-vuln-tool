@@ -1286,11 +1286,11 @@ function buildBlocks() {
     }
     const code = n.f.cr;
     if (code && (code.before || code.after)) {
+      const items = [];
+      if (code.before) items.push({ label: S.codeBad, tone: "bad", path: code.file ? code.file + (code.line ? ":" + code.line : "") : "", code: code.before });
+      if (code.after) items.push({ label: S.codeGood, tone: "good", note: code.exact ? "" : S.codeCanon, code: code.after });
       B.push({ t: "h3", text: S.codeH });
-      B.push({ t: "code", items: [
-        { label: S.codeBad, tone: "bad", path: code.file ? code.file + (code.line ? ":" + code.line : "") : "", code: code.before || "—" },
-        { label: S.codeGood, tone: "good", note: code.exact ? "" : S.codeCanon, code: code.after || "—" }
-      ] });
+      B.push({ t: "code", items: items });
     }
   });
 
